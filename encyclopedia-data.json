@@ -433,6 +433,22 @@
     ]
   },
   {
+    "id": "skin_s34",
+    "type": "skin",
+    "name": "异界大冒险",
+    "nameEn": "Otherworld Adventure",
+    "summary": "异界共赴，相伴如故",
+    "characters": [
+      { "cn": "曜星瓦妮莎", "en": "Daystar Vanessa", "link": null },
+      { "cn": "月幕莉莉娅", "en": "Moonveil Lylia", "link": null },
+      { "cn": "梦熊布比", "en": "Dreambear Bubby", "link": null },
+      { "cn": "精灵妮可", "en": "Pixie Nicole", "link": null },
+      { "cn": "芙洛蕾拉", "en": "Florella", "link": null },
+      { "cn": "啃金兽", "en": "Nibblegold", "link": null },
+      { "cn": "猪林顿", "en": "Piglington", "link": null }
+    ]
+  },
+  {
     "id": "abby_0001",
     "type": "abby",
     "name": "兔萝萝",
