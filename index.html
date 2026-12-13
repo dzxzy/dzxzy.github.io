@@ -266,7 +266,6 @@
         .grid-tablet { grid-template-columns: repeat(3, 1fr); }
         .grid-mobile { grid-template-columns: 1fr; }
 
-        /* 调整断点：1200px 以下（包括多数平板）强制开启折叠汉堡菜单，彻底解决导航栏拥挤 */
         @media (max-width: 1200px) {
             .section-block { padding: 110px 4% 40px; }
             
@@ -277,7 +276,7 @@
             .nav-links.open { display: flex; }
             .mobile-menu-btn { display: block; }
             
-            .hero { padding: 140px 5% 40px; } /* 加大顶部间距 */
+            .hero { padding: 140px 5% 40px; } 
             .hero-title { font-size: 3.5rem; }
         }
 
@@ -368,7 +367,6 @@
                 <div class="section-line"></div>
             </div>
             <div class="inner-scroll-area">
-                <!-- 内容由独立的 creation-data.js 渲染 -->
                 <div class="content-grid grid-desktop reveal delay-1" id="globalContentGrid"></div>
             </div>
         </section>
@@ -459,7 +457,8 @@
                 <div class="about-block reveal delay-1">
                     <h3 data-i18n="aboutInfoTitle">网站信息</h3>
                     <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
-                    <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutVersion">版本号：</strong>v2.0.5 (Code Separation)</p>
+                    <!-- 版本号已修正为 v2.0.3 -->
+                    <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutVersion">版本号：</strong>v2.0.3 (Official Release)</p>
                     <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）</span></p>
                 </div>
                 <div class="about-block reveal delay-2">
@@ -614,7 +613,7 @@
             }
         };
 
-        // 多语言更新公告 (合并了 12.19 - 12.21 的更新为 v2.0.3)
+        // 多语言更新公告
         const newsData = {
             'zh-CN': [
                 { date: '2026-12-21', content: '🚀 网站 v2.0.3 更新：重构导航栏断点，彻底修复平板端排版溢出，规范封面文件命名，并将创作矩阵代码独立分离。' },
@@ -701,7 +700,7 @@
         const xSvg = `<svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: currentColor;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
 
         let currentLang = 'zh-CN';
-        window.currentLang = currentLang; // 暴露给 creation-data.js
+        window.currentLang = currentLang; 
         let encyclopediaData = [];
         let currentTab = 'skin';
         let isWikiExpanded = false;
@@ -815,7 +814,7 @@
 
         function switchLanguage(lang) {
             currentLang = lang;
-            window.currentLang = lang; // 更新全局变量
+            window.currentLang = lang; 
             const langMap = {'zh-CN':'简', 'zh-TW':'繁', 'en':'EN', 'ja':'日', 'ko':'한'};
             document.getElementById('currentLangText').innerText = langMap[lang];
             
@@ -827,7 +826,7 @@
             });
 
             renderNews();
-            if (typeof renderCreationGrid === 'function') renderCreationGrid(); // 调用独立文件中的函数
+            if (typeof renderCreationGrid === 'function') renderCreationGrid(); 
             renderSocialGrid();
             renderMusic();
             renderAnniversary();
@@ -1149,4 +1148,4 @@
     <!-- 引入分离出来的创作矩阵代码 -->
     <script src="creation-data.js"></script>
 </body>
-</html>
+                </html>
