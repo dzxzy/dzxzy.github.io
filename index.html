@@ -3,950 +3,792 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>蛋仔小鄒呀 | 个人公开网站</title>
+    <title>蛋仔小鄒呀 | 个人官方网站</title>
     <link rel="preload" as="image" href="assets/bg.jpg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        :root{
-            --gov-main-color:#0A3369;
-            --gov-accent-color:#FFB800;
-            --card-bg-light:rgba(255,255,255,0.95);
-            --card-bg-dark:rgba(30,35,55,0.85);
-            --text-light:#1F2D3D;
-            --text-dark:#EEF2FF;
-            --shadow-sm:0 2px 8px rgba(0,0,0,0.08);
-            --shadow-md:0 8px 24px rgba(0,0,0,0.12);
-            --transition:all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        body.light{background:linear-gradient(135deg,#F0F4FA 0%,#E8EDF5 100%);background-attachment:fixed;--card-bg:rgba(255,255,255,0.85);--card-border:1px solid rgba(255,255,255,0.4);--text-color:var(--text-light);--title-color:var(--gov-main-color)}
-        body.dark{background:url('assets/bg.jpg') center center/cover no-repeat fixed;background-color:#0a0f1a;--card-bg:rgba(30,40,60,0.65);--card-border:1px solid rgba(255,255,255,0.1);--text-color:#eef2ff;--title-color:#ffd966}
-        body{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans',sans-serif;color:var(--text-color);transition:background .3s,color .3s;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
-        .container{max-width:1300px;margin:0 auto;padding:0 16px}
-        
-        /* 强化后的卡片毛玻璃及灵动岛高光效果 */
-        .side-card, .news-section, .interact-section, .intro-card, .friend-section {
-            background:var(--card-bg);
-            backdrop-filter:blur(20px) saturate(150%);
-            -webkit-backdrop-filter:blur(20px) saturate(150%);
-            border-radius:24px;
-            border:var(--card-border);
-            box-shadow:0 8px 32px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(255,255,255,0.1);
-            transition:var(--transition);
-        }
-        body.dark .side-card, body.dark .news-section, body.dark .interact-section, body.dark .intro-card, body.dark .friend-section {
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            box-shadow:0 8px 32px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,215,0,0.05);
+        /* ================= 核心变量与主题 ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --font-main: 'Poppins', 'Noto Sans SC', system-ui, sans-serif;
+            --primary: #FFD700; /* 蛋仔黄 */
+            --accent: #00E5FF; /* 科技蓝 */
+            
+            /* 默认白天 */
+            --bg-body: #F0F4FA;
+            --bg-panel: rgba(255, 255, 255, 0.85);
+            --bg-nav: rgba(255, 255, 255, 0.8);
+            --text-main: #1F2D3D;
+            --text-muted: #5A6B85;
+            --border: rgba(0, 0, 0, 0.08);
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        .anniversary-photo{width:100%;max-width:700px;height:auto;margin:0 auto 20px;display:block;border-radius:24px;box-shadow:0 8px 40px rgba(0,0,0,0.2);border:4px solid rgba(255,215,0,0.3)}
-        .anniversary-card{background:var(--card-bg);backdrop-filter:blur(16px);border-radius:32px;padding:32px;margin:24px 0;border:3px solid transparent;background-image:linear-gradient(var(--card-bg),var(--card-bg)),linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#ff6bff);background-origin:padding-box,border-box;background-clip:padding-box,border-box;box-shadow:0 8px 32px rgba(255,107,107,0.2);transition:transform 0.3s}
-        .anniversary-card:hover{transform:translateY(-4px)}
-        .anniversary-card .card-title{font-size:1.8rem;font-weight:900;text-align:center;background:linear-gradient(135deg,#ff6b6b,#ffd93d);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px}
-        .side-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0}
-        .side-card{padding:18px 20px;}
-        .side-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,0.15);border-color:rgba(255,255,255,0.6)}
-        .side-card h4{font-size:1.05rem;margin-bottom:12px;color:var(--title-color);display:flex;align-items:center;gap:8px}
-        .side-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-        .side-card ul li{background:rgba(128,128,128,0.12);padding:4px 14px;border-radius:20px;font-size:0.85rem;cursor:pointer;transition:var(--transition);border:1px solid transparent}
-        .side-card ul li:hover{background:var(--title-color);color:#1f2d3d;border-color:var(--title-color)}
-        .top-banner{width:100%;overflow:hidden;line-height:0}
-        .top-banner img{width:100%;height:auto;display:block;object-fit:cover}
-        .header-wrapper{background:var(--card-bg);backdrop-filter:blur(12px);position:sticky;top:0;z-index:1000;border-bottom:var(--card-border)}
-        .header{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 16px;gap:8px}
-        .logo-area{display:flex;align-items:center;gap:10px;flex-shrink:0}
-        .logo-area img{width:36px;height:36px;border-radius:50%;object-fit:cover}
-        .logo-text{font-weight:700;font-size:1.2rem;color:var(--title-color);white-space:nowrap}
-        .nav-menu{display:flex;list-style:none;gap:16px;margin:0 auto;flex-wrap:wrap;justify-content:center}
-        .nav-link{text-decoration:none;font-weight:500;color:var(--text-color);transition:var(--transition);border-bottom:2px solid transparent;padding-bottom:4px;cursor:pointer;font-size:0.95rem;white-space:nowrap}
-        .nav-link:hover,.nav-link.active{color:var(--title-color);border-bottom-color:var(--title-color)}
-        .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
-        .theme-switch,.lang-switch{background:rgba(0,0,0,0.2);border-radius:30px;padding:4px 12px;cursor:pointer;border:var(--card-border);font-weight:500;font-size:0.8rem}
-        .hamburger{display:none;font-size:1.4rem;cursor:pointer;background:none;border:none;color:var(--text-color);padding:4px 8px}
-        .main-content{flex:1;padding:30px 0;padding-bottom: 160px;} /* 增大底部留白 */
-        .page{display:none;animation:fadeIn .3s ease}
-        .page.active-page{display:block}
-        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-        .hero-center{text-align:center;margin:30px 0 40px}
-        .avatar-large{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid var(--title-color);margin-bottom:16px}
-        .site-name{font-size:1.8rem;font-weight:700;color:var(--title-color)}
-        .site-domain{font-size:0.95rem;opacity:.8;margin-bottom:20px}
-        .main-search{max-width:560px;margin:0 auto 16px;position:relative}
-        .main-search .search-wrapper{display:flex;align-items:center;background:var(--card-bg);border-radius:60px;border:var(--card-border);padding:4px;transition:box-shadow 0.3s}
-        .main-search .search-wrapper:focus-within{box-shadow:0 0 0 3px rgba(255,215,0,0.3)}
-        .main-search input{flex:1;padding:12px 16px;border:none;background:transparent;color:var(--text-color);font-size:0.95rem;outline:none;min-width:0}
-        .main-search .search-btn{background:var(--title-color);border:none;border-radius:40px;padding:8px 18px;color:#1f2d3d;font-weight:600;cursor:pointer;transition:var(--transition);flex-shrink:0;font-size:0.9rem}
-        .main-search .search-btn:hover{opacity:0.8;transform:scale(0.97)}
-        .search-suggestions{position:absolute;top:100%;left:0;right:0;background:var(--card-bg);border-radius:16px;border:var(--card-border);margin-top:6px;max-height:260px;overflow-y:auto;display:none;z-index:100;box-shadow:var(--shadow-md);backdrop-filter:blur(16px)}
-        .search-suggestions.active{display:block}
-        .search-suggestions .suggestion-item{padding:10px 16px;cursor:pointer;border-bottom:1px solid rgba(128,128,128,0.1);display:flex;align-items:center;gap:10px;font-size:0.9rem}
-        .search-suggestions .suggestion-item:hover{background:rgba(128,128,128,0.1)}
-        .search-suggestions .suggestion-item .s-tag{font-size:0.7rem;background:rgba(128,128,128,0.2);padding:2px 8px;border-radius:12px}
-        .search-results-area{margin-top:20px;display:none}
-        .search-results-area.active{display:block}
-        .search-results-area .result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-        .search-results-area .result-item{background:var(--card-bg);border-radius:14px;padding:14px;border:var(--card-border);cursor:pointer;transition:var(--transition);text-align:center}
-        .search-results-area .result-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
-        .search-results-area .result-item .r-title{font-weight:600;font-size:0.95rem;margin-bottom:4px}
-        .search-results-area .result-item .r-desc{font-size:0.8rem;opacity:0.7}
-        .search-results-area .result-item .r-type{font-size:0.7rem;background:rgba(128,128,128,0.2);padding:2px 10px;border-radius:12px;display:inline-block;margin-top:6px}
-        .search-results-area .no-result{text-align:center;padding:30px;opacity:0.7}
-        
-        .news-section{padding:24px;margin:30px 0;}
-        .news-section:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
-        .news-title{font-size:1.2rem;font-weight:bold;margin-bottom:14px;color:var(--title-color)}
-        .news-list{display:flex;flex-direction:column;gap:10px}
-        .news-item{padding:6px 0;border-bottom:1px dashed rgba(128,128,128,0.3);display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.95rem;transition:var(--transition)}
-        .news-item:hover { color: var(--title-color); transform: translateX(4px); }
-        .news-date{font-size:.75rem;background:rgba(0,0,0,0.1);padding:2px 8px;border-radius:20px;flex-shrink:0}
-        body.dark .news-date { background: rgba(255,255,255,0.1); }
-        .news-content{flex:1}
-        
-        .season-grid,.encyclopedia-grid{display:grid;grid-template-columns:repeat(4,minmax(250px,1fr));gap:20px;margin:24px 0}
-        .video-card,.encyclopedia-card{background:var(--card-bg);backdrop-filter:blur(12px);border-radius:20px;overflow:hidden;transition:transform .3s,box-shadow .3s;border:var(--card-border);opacity:0;transform:translateY(30px);cursor:pointer}
-        .video-card.visible,.encyclopedia-card.visible{opacity:1;transform:translateY(0)}
-        .video-card:hover,.encyclopedia-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-        .video-card video{width:100%;aspect-ratio:16/9;background:#000;pointer-events:none;display:block}
-        .video-card .card-info{padding:14px}
-        .video-card .card-title{font-weight:bold;font-size:1rem;margin-bottom:4px}
-        .video-card .download-btn{display:inline-block;background:#2a5f8a;padding:4px 14px;border-radius:40px;text-decoration:none;color:#fff;font-size:.75rem;margin-top:8px}
-        
-        .encyclopedia-card{display: flex;flex-direction: column;align-items: center;padding: 16px 12px;}
-        .encyclopedia-card .card-header{padding:12px 14px 6px;font-weight:bold;font-size:1.1rem;color:var(--title-color);border-bottom:2px solid var(--card-border);text-align: center;width: 100%;}
-        .encyclopedia-card .season-en{font-size:.85rem;font-weight:normal;opacity:.8;display:block;margin-top:2px;text-align: center;}
-        .encyclopedia-card .card-list{padding:12px 14px;list-style:none;width: 100%;}
-        .encyclopedia-card .card-list li{padding:8px 0;border-bottom:1px dashed rgba(128,128,128,0.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:0.9rem}
-        .encyclopedia-card .char-name{font-weight:500;display:flex;flex-direction:column;gap:2px}
-        .encyclopedia-card .char-name small{font-size:.7rem;opacity:.7;font-weight:normal}
-        .encyclopedia-card .baike-link,.encyclopedia-card .not-ready{white-space:nowrap;margin-left:10px;font-size:.8rem}
-        .encyclopedia-card .baike-link{background:none;border:none;color:var(--title-color);cursor:pointer;text-decoration:underline}
-        .not-ready{color:#999;font-style:italic}
-        .encyclopedia-card .abby-summary {padding: 8px 14px 4px 14px; font-size: 0.95rem; line-height: 1.6; color: var(--text-color); text-align: center; text-indent: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px;}
-        .view-detail-btn {align-self: center; padding: 6px 16px; border-radius: 30px; background: var(--title-color); color: #fff; border: none; font-weight: 600; cursor: pointer; transition: var(--transition); font-size: 0.85rem; margin-bottom: 4px;}
-        .view-detail-btn:hover {opacity: 0.8; transform: scale(0.97);}
-        
-        .music-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:24px 0}
-        .song-card{background:var(--card-bg);backdrop-filter:blur(12px);border-radius:28px;overflow:hidden;transition:transform .3s;border:var(--card-border);padding:20px}
-        .song-card:hover{transform:translateY(-5px)}
-        .song-card .card-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-        .song-card .card-cover{width:150px;height:150px;border-radius:24px;object-fit:cover;box-shadow:var(--shadow-md)}
-        .song-card .card-title{font-weight:bold;font-size:1.3rem;margin-bottom:6px;color:var(--title-color)}
-        .song-card .card-desc{font-size:.9rem;line-height:1.4;margin-bottom:12px;opacity:.9}
-        .song-card .download-btn{display:inline-block;background:#2a5f8a;padding:6px 20px;border-radius:40px;text-decoration:none;color:#fff;font-size:.9rem;font-weight:500}
-        .easter-egg{background:rgba(40,60,90,0.9);border-radius:24px;padding:16px;display:flex;gap:16px;align-items:center;margin-bottom:20px;grid-column:1/-1}
-        .easter-egg img{width:100px;height:100px;border-radius:16px;object-fit:cover}
-        
-        .interact-section{padding:24px;margin:24px 0;}
-        .interact-section h3{margin-bottom:14px;color:var(--title-color);font-size:1.2rem}
-        .comment-input-area{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
-        .comment-input-area input[type="text"]{flex:1;padding:10px 16px;border-radius:40px;border:var(--card-border);background:rgba(128,128,128,0.08);color:var(--text-color);font-size:0.9rem;outline:none;min-width:120px}
-        .comment-input-area input[type="text"]:focus{border-color:var(--title-color)}
-        .comment-input-area .name-input{flex:0 0 160px}
-        .comment-input-area .comment-btn{background:var(--title-color);border:none;border-radius:40px;padding:10px 24px;color:#1f2d3d;font-weight:600;cursor:pointer;transition:var(--transition);font-size:0.9rem}
-        .comment-input-area .comment-btn:hover{opacity:0.8;transform:scale(0.97)}
-        .comment-list{display:flex;flex-direction:column;gap:14px;max-height:500px;overflow-y:auto}
-        .comment-item{padding:14px;border-radius:18px;background:rgba(128,128,128,0.06);border:1px solid rgba(128,128,128,0.1);font-size:0.9rem;position:relative}
-        .comment-item .comment-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px}
-        .comment-item .comment-author{font-weight:600;display:flex;align-items:center;gap:8px;font-size:1rem}
-        .comment-item .comment-author .avatar{width:28px;height:28px;border-radius:50%;background:var(--title-color);color:#1f2d3d;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0}
-        .comment-item .comment-author .owner-badge{font-size:0.6rem;background:var(--title-color);color:#1f2d3d;padding:1px 8px;border-radius:12px;font-weight:700}
-        .comment-item .comment-time{font-size:0.7rem;opacity:0.6}
-        .comment-item .comment-text{line-height:1.5;margin-bottom:8px;word-break:break-word}
-        .comment-item .comment-actions{display:flex;gap:14px;font-size:0.8rem;flex-wrap:wrap;align-items:center}
-        .comment-item .comment-actions span{cursor:pointer;opacity:0.6;transition:var(--transition);display:flex;align-items:center;gap:4px}
-        .comment-item .comment-actions span:hover{opacity:1;color:var(--title-color)}
-        .comment-item .comment-actions .liked{color:#ff6b6b;opacity:1}
-        .comment-item .comment-actions .delete-btn{color:#ff6b6b;opacity:0.5;font-size:0.75rem}
-        .comment-item .comment-actions .delete-btn:hover{opacity:1;color:#ff0000}
-        .comment-item .reply-area{margin-top:10px;padding-left:16px;border-left:2px solid var(--title-color);display:none}
-        .comment-item .reply-area.active{display:block}
-        .comment-item .reply-area .reply-input{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
-        .comment-item .reply-area .reply-input input{flex:1;padding:6px 12px;border-radius:30px;border:var(--card-border);background:rgba(128,128,128,0.08);color:var(--text-color);font-size:0.8rem;outline:none;min-width:100px}
-        .comment-item .reply-area .reply-input button{background:var(--title-color);border:none;border-radius:30px;padding:6px 14px;color:#1f2d3d;font-weight:600;cursor:pointer;font-size:0.8rem}
-        .comment-item .replies{margin-top:10px;padding-left:16px;display:flex;flex-direction:column;gap:8px}
-        .comment-item .replies .reply-item{padding:8px 12px;background:rgba(128,128,128,0.05);border-radius:14px;border-left:2px solid var(--title-color);position:relative}
-        .comment-item .replies .reply-item .reply-author{font-weight:600;font-size:0.8rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-        .comment-item .replies .reply-item .reply-text{font-size:0.85rem;margin-top:4px}
-        .comment-item .replies .reply-item .reply-time{font-size:0.65rem;opacity:0.5;margin-top:2px}
-        .comment-item .replies .reply-item .delete-reply-btn{color:#ff6b6b;opacity:0.5;font-size:0.65rem;cursor:pointer;margin-left:8px}
-        .comment-item .replies .reply-item .delete-reply-btn:hover{opacity:1;color:#ff0000}
-        .empty-comments{text-align:center;padding:24px;opacity:0.6}
-        
-        .intro-card{padding:24px;margin:24px 0;}
-        .search-bar{margin-bottom:20px;text-align:center}
-        .search-bar input{width:100%;max-width:600px;padding:14px 24px;border-radius:60px;border:var(--card-border);background:var(--card-bg);color:var(--text-color);font-size:1.05rem;outline:none}
-        .hot-search-encyclopedia{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;align-items:center}
-        .hot-search-label-ency{font-size:.8rem;font-weight:500;margin-right:4px;color:var(--title-color)}
-        .hot-ency-tag{background:rgba(128,128,128,0.2);padding:4px 12px;border-radius:40px;cursor:pointer;font-size:.75rem;transition:var(--transition)}
-        .hot-ency-tag:hover{background:var(--title-color);color:#1f2d3d}
-        
-        .footer-float{position:fixed;bottom:0;left:0;right:0;background:var(--card-bg);backdrop-filter:blur(12px);border-top:var(--card-border);padding:10px 0;transform:translateY(100%);transition:transform .3s ease-out;z-index:150}
-        .footer-float.show{transform:translateY(0)}
-        .footer-content{max-width:1300px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-        .footer-left{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-        .footer-social{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-        .footer-social a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text-color);transition:var(--transition);position:relative;font-size:0.85rem}
-        .footer-social img{width:20px;height:20px}
-        .footer-social .qr-popup{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;padding:4px;opacity:0;visibility:hidden;transition:.2s;pointer-events:none;z-index:10}
-        .footer-social a:hover .qr-popup{opacity:1;visibility:visible;transform:translateX(-50%) translateY(-6px)}
-        .footer-copyright{font-size:.8rem;opacity:.8}
-        .trial-popup{position:fixed;bottom:20px;right:20px;background:var(--card-bg);backdrop-filter:blur(16px);border-radius:20px;padding:14px 20px;max-width:300px;z-index:300;border:1px solid var(--title-color);box-shadow:var(--shadow-md)}
-        .trial-popup.hide{display:none}
-        .popup-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-        .popup-close{cursor:pointer;font-size:18px;line-height:1}
-        .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:2000;justify-content:center;align-items:center}
-        .modal-content{background:var(--card-bg);border-radius:28px;max-width:850px;width:92%;padding:20px;position:relative;backdrop-filter:blur(20px)}
-        .modal-body{display:flex;flex-wrap:wrap;gap:16px}
-        .modal-video{flex:2;min-width:220px;width:100%;border-radius:16px;max-height:65vh}
-        .modal-info{flex:1;background:rgba(0,0,0,0.4);border-radius:16px;padding:14px}
-        .modal-close{position:absolute;top:12px;right:18px;font-size:26px;cursor:pointer;color:#fff;z-index:10}
-        .back-to-top{position:fixed;bottom:90px;right:20px;background:var(--title-color);color:#1f2d3d;width:40px;height:40px;border-radius:50%;border:none;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transition:var(--transition);z-index:100;box-shadow:var(--shadow-md)}
-        .back-to-top.visible{opacity:1;visibility:visible}
-        .back-to-top:hover{transform:scale(1.1)}
-        
-        .friend-section{padding:32px 40px;margin:32px 0;}
-        .friend-section:hover{box-shadow:0 12px 40px rgba(0,0,0,0.15)}
-        .friend-section h3{margin-bottom:24px;color:var(--title-color);font-size:1.6rem;text-align:center;letter-spacing:2px}
-        .friend-card{display:flex;align-items:center;gap:32px;background:rgba(128,128,128,0.08);border-radius:28px;padding:28px 36px;border:2px solid rgba(128,128,128,0.15);transition:transform .3s,box-shadow .3s}
-        .friend-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,0.15);background:rgba(128,128,128,0.12)}
-        .friend-card img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid var(--title-color);flex-shrink:0}
-        .friend-card .friend-info{flex:1}
-        .friend-card .friend-info .fname{font-weight:700;font-size:1.6rem;color:var(--title-color);margin-bottom:6px}
-        .friend-card .friend-info .fdesc{font-size:1.05rem;opacity:0.8;line-height:1.5}
-        .friend-card .friend-link{display:inline-block;background:#2a5f8a;padding:12px 32px;border-radius:50px;text-decoration:none;color:#fff;font-size:1.1rem;font-weight:500;transition:background .2s,transform .2s;white-space:nowrap}
-        .friend-card .friend-link:hover{background:#3a7faa;transform:scale(1.02)}
-        
-        .audit-badge{display:inline-block;background:#ffd93d;color:#1f2d3d;font-size:0.7rem;padding:2px 10px;border-radius:20px;margin-left:8px;font-weight:600}
-        .owner-panel{background:rgba(128,128,128,0.05);border-radius:16px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed rgba(128,128,128,0.2)}
-        .owner-panel label{font-weight:600;font-size:0.85rem}
-        .owner-panel input{padding:6px 12px;border-radius:30px;border:var(--card-border);background:rgba(128,128,128,0.08);color:var(--text-color);font-size:0.85rem;outline:none;flex:1;min-width:120px}
-        .owner-panel input:focus{border-color:var(--title-color)}
-        .owner-panel .owner-btn{background:var(--title-color);border:none;border-radius:30px;padding:6px 16px;color:#1f2d3d;font-weight:600;cursor:pointer;font-size:0.8rem}
-        .owner-panel .owner-btn:hover{opacity:0.8}
-        .owner-status{font-size:0.75rem;padding:4px 12px;border-radius:20px}
-        .owner-status.active{background:rgba(107,203,119,0.2);color:#6bcb77}
-        .owner-status.inactive{background:rgba(255,107,107,0.2);color:#ff6b6b}
-        .encyclopedia-tabs{display:flex;justify-content:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
-        .ency-tab-btn{padding:10px 28px;border-radius:40px;border:var(--card-border);background:var(--card-bg);color:var(--text-color);font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition)}
-        .ency-tab-btn:hover{opacity:0.8;transform:scale(0.97)}
-        .ency-tab-btn.active{background:var(--title-color);color:#fff;border-color:var(--title-color)}
-        
-        .abby-grid {display: grid;grid-template-columns: repeat(2, 1fr);gap: 24px;margin: 24px 0;}
-        .abby-card {background: var(--card-bg);backdrop-filter: blur(12px);border-radius: 24px;padding: 24px;border: var(--card-border);box-shadow: var(--shadow-sm);transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);cursor: pointer;position: relative;overflow: hidden;display: flex;flex-direction: column;}
-        .abby-card:hover {transform: translateY(-8px) scale(1.02);box-shadow: 0 15px 35px rgba(0,0,0,0.15), 0 5px 15px rgba(0,0,0,0.1);border-radius: 28px;border-color: rgba(255, 215, 0, 0.5);background: linear-gradient(135deg, var(--card-bg) 0%, rgba(255,255,255,0.95) 100%);}
-        body.dark .abby-card:hover {background: linear-gradient(135deg, rgba(40,50,70,0.9) 0%, rgba(50,60,80,0.95) 100%);}
-        .abby-card .abby-header {display: flex;justify-content: space-between;align-items: center;margin-bottom: 16px;padding-bottom: 12px;border-bottom: 2px dashed rgba(128,128,128,0.2);}
-        .abby-card .abby-name {font-size: 1.4rem;font-weight: 800;color: var(--title-color);letter-spacing: 1px;}
-        .abby-card .abby-meta {display: flex;gap: 12px;font-size: 0.85rem;color: var(--text-color);opacity: 0.8;}
-        .abby-card .abby-meta span {background: rgba(128,128,128,0.1);padding: 4px 10px;border-radius: 12px;}
-        .abby-card .abby-summary {font-size: 0.95rem;line-height: 1.7;color: var(--text-color);text-align: justify;text-indent: 2em;flex: 1;display: -webkit-box;-webkit-line-clamp: 4;-webkit-box-orient: vertical;overflow: hidden;margin-bottom: 16px;}
-        
-        .detail-overlay {position: fixed;inset: 0;background: rgba(0,0,0,0.5);z-index: 2000;display: none;opacity: 0;transition: opacity 0.3s ease;backdrop-filter: blur(4px);}
-        .detail-overlay.active {display: block;opacity: 1;}
-        .detail-modal {position: fixed;z-index: 2001;background: var(--card-bg);backdrop-filter: blur(24px) saturate(180%);border: 1px solid rgba(255,255,255,0.2);box-shadow: 0 25px 50px rgba(0,0,0,0.3);display: none;flex-direction: column;overflow: hidden;border-radius: 24px;}
-        .detail-modal .detail-header {display: flex;justify-content: space-between;align-items: center;padding: 20px 24px;border-bottom: 1px solid rgba(128,128,128,0.15);flex-shrink: 0;}
-        .detail-modal .detail-title {font-size: 1.4rem;font-weight: 800;color: var(--title-color);}
-        .detail-modal .detail-close {background: none;border: none;font-size: 1.8rem;cursor: pointer;color: var(--text-color);opacity: 0.6;transition: opacity 0.2s, transform 0.2s;line-height: 1;padding: 4px;}
-        .detail-modal .detail-close:hover {opacity: 1;transform: scale(1.1);}
-        .detail-modal .detail-body {padding: 24px;overflow-y: auto;flex: 1;font-size: 1rem;line-height: 1.8;color: var(--text-color);}
-        .detail-modal .detail-body::-webkit-scrollbar {width: 6px;}
-        .detail-modal .detail-body::-webkit-scrollbar-thumb {background: rgba(128,128,128,0.3);border-radius: 3px;}
-        .detail-modal .detail-meta {display: flex;gap: 12px;margin-bottom: 20px;flex-wrap: wrap;}
-        .detail-modal .detail-meta span {background: rgba(128,128,128,0.1);padding: 6px 14px;border-radius: 12px;font-size: 0.9rem;}
-        .detail-modal .detail-char-list {list-style: none;padding: 0;}
-        .detail-modal .detail-char-list li {padding: 12px 0;border-bottom: 1px dashed rgba(128,128,128,0.2);display: flex;justify-content: space-between;align-items: center;flex-wrap: wrap;}
-        .detail-modal .detail-char-list li .char-cn {font-weight: 600;color: var(--title-color);}
-        .detail-modal .detail-char-list li .char-en {opacity: 0.8;font-size: 0.85rem;}
-        .loading-indicator {text-align: center;padding: 20px;color: var(--text-color);opacity: 0.7;font-size: 0.9rem;display: none;}
-        .loading-indicator.active {display: block;}
-        
-        @media (max-width:1200px){.season-grid,.encyclopedia-grid{grid-template-columns:repeat(2,minmax(240px,1fr))}}
-        @media (max-width:992px){.nav-menu{gap:12px}.header{flex-wrap:wrap;height:auto;padding:8px 12px}.logo-area{flex:1}.header-tools{flex:0 1 auto}}
-        @media (max-width:768px){
-            .main-content { padding-bottom: 200px; } /* 手机端进一步增大底部留白 */
-            .hamburger{display:block}
-            .nav-menu{display:none;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--card-bg);padding:16px;border-bottom:var(--card-border);gap:12px;backdrop-filter:blur(16px);z-index:999}
-            .nav-menu.open{display:flex}
-            .nav-menu .nav-link{font-size:1rem}
-            .footer-content{flex-direction:column;text-align:center}
-            .footer-left{justify-content:center}
-            .music-grid{grid-template-columns:1fr}
-            .season-grid,.encyclopedia-grid{grid-template-columns:1fr;gap:14px}
-            .modal-body{flex-direction:column}
-            .modal-video{max-height:45vh}
-            .header{padding:0 12px}
-            .trial-popup{max-width:260px;padding:12px 16px;bottom:16px;right:16px}
-            .song-card .card-cover{width:120px;height:120px}
-            .song-card .card-title{font-size:1.2rem}
-            .comment-input-area{flex-direction:column}
-            .comment-input-area input[type="text"]{width:100%}
-            .comment-input-area .name-input{flex:1;min-width:100px}
-            .main-search .search-wrapper{flex-direction:column;border-radius:30px;padding:6px}
-            .main-search input{width:100%;padding:10px 14px}
-            .main-search .search-btn{width:100%;padding:8px;border-radius:30px}
-            .search-suggestions{position:static;margin-top:4px}
-            .back-to-top{bottom:70px;right:16px;width:36px;height:36px;font-size:1rem}
-            .side-cards{grid-template-columns:1fr}
-            .friend-card{flex-direction:column;text-align:center;padding:24px}
-            .friend-card .friend-link{white-space:normal;width:100%;text-align:center}
-            .friend-card img{width:80px;height:80px}
-            .friend-card .friend-info .fname{font-size:1.4rem}
-            .friend-section{padding:24px 20px}
-            .abby-grid{grid-template-columns:1fr}
-            .detail-modal{width: 90vw !important; height: 85vh !important;}
+        /* 黑夜模式 */
+        body.dark {
+            --bg-body: #090b10;
+            --bg-panel: rgba(18, 22, 33, 0.85);
+            --bg-nav: rgba(9, 11, 16, 0.8);
+            --text-main: #F2F5F9;
+            --text-muted: #8C99AD;
+            --border: rgba(255, 255, 255, 0.08);
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
-        @media (max-width:480px){
-            .logo-text{font-size:1rem}
-            .logo-area img{width:30px;height:30px}
-            .header-tools .lang-switch,.header-tools .theme-switch{padding:3px 8px;font-size:0.7rem}
-            .site-name{font-size:1.5rem}
-            .hero-center{margin:20px 0 30px}
-            .news-title{font-size:1.1rem}
-            .interact-section h3{font-size:1.1rem}
-            .comment-item{font-size:0.85rem}
-            .comment-input-area .name-input{flex:1 1 100%}
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: background 0.5s, color 0.5s;
+            overflow-x: hidden;
+            /* 移除强制滚动吸附，改为平滑滚动 */
+            scroll-behavior: smooth;
+        }
+
+        /* 全局滚动条美化 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-body); }
+        ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* 背景网格 */
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px; z-index: -1; pointer-events: none; opacity: 0.3;
+        }
+
+        /* ================= 滚动渐显动画 (类米哈游视差) ================= */
+        .reveal {
+            opacity: 0; transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* ================= 导航栏 ================= */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 20px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--bg-nav); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000; transition: var(--transition);
+        }
+        .nav-brand { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 900; font-style: italic; color: var(--primary); letter-spacing: 1px; cursor: pointer;}
+        .nav-brand img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary); }
+        
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a {
+            color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            text-transform: uppercase; letter-spacing: 1px; position: relative; cursor: pointer;
+            padding: 5px 0; transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: var(--transition); box-shadow: 0 0 10px var(--primary);
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        
+        .nav-tools { display: flex; align-items: center; gap: 15px; }
+        .icon-btn { background: none; border: none; color: var(--text-main); font-size: 1.2rem; cursor: pointer; transition: var(--transition); }
+        .icon-btn:hover { color: var(--primary); transform: scale(1.1); }
+
+        /* 语言下拉菜单 */
+        .lang-dropdown { position: relative; }
+        .lang-btn { background: rgba(128,128,128,0.1); border: 1px solid var(--border); padding: 6px 12px; border-radius: 4px; font-weight: 600; color: var(--text-main); cursor: pointer; display: flex; align-items: center; gap: 6px;}
+        .lang-menu {
+            position: absolute; top: 100%; right: 0; margin-top: 10px; background: var(--bg-panel);
+            border: 1px solid var(--border); border-radius: 4px; display: none; flex-direction: column; min-width: 120px;
+            box-shadow: var(--card-shadow); overflow: hidden; backdrop-filter: blur(20px);
+        }
+        .lang-dropdown:hover .lang-menu { display: flex; }
+        .lang-menu button { background: none; border: none; padding: 10px 20px; text-align: left; color: var(--text-main); cursor: pointer; transition: var(--transition); font-size: 0.9rem;}
+        .lang-menu button:hover { background: rgba(255, 215, 0, 0.1); color: var(--primary); }
+
+        .mobile-menu-btn { display: none; }
+
+        /* ================= 页面通用结构 ================= */
+        .page { display: none; }
+        .page.active-page { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* 章节容器 */
+        .section-container { padding: 120px 10% 80px; max-width: 1400px; margin: 0 auto; }
+        .section-header { margin-bottom: 50px; position: relative; }
+        .section-title { font-size: 2.5rem; font-weight: 900; font-style: italic; text-transform: uppercase; }
+        .section-title span { color: var(--primary); }
+        .section-line { width: 60px; height: 4px; background: var(--accent); margin-top: 10px; box-shadow: 0 0 10px var(--accent); }
+
+        /* ================= 首页 (Hero) ================= */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; padding: 0 10%; position: relative; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('assets/bg.jpg') center/cover no-repeat; z-index: -2;
+            filter: brightness(0.6); /* 白天暗一点，突出文字 */
+            transform: scale(1.05); animation: slowZoom 20s infinite alternate;
+        }
+        body.dark .hero-bg { filter: brightness(0.3) saturate(1.2); }
+        @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+        .hero-content { max-width: 800px; z-index: 10; }
+        .hero-subtitle { color: var(--accent); font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 15px; font-size: 1rem; display: flex; align-items: center; gap: 10px; }
+        .hero-subtitle::before { content: ''; display: block; width: 30px; height: 2px; background: var(--accent); }
+        .hero-title { font-size: 4.5rem; font-weight: 900; font-style: italic; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; text-shadow: 0 10px 30px rgba(0,0,0,0.5); color: #fff;}
+        .hero-title span { color: var(--primary); display: block; -webkit-text-stroke: 1px var(--primary); color: transparent; }
+        .hero-desc { font-size: 1.1rem; color: #E2E8F0; margin-bottom: 30px; line-height: 1.8; text-shadow: 0 2px 10px rgba(0,0,0,0.5); max-width: 600px;}
+        
+        /* 首页搜索框 */
+        .hero-search { display: flex; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 5px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-width: 500px; backdrop-filter: blur(10px); }
+        .hero-search input { flex: 1; background: none; border: none; padding: 12px 20px; color: #fff; outline: none; font-size: 1rem; }
+        .hero-search input::placeholder { color: rgba(255,255,255,0.6); }
+        .hero-search button { background: var(--primary); border: none; color: #000; padding: 0 25px; border-radius: 6px; font-weight: 800; font-style: italic; cursor: pointer; transition: var(--transition); }
+        .hero-search button:hover { background: #fff; transform: scale(0.98); }
+
+        .btn-group { display: flex; gap: 20px; }
+        .btn-primary, .btn-secondary {
+            padding: 15px 35px; font-size: 1rem; font-weight: 800; font-style: italic; text-transform: uppercase;
+            cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+        }
+        .btn-primary { background: var(--primary); color: #000; border: none; box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+        .btn-primary:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5); }
+        .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); border-color: var(--primary); transform: translateY(-3px); }
+
+        /* ================= 卡片网格 (游戏风格) ================= */
+        .content-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .game-card {
+            background: var(--bg-panel); border: 1px solid var(--border);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+            transition: var(--transition); display: flex; flex-direction: column; cursor: pointer; box-shadow: var(--card-shadow);
+        }
+        .game-card:hover { transform: translateY(-8px); border-color: var(--primary); }
+        .card-img-wrap { height: 180px; overflow: hidden; position: relative; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .game-card:hover .card-img-wrap img { transform: scale(1.1); }
+        
+        /* 平台 Tag */
+        .tag { position: absolute; top: 15px; left: 15px; padding: 5px 12px; font-size: 0.75rem; font-weight: 800; color: #fff; }
+        .tag-bili { background: #fb7299; } .tag-yt { background: #ff0000; } .tag-x { background: #000; border: 1px solid #333; } .tag-douyin { background: #000; border: 1px solid #333; }
+        
+        .card-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+        .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
+
+        /* 查看更多按钮 */
+        .btn-view-more {
+            display: block; margin: 40px auto 0; padding: 12px 40px; background: transparent;
+            border: 2px solid var(--primary); color: var(--primary); font-weight: 800; font-style: italic;
+            border-radius: 30px; cursor: pointer; transition: var(--transition); text-transform: uppercase;
+        }
+        .btn-view-more:hover { background: var(--primary); color: #000; box-shadow: 0 0 20px rgba(255,215,0,0.4); }
+
+        /* ================= 百科 / 歌单 / 关于 ================= */
+        .tabs { display: flex; gap: 15px; margin-bottom: 30px; }
+        .tab-btn { background: none; border: 1px solid var(--border); padding: 10px 25px; border-radius: 30px; color: var(--text-muted); cursor: pointer; font-weight: 600; transition: var(--transition); }
+        .tab-btn.active { background: var(--primary); color: #000; border-color: var(--primary); box-shadow: 0 0 15px rgba(255,215,0,0.3); }
+        .wiki-search { width: 100%; max-width: 400px; padding: 12px 20px; background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-main); border-radius: 30px; margin-bottom: 30px; outline: none; }
+        .wiki-search:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(0,229,255,0.2); }
+
+        .about-block { background: var(--bg-panel); padding: 30px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; }
+        .about-block h3 { color: var(--accent); font-size: 1.3rem; margin-bottom: 15px; }
+        .about-block p { color: var(--text-muted); margin-bottom: 10px; line-height: 1.8; }
+
+        /* 社交/好友 */
+        .social-card { display: flex; align-items: center; padding: 20px; gap: 15px; }
+        .social-card i { font-size: 2rem; width: 40px; text-align: center; }
+        .friend-box { display: flex; align-items: center; gap: 20px; background: var(--bg-panel); padding: 25px; border: 1px solid var(--border); border-radius: 12px; margin-top: 30px; }
+
+        /* ================= 弹窗 ================= */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 2000; display: none; opacity: 0; transition: 0.3s; }
+        .modal-overlay.active { display: block; opacity: 1; }
+        .modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 800px; max-height: 85vh; background: var(--bg-panel); border: 1px solid var(--border); z-index: 2001; display: none; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-radius: 12px; overflow: hidden; backdrop-filter: blur(20px);}
+        .modal-header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .modal-title { font-size: 1.5rem; color: var(--primary); font-style: italic; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; color: var(--text-main); cursor: pointer; }
+        .modal-body { padding: 20px; overflow-y: auto; color: var(--text-main); line-height: 1.8; }
+
+        /* ================= 响应式 ================= */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; position: absolute; top: 80px; left: 0; width: 100%; background: var(--bg-nav); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); backdrop-filter: blur(20px);}
+            .nav-links.open { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero-title { font-size: 3rem; }
+            .section-container { padding-top: 100px; }
+            .content-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body class="light">
-    <div class="top-banner">
-        <img src="assets/ccllt.webp" alt="网站横幅" onerror="this.src='https://placehold.co/1920x200/2c3e50/ffd966?text=Banner'">
-    </div>
 
-    <div class="header-wrapper">
-        <div class="header">
-            <div class="logo-area">
-                <img src="assets/tx.jpg" alt="头像" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2245%22%20fill%3D%22%23ffd966%22%2F%3E%3C%2Fsvg%3E'">
-                <span class="logo-text">蛋仔小鄒呀</span>
-            </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a class="nav-link active" data-page="home">🏠 首页</a></li>
-                <li><a class="nav-link" data-page="season">🎬 赛季动画PV</a></li>
-                <li><a class="nav-link" data-page="music">🎵 推荐歌单</a></li>
-                <li><a class="nav-link" data-page="encyclopedia">📖 蛋仔百科</a></li>
-                <li><a class="nav-link" data-page="anniversary">🎂 周年庆大合照</a></li>
-                <li><a class="nav-link" data-page="social">📱 互动交流</a></li>
-            </ul>
-            <div class="header-tools">
-                <div class="lang-switch" id="langToggle">繁</div>
-                <div class="theme-switch" id="themeToggle">夜晚</div>
-                <button class="hamburger" id="hamburger" aria-label="菜单">☰</button>
-            </div>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-brand" onclick="showPage('home')">
+            <img src="assets/tx.jpg" alt="Logo" onerror="this.src='https://placehold.co/100x100/333/FFD700?text=Z'">
+            <span>dzxzy.github.io</span>
         </div>
-    </div>
+        
+        <ul class="nav-links" id="navMenu">
+            <li><a class="active" data-page="home" data-i18n="navHome">首页</a></li>
+            <li><a data-page="creation" data-i18n="navCreation">创作矩阵</a></li>
+            <li><a data-page="encyclopedia" data-i18n="navEncyclopedia">蛋仔百科</a></li>
+            <li><a data-page="season" data-i18n="navSeason">赛季PV</a></li>
+            <li><a data-page="music" data-i18n="navMusic">推荐歌单</a></li>
+            <li><a data-page="social" data-i18n="navSocial">社交平台</a></li>
+            <li><a data-page="about" data-i18n="navAbout">关于网站</a></li>
+        </ul>
 
-    <div class="main-content container">
-        <div id="homePage" class="page active-page">
-            <div class="hero-center">
-                <img src="assets/tx.jpg" alt="蛋仔小鄒呀" class="avatar-large" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2245%22%20fill%3D%22%23ffd966%22%2F%3E%3C%2Fsvg%3E'">
-                <div class="site-name">蛋仔小鄒呀</div>
-                <div class="site-domain">dzxzy.github.io</div>
-                <div class="main-search">
-                    <div class="search-wrapper">
-                        <input type="text" id="mainSearchInput" placeholder="搜索赛季、角色、视频..." autocomplete="off">
-                        <button class="search-btn" id="mainSearchBtn">🔍 搜索</button>
-                    </div>
-                    <div class="search-suggestions" id="searchSuggestions"></div>
-                </div>
-                <div class="search-results-area" id="searchResultsArea">
-                    <div class="result-grid" id="searchResultGrid"></div>
-                </div>
-            </div>
-
-            <div class="side-cards">
-                <div class="side-card">
-                    <h4>🎬 最新赛季</h4>
-                    <ul>
-                        <li onclick="performSearch('S34-异界大冒险')">异界大冒险</li>
-                        <li onclick="performSearch('S33-精灵幻梦')">精灵幻梦</li>
-                        <li onclick="performSearch('S32-惊魂盛典')">惊魂盛典</li>
-                        <li onclick="performSearch('S31-西湖寻缘')">西湖寻缘</li>
-                    </ul>
-                </div>
-                <div class="side-card">
-                    <h4>🌟 热门角色</h4>
-                    <ul>
-                        <li onclick="performSearch('剧院首席露希')">剧院首席露希</li>
-                        <li onclick="performSearch('流火精灵舞舞')">流火精灵舞舞</li>
-                        <li onclick="performSearch('雪原之心伊芙')">雪原之心伊芙</li>
-                        <li onclick="performSearch('主唱曜星')">主唱曜星</li>
-                        <li onclick="performSearch('北极兔卢米')">北极兔卢米</li>
-                        <li onclick="performSearch('焰心龙女芙瑞')">焰心龙女芙瑞</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="news-section">
-                <div class="news-title">📢 最新公告</div>
-                <div class="news-list" id="newsList"></div>
-            </div>
-        </div>
-
-        <div id="seasonPage" class="page">
-            <h2 style="text-align:center;margin-bottom:20px;">🎬 蛋仔派对赛季动画PV 🎬</h2>
-            <div style="margin-bottom:20px;text-align:center;">
-                <input type="text" id="seasonSearchInput" placeholder="🔍 搜索视频标题..." style="width:100%;max-width:600px;padding:14px 24px;border-radius:60px;border:var(--card-border);background:var(--card-bg);color:var(--text-color);outline:none;font-size:1.05rem;backdrop-filter:blur(12px);">
-            </div>
-            <div id="videoContainer" class="season-grid"></div>
-        </div>
-
-        <div id="musicPage" class="page">
-            <h2 style="text-align:center;margin-bottom:24px;">🎵 推荐歌单 🎵</h2>
-            <div id="musicGrid" class="music-grid"></div>
-            <p style="text-align:center;margin:24px 0;color:var(--title-color);" id="musicFooterNote">更多歌单正在加入中，敬请期待。<br>以上所推荐歌单来源均来自于网易云音乐。</p>
-        </div>
-
-        <div id="encyclopediaPage" class="page">
-            <h2 id="encyclopediaPageTitle" style="text-align:center;margin-bottom:24px;">📖 蛋仔百科 📖</h2>
+        <div class="nav-tools">
+            <button class="icon-btn" id="themeToggle" title="切换模式"><i class="fas fa-moon"></i></button>
             
-            <div class="encyclopedia-tabs">
-                <button id="tabSkin" class="ency-tab-btn active" onclick="switchEncyclopediaTab('skin')">派对季皮肤百科</button>
-                <button id="tabAbby" class="ency-tab-btn" onclick="switchEncyclopediaTab('abby')">艾比百科</button>
-            </div>
-
-            <div id="skinEncyclopediaContent">
-                <div class="search-bar">
-                    <input type="text" id="encyclopediaSearch" placeholder="🔍 搜索赛季名或角色名">
+            <div class="lang-dropdown">
+                <button class="lang-btn"><i class="fas fa-globe"></i> <span id="currentLangText">简</span></button>
+                <div class="lang-menu">
+                    <button onclick="switchLanguage('zh-CN')">简体中文</button>
+                    <button onclick="switchLanguage('zh-TW')">繁體中文</button>
+                    <button onclick="switchLanguage('en')">English</button>
+                    <button onclick="switchLanguage('ja')">日本語</button>
+                    <button onclick="switchLanguage('ko')">한국어</button>
                 </div>
-                <div class="hot-search-encyclopedia" id="encyHotSearch"></div>
-                <div id="encyclopediaContainer" class="encyclopedia-grid"></div>
-                <div class="loading-indicator" id="loadingSkin">加载中...</div>
             </div>
+            
+            <button class="icon-btn mobile-menu-btn" id="mobileBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
 
-            <div id="abbyEncyclopediaContent" style="display:none;">
-                <div class="search-bar">
-                    <input type="text" id="abbySearchInput" placeholder="🔍 搜索艾比名字或编号">
+    <!-- 1. 首页 -->
+    <section id="homePage" class="page active-page" style="padding:0;">
+        <div class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content reveal active">
+                <div class="hero-subtitle" data-i18n="heroSub">Official Creator Hub</div>
+                <h1 class="hero-title" data-i18n="heroTitle">蛋仔小鄒呀<span>个人官方网站</span></h1>
+                <p class="hero-desc" data-i18n="heroDesc">探索最全面的蛋仔派对资料库，观看最新赛季解析，查阅最全的皮肤与艾比图鉴，以及分享我的全平台视频创作。</p>
+                
+                <div class="hero-search">
+                    <input type="text" id="homeSearchInput" data-i18n="searchPlaceholder" placeholder="搜索赛季、角色或百科...">
+                    <button onclick="doSearch()" data-i18n="btnSearch">搜索</button>
                 </div>
-                <div class="abby-grid" id="abbyGridContainer"></div>
-                <div class="loading-indicator" id="loadingAbby">加载中...</div>
-            </div>
-        </div>
 
-        <div id="anniversaryPage" class="page">
-            <div style="text-align:center;padding:10px 0 20px">
-                <div style="font-size:3.5rem;animation:floatBalloon 3s ease-in-out infinite">🎂</div>
-                <h2 style="font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#ff6bff);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientMove 3s ease-in-out infinite;margin:8px 0">
-                    🎉 周年庆大合照 🎉
-                </h2>
-                <p style="font-size:1.1rem;opacity:0.8">蛋仔派对 · 历年周年大合照</p>
-            </div>
-            <div class="anniversary-card">
-                <div class="card-title">🎂 四周年大合照</div>
-                <img class="anniversary-photo" src="assets/sizn.jpg" alt="四周年大合照" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22400%22%3E%3Crect%20width%3D%22800%22%20height%3D%22400%22%20fill%3D%22%23ffd93d%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22200%22%20text-anchor%3D%22middle%22%20font-size%3D%2230%22%20fill%3D%22%23ff6b6b%22%3E🎂%20四周年大合照%20🎂%3C%2Ftext%3E%3C%2Fsvg%3E'">
-            </div>
-            <div class="anniversary-card">
-                <div class="card-title" style="background:linear-gradient(135deg,#6bcb77,#4d96ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🎂 三周年大合照</div>
-                <img class="anniversary-photo" src="assets/szn.jpg" alt="三周年大合照" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22400%22%3E%3Crect%20width%3D%22800%22%20height%3D%22400%22%20fill%3D%22%236bcb77%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22200%22%20text-anchor%3D%22middle%22%20font-size%3D%2230%22%20fill%3D%22%23fff%22%3E🎂%20三周年大合照%20🎂%3C%2Ftext%3E%3C%2Fsvg%3E'">
-            </div>
-            <div class="anniversary-card">
-                <div class="card-title" style="background:linear-gradient(135deg,#ffd93d,#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🎂 二周年大合照</div>
-                <img class="anniversary-photo" src="assets/ezn.jpg" alt="二周年大合照" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22400%22%3E%3Crect%20width%3D%22800%22%20height%3D%22400%22%20fill%3D%22%23ffd93d%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22200%22%20text-anchor%3D%22middle%22%20font-size%3D%2230%22%20fill%3D%22%23ff6b6b%22%3E🎂%20二周年大合照%20🎂%3C%2Ftext%3E%3C%2Fsvg%3E'">
-            </div>
-            <div class="anniversary-card">
-                <div class="card-title" style="background:linear-gradient(135deg,#4d96ff,#6bcb77);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🎂 一周年大合照</div>
-                <img class="anniversary-photo" src="assets/yzn.jpg" alt="一周年大合照" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22400%22%3E%3Crect%20width%3D%22800%22%20height%3D%22400%22%20fill%3D%22%234d96ff%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22200%22%20text-anchor%3D%22middle%22%20font-size%3D%2230%22%20fill%3D%22%23fff%22%3E🎂%20一周年大合照%20🎂%3C%2Ftext%3E%3C%2Fsvg%3E'">
-            </div>
-            <div style="background:var(--card-bg);border-radius:28px;padding:24px;border:var(--card-border);margin:24px 0;text-align:center;backdrop-filter:blur(20px);">
-                <p style="font-size:1.2rem;font-weight:600;color:var(--title-color)">🎈 周年寄语</p>
-                <p style="margin-top:8px;line-height:1.6">从一周年到四周年，感谢每一位蛋仔的陪伴！<br>愿我们继续一起，创造更多美好的回忆！</p>
-                <div style="margin-top:16px;font-size:2rem;letter-spacing:8px">🎂🎈✨🥳</div>
-            </div>
-        </div>
-
-        <div id="socialPage" class="page">
-            <h2 style="text-align:center;">📱 互动交流</h2>
-            <div class="intro-card" id="aboutAuthor">
-                <div style="font-size:1.3rem;font-weight:bold;">🎉 关于作者</div>
-                <div id="authorText"></div>
-            </div>
-            <!-- 合并进来的“关于好友” -->
-            <div class="friend-section">
-                <h3>🌟 我的好友</h3>
-                <div class="friend-card">
-                    <img src="assets/friend.jpg" alt="好友头像" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffd966%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20font-size%3D%2230%22%20fill%3D%22%23ff6b6b%22%3E👤%3C%2Ftext%3E%3C%2Fsvg%3E'">
-                    <div class="friend-info">
-                        <div class="fname">搞电脑的查拉</div>
-                        <div class="fdesc">💻 电脑技术爱好者 · 蛋仔派对玩家</div>
-                    </div>
-                    <a href="https://biyonfu.github.io" target="_blank" class="friend-link">去她的网站 →</a>
+                <div class="btn-group">
+                    <a onclick="showPage('creation')" class="btn-primary" data-i18n="btnExplore">探索内容 <i class="fas fa-arrow-right"></i></a>
+                    <a onclick="showPage('encyclopedia')" class="btn-secondary" data-i18n="btnWiki">进入百科</a>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div id="footerFloat" class="footer-float">
-        <div class="footer-content">
-            <div class="footer-left">
-                <span style="font-weight:500;">📱 找到我</span>
-                <div class="footer-social" id="footerSocial"></div>
+    <!-- 2. 创作矩阵 -->
+    <section id="creationPage" class="page">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title" data-i18n="titleCreation">CREATOR <span>MATRIX</span></h2>
+                <div class="section-line"></div>
             </div>
-            <div class="footer-copyright">网站所有 © 蛋仔小鄒呀</div>
+            <div class="content-grid reveal delay-1" id="globalContentGrid"></div>
         </div>
-    </div>
+    </section>
 
-    <div id="trialPopup" class="trial-popup">
-        <div class="popup-header">
-            <strong>⚠️ 试运行公告</strong>
-            <span class="popup-close" onclick="closeTrialPopup()">✕</span>
+    <!-- 3. 蛋仔百科 -->
+    <section id="encyclopediaPage" class="page">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title" data-i18n="titleWiki">ENCYCLOPEDIA <span>DATA</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="tabs reveal delay-1">
+                <button class="tab-btn active" id="tabSkin" onclick="switchTab('skin')" data-i18n="tabSkin">派对季皮肤</button>
+                <button class="tab-btn" id="tabAbby" onclick="switchTab('abby')" data-i18n="tabAbby">艾比图鉴</button>
+            </div>
+            <input type="text" class="wiki-search reveal delay-1" id="wikiSearchInput" placeholder="搜索名称..." data-i18n="searchPlaceholder">
+            
+            <div class="content-grid" id="wikiGrid"></div>
+            <!-- 查看更多按钮 -->
+            <button class="btn-view-more" id="btnWikiMore" onclick="toggleWikiExpand()" data-i18n="btnViewMore">查看更多</button>
         </div>
-        <div style="font-size:.9rem;">
-            <p>本网站目前处于试运行阶段，部分功能仍在完善中。</p>
-            <p>赛季动画及彩蛋搜索已可用，更多精彩内容即将上线，感谢您的支持！</p>
-            <p style="margin-top:6px;font-size:.75rem;">弹窗将在5秒后自动关闭</p>
-        </div>
-    </div>
+    </section>
 
-    <div id="videoModal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal()">&times;</span>
-            <div class="modal-body">
-                <video id="modalVideo" class="modal-video" controls></video>
-                <div class="modal-info">
-                    <h3 id="modalTitle"></h3>
-                    <p id="modalDesc"></p>
+    <!-- 4. 赛季PV -->
+    <section id="seasonPage" class="page">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title" data-i18n="navSeason">SEASON <span>PV</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="content-grid" id="seasonGrid"></div>
+            <!-- 查看更多按钮 -->
+            <button class="btn-view-more" id="btnSeasonMore" onclick="toggleSeasonExpand()" data-i18n="btnViewMore">查看更多</button>
+        </div>
+    </section>
+
+    <!-- 5. 推荐歌单 -->
+    <section id="musicPage" class="page">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title" data-i18n="navMusic">MUSIC <span>PLAYLIST</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="content-grid" id="musicGrid"></div>
+        </div>
+    </section>
+
+    <!-- 6. 社交平台 -->
+    <section id="socialPage" class="page">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title" data-i18n="navSocial">SOCIAL <span>PLATFORMS</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="content-grid reveal delay-1" id="socialGrid"></div>
+            
+            <div class="friend-box reveal delay-2">
+                <img src="assets/friend.jpg" style="width:70px; height:70px; border-radius:50%; border:2px solid var(--primary);" onerror="this.src='https://placehold.co/100x100/333/fff?text=F'">
+                <div style="flex:1;">
+                    <h4 style="font-size:1.2rem; margin-bottom:5px;">搞电脑的查拉</h4>
+                    <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="friendDesc">电脑技术爱好者 · 蛋仔派对玩家</p>
                 </div>
+                <a href="https://biyonfu.github.io" target="_blank" class="btn-secondary" style="padding:10px 20px; font-size:0.9rem;" data-i18n="btnVisit">前往网站</a>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div id="detailOverlay" class="detail-overlay"></div>
-    <div id="detailModal" class="detail-modal">
-        <div class="detail-header">
-            <div class="detail-title" id="detailTitle"></div>
-            <button class="detail-close" id="detailCloseBtn" aria-label="关闭">&times;</button>
+    <!-- 7. 关于网站 -->
+    <section id="aboutPage" class="page">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title" data-i18n="navAbout">ABOUT <span>WEBSITE</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-block reveal delay-1">
+                <h3 data-i18n="aboutInfoTitle">网站信息</h3>
+                <p><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
+                <p><strong data-i18n="aboutVersion">版本号：</strong>v2.1.0 (Mihoyo-Style Scroll Edition)</p>
+                <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">我是一名热爱《蛋仔派对》的视频创作者与内容分享者。本网站致力于提供便捷的资料查询与内容聚合服务，在这里你可以查阅游戏百科、观看赛季PV，以及了解我在各大平台的最新创作动态。网站采用了最新的沉浸式滚动UI与多语言适配。</span></p>
+            </div>
+            <div class="about-block reveal delay-2">
+                <h3 data-i18n="aboutNewsTitle">历史更新公告</h3>
+                <div class="news-list" id="aboutNewsList"></div>
+            </div>
+            
+            <!-- 流浪地球3 隐藏彩蛋 -->
+            <div id="wanderingEarthEgg" style="text-align:center; margin-top: 50px; opacity: 0.3; cursor: pointer; transition: 0.3s;" title="点击查看彩蛋" onclick="mossAlert()">
+                <i class="fas fa-globe" style="font-size: 2rem;"></i>
+                <p style="font-size: 0.8rem; margin-top: 10px; letter-spacing: 2px;">550W / MOSS</p>
+            </div>
         </div>
-        <div class="detail-body" id="detailBody">
-            <div class="detail-meta" id="detailMeta"></div>
-            <div id="detailContent"></div>
-        </div>
-    </div>
+    </section>
 
-    <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+    <!-- 弹窗 -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-box" id="modalBox">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">TITLE</h3>
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
 
     <script>
-        var OWNER_PASSWORD_HASH = '';
-        var zhMap = { '简': '簡', '繁': '繁', '体': '體', '中': '中', '文': '文', '网': '網', '站': '站', '首': '首', '页': '頁', '关': '關', '于': '於', '作': '作', '者': '者', '合': '合', '建': '建', '议': '議', '邮': '郵', '箱': '箱', '社': '社', '交': '交', '平': '平', '台': '台', '互': '互', '动': '動', '流': '流', '素': '素', '材': '材', '推': '推', '荐': '薦', '留': '留', '言': '言', '调': '調', '试': '試', '期': '期', '待': '待', '视': '視', '频': '頻', '标': '標', '题': '題', '介': '介', '搜': '搜', '索': '索', '赛': '賽', '季': '季', '画': '畫', '歌': '歌', '单': '單', '蛋': '蛋', '仔': '仔', '派': '派', '对': '對', '厅': '廳', '音': '音', '乐': '樂', '更': '更', '多': '多', '正': '正', '在': '在', '加': '加', '入': '入', '敬': '敬', '请': '請', '以': '以', '上': '上', '所': '所', '来': '來', '源': '源', '均': '均', '自': '自', '易': '易', '云': '雲', '百': '百', '科': '科', '暂': '暫', '未': '未', '引': '引', '入': '入', '查': '查', '看': '看', '下': '下', '载': '載', '点': '點', '击': '擊', '进': '進', '入': '入', '全': '全', '部': '部', '支': '支', '持': '持', '预': '預', '览': '覽', '和': '和', '该': '該', '功': '功', '能': '能', '还': '還', '完': '完', '善': '善', '移': '移', '步': '步', '方': '方', '的': '的', '专': '專', '属': '屬', '每': '每', '部': '部', '皆': '皆', '无': '無', '需': '需', '付': '付', '费': '費', '实': '實', '时': '時', '新': '新', '即': '即', '传': '傳', '吧': '吧', '没': '沒', '有': '有', '找': '找', '到': '到', '相': '相', '关': '關', '内': '內', '容': '容', '运': '運', '行': '行', '馈': '饋', '反': '反', '回': '回', '顶': '頂', '部': '部', '热': '熱', '门': '門', '词': '詞', '条': '條', '庆': '慶', '周': '週', '年': '年', '快': '快', '乐': '樂', '异': '異', '界': '界', '大': '大', '冒': '冒', '险': '險', '共': '共', '赴': '赴', '伴': '伴', '如': '如', '故': '故' };
-        function toTraditional(text) { if (!text) return text; return text.replace(/[一-龥]/g, function(ch) { return zhMap[ch] || ch; }); }
-        function toSimplified(text) { var tradMap = {}; for (var k in zhMap) { tradMap[zhMap[k]] = k; } if (!text) return text; return text.replace(/[一-龥]/g, function(ch) { return tradMap[ch] || ch; }); }
-
-        var currentLang = 'zh-CN';
-        var texts = {
-            'zh-CN': {
-                siteTitle: '蛋仔小鄒呀 | 个人公开网站', navHome: '🏠 首页', navSeason: '🎬 赛季动画PV', navMusic: '🎵 推荐歌单', navEncyclopedia: '📖 蛋仔百科', navAnniversary: '🎂 周年庆大合照', navSocial: '📱 互动交流',
-                themeToggleNight: '夜晚', themeToggleDay: '白天', langToggle: '繁', heroDomain: 'dzxzy.github.io', searchPlaceholder: '搜索赛季、角色、视频...', newsTitle: '📢 最新公告',
-                newsItems: [
-                    { date: '2026-11-20', content: '🎬 新增S34赛季动画PV「异界大冒险」！' },
-                    { date: '2026-09-01', content: '🎬 新增S32赛季动画PV「惊魂盛典」！' },
-                    { date: '2026-06-13', content: '📖 新增蛋仔百科一栏。（部分功能仍在试运行中。）' },
-                    { date: '2026-06-10', content: '🎵 歌单推荐新增「蛋仔派对艾比大陆背景音乐」歌单' },
-                    { date: '2026-06-01', content: '✨ 网站开启试运行，部分功能持续优化中，感谢支持！' }
-                ],
-                seasonTitle: '🎬 蛋仔派对赛季动画PV 🎬', seasonSearchPlaceholder: '🔍 搜索视频标题...', musicTitle: '🎵 推荐歌单 🎵', musicFooterNote: '更多歌单正在加入中，敬请期待。<br>以上所推荐歌单来源均来自于网易云音乐。',
-                encyclopediaTitle: '📖 蛋仔百科 📖', encyclopediaTabSkin: '派对季皮肤百科', encyclopediaTabAbby: '艾比百科', encyclopediaSearchPlaceholder: '🔍 搜索赛季名或角色名', abbySearchPlaceholder: '🔍 搜索艾比名字或编号',
-                socialTitle: '📱 互动交流', aboutAuthorTitle: '🎉 关于作者',
-                aboutAuthorText: '🎮 《蛋仔派对》S11玩家<br>📹 所有素材均通过特殊渠道获得，可用作视频二创、剪辑，也可用作收藏<br>💡 免费使用，但请务必标注出处 —— 你的支持是我更新的动力<br>📩 合作建议：邮箱1127205258@qq.com📮，也可通过上方社交平台找到我～',
-                footerLeft: '📱 找到我', footerCopyright: '网站所有 © 蛋仔小鄒呀',
-                trialTitle: '⚠️ 试运行公告', trialText: '本网站目前处于试运行阶段，部分功能仍在完善中。<br>赛季动画及彩蛋搜索已可用，更多精彩内容即将上线，感谢您的支持！',
-                trialAutoClose: '弹窗将在5秒后自动关闭', downloadBtn: '⬇️ 下载', musicListen: '🎧 去网易云听歌 →', noVideoFound: '😭 没有找到相关视频', noEncyclopediaFound: '😭 没有找到相关内容',
-                viewBaike: '查看百科', notReady: '暂未引入', encyHotSearchLabel: '🔥 热词搜索：', noSearchResult: '😭 没有找到相关内容',
-                friendTitle: '👥 关于好友', friendName: '搞电脑的查拉', friendDesc: '💻 电脑技术爱好者 · 蛋仔派对玩家', friendLink: '去她的网站 →', viewDetail: '查看详情',
-                viewMoreNews: '查看更多公告', hideNews: '收起公告'
+        /* ================= 多语言字典 (修复所有标签) ================= */
+        const i18n = {
+            'zh-CN': { 
+                navHome: "首页", navCreation: "创作矩阵", navSeason: "赛季PV", navEncyclopedia: "蛋仔百科", navMusic: "推荐歌单", navSocial: "社交平台", navAbout: "关于网站", 
+                heroSub: "官方创作者枢纽", heroTitle: "蛋仔小鄒呀<span>个人官方网站</span>", 
+                heroDesc: "探索最全面的蛋仔派对资料库，观看最新赛季解析，查阅最全的皮肤与艾比图鉴，以及分享我的全平台视频创作。", 
+                btnExplore: "探索内容", btnWiki: "进入百科", btnSearch: "搜索", btnVisit: "前往网站",
+                titleCreation: "CREATOR <span>MATRIX</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", 
+                tabSkin: "派对季皮肤", tabAbby: "艾比图鉴", searchPlaceholder: "搜索名称...", 
+                btnViewMore: "查看更多", 
+                friendDesc: "电脑技术爱好者 · 蛋仔派对玩家",
+                aboutInfoTitle: "网站信息", aboutName: "名称：", aboutVersion: "版本号：", aboutDesc: "描述：", 
+                aboutDescText: "我是一名热爱《蛋仔派对》的视频创作者与内容分享者。本网站致力于提供便捷的资料查询与内容聚合服务，在这里你可以查阅游戏百科、观看赛季PV，以及了解我在各大平台的最新创作动态。网站采用了最新的沉浸式滚动UI与多语言适配。",
+                aboutNewsTitle: "历史更新公告"
             },
-            'zh-TW': {
-                siteTitle: '蛋仔小鄒呀 | 個人公開網站', navHome: '🏠 首頁', navSeason: '🎬 賽季動畫PV', navMusic: '🎵 推薦歌單', navEncyclopedia: '📖 蛋仔百科', navAnniversary: '🎂 週年慶大合照', navSocial: '📱 互動交流',
-                themeToggleNight: '夜晚', themeToggleDay: '白天', langToggle: '简', heroDomain: 'dzxzy.github.io', searchPlaceholder: '搜索賽季、角色、視頻...', newsTitle: '📢 最新公告',
-                newsItems: [
-                    { date: '2026-11-20', content: '🎬 新增S34賽季動畫PV「異界大冒險」！' },
-                    { date: '2026-09-01', content: '🎬 新增S32賽季動畫PV「驚魂盛典」！' },
-                    { date: '2026-06-13', content: '📖 新增蛋仔百科一欄。（部分功能仍在試運行中。）' },
-                    { date: '2026-06-10', content: '🎵 歌單推薦新增「蛋仔派對艾比大陸背景音樂」歌單' },
-                    { date: '2026-06-01', content: '✨ 網站開啟試運行，部分功能持續優化中，感謝支持！' }
-                ],
-                seasonTitle: '🎬 蛋仔派對賽季動畫PV 🎬', seasonSearchPlaceholder: '🔍 搜索視頻標題...', musicTitle: '🎵 推薦歌單 🎵', musicFooterNote: '更多歌單正在加入中，敬請期待。<br>以上所推薦歌單來源均來自於網易雲音樂。',
-                encyclopediaTitle: '📖 蛋仔百科 📖', encyclopediaTabSkin: '派對季皮膚百科', encyclopediaTabAbby: '艾比百科', encyclopediaSearchPlaceholder: '🔍 搜索賽季名或角色名', abbySearchPlaceholder: '🔍 搜索艾比名字或編號',
-                socialTitle: '📱 互動交流', aboutAuthorTitle: '🎉 關於作者',
-                aboutAuthorText: '🎮 《蛋仔派對》S11玩家<br>📹 所有素材均通過特殊渠道獲得，可用作視頻二創、剪輯，也可用作收藏<br>💡 免費使用，但請務必標註出處 —— 你的支持是我更新的動力<br>📩 合作建議：郵箱1127205258@qq.com📮，也可通過上方社交平台找到我～',
-                footerLeft: '📱 找到我', footerCopyright: '網站所有 © 蛋仔小鄒呀',
-                trialTitle: '⚠️ 試運行公告', trialText: '本網站目前處於試運行階段，部分功能仍在完善中。<br>賽季動畫及彩蛋搜索已可用，更多精彩內容即將上線，感謝您的支持！',
-                trialAutoClose: '彈窗將在5秒後自動關閉', downloadBtn: '⬇️ 下載', musicListen: '🎧 去網易雲聽歌 →', noVideoFound: '😭 沒有找到相關視頻', noEncyclopediaFound: '😭 沒有找到相關內容',
-                viewBaike: '查看百科', notReady: '暫未引入', encyHotSearchLabel: '🔥 熱詞搜索：', noSearchResult: '😭 沒有找到相關內容',
-                friendTitle: '👥 關於好友', friendName: '搞電腦的查拉', friendDesc: '💻 電腦技術愛好者 · 蛋仔派對玩家', friendLink: '去她的網站 →', viewDetail: '查看詳情',
-                viewMoreNews: '查看更多公告', hideNews: '收起公告'
+            'zh-TW': { 
+                navHome: "首頁", navCreation: "創作矩陣", navSeason: "賽季PV", navEncyclopedia: "蛋仔百科", navMusic: "推薦歌單", navSocial: "社交平台", navAbout: "關於網站", 
+                heroSub: "官方創作者樞紐", heroTitle: "蛋仔小鄒呀<span>個人官方網站</span>", 
+                heroDesc: "探索最全面的蛋仔派對資料庫，觀看最新賽季解析，查閱最全的皮膚與艾比圖鑑，以及分享我的全平台視頻創作。", 
+                btnExplore: "探索內容", btnWiki: "進入百科", btnSearch: "搜索", btnVisit: "前往網站",
+                titleCreation: "CREATOR <span>MATRIX</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", 
+                tabSkin: "派對季皮膚", tabAbby: "艾比圖鑑", searchPlaceholder: "搜索名稱...", 
+                btnViewMore: "查看更多", 
+                friendDesc: "電腦技術愛好者 · 蛋仔派對玩家",
+                aboutInfoTitle: "網站信息", aboutName: "名稱：", aboutVersion: "版本號：", aboutDesc: "描述：", 
+                aboutDescText: "我是一名熱愛《蛋仔派對》的視頻創作者與內容分享者。本網站致力於提供便捷的資料查詢與內容聚合服務，在這裡你可以查閱遊戲百科、觀看賽季PV，以及了解我在各大平台的最新創作動態。網站採用了最新的沉浸式滾動UI與多語言適配。",
+                aboutNewsTitle: "歷史更新公告"
+            },
+            'en': { 
+                navHome: "HOME", navCreation: "CREATOR", navSeason: "SEASON PV", navEncyclopedia: "WIKI", navMusic: "MUSIC", navSocial: "SOCIALS", navAbout: "ABOUT", 
+                heroSub: "OFFICIAL CREATOR HUB", heroTitle: "EGGY PARTY <span>OFFICIAL SITE</span>", 
+                heroDesc: "Explore the most comprehensive Eggy Party database. Watch season PVs, check skins & Abby encyclopedia, and see my latest video creations.", 
+                btnExplore: "EXPLORE", btnWiki: "ENTER WIKI", btnSearch: "SEARCH", btnVisit: "VISIT",
+                titleCreation: "CREATOR <span>MATRIX</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", 
+                tabSkin: "SEASON SKINS", tabAbby: "ABBY", searchPlaceholder: "Search...", 
+                btnViewMore: "VIEW MORE", 
+                friendDesc: "Tech Enthusiast · Eggy Party Player",
+                aboutInfoTitle: "Website Info", aboutName: "Name: ", aboutVersion: "Version: ", aboutDesc: "Description: ", 
+                aboutDescText: "I am a video creator and content sharer passionate about Eggy Party. This website aims to provide convenient data query and content aggregation services. You can check the wiki, watch season PVs, and see my latest creations. The website features an immersive scrolling UI and multilingual support.",
+                aboutNewsTitle: "Update History"
+            },
+            'ja': { 
+                navHome: "ホーム", navCreation: "クリエイター", navSeason: "シーズンPV", navEncyclopedia: "図鑑", navMusic: "音楽", navSocial: "SNS", navAbout: "サイト情報", 
+                heroSub: "公式クリエイターハブ", heroTitle: "エッグパーティー <span>公式サイト</span>", 
+                heroDesc: "エッグパーティーの最も包括的なデータベース。シーズンPV、スキン、アビー図鑑、最新の動画をチェック。", 
+                btnExplore: "探索する", btnWiki: "図鑑", btnSearch: "検索", btnVisit: "サイトへ",
+                titleCreation: "CREATOR <span>MATRIX</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", 
+                tabSkin: "シーズンスキン", tabAbby: "アビー", searchPlaceholder: "検索...", 
+                btnViewMore: "もっと見る", 
+                friendDesc: "テクノロジー愛好家・エッグパーティープレイヤー",
+                aboutInfoTitle: "サイト情報", aboutName: "名前：", aboutVersion: "バージョン：", aboutDesc: "説明：", 
+                aboutDescText: "私はエッグパーティーを愛する動画クリエイターです。このサイトでは、ゲーム図鑑、シーズンPV、最新の動画コンテンツを提供しています。最新のイマーシブスクロールUIと多言語対応を採用しています。",
+                aboutNewsTitle: "更新履歴"
+            },
+            'ko': { 
+                navHome: "홈", navCreation: "크리에이터", navSeason: "시즌 PV", navEncyclopedia: "도감", navMusic: "음악", navSocial: "SNS", navAbout: "사이트 정보", 
+                heroSub: "공식 크리에이터 허브", heroTitle: "에그 파티 <span>공식 사이트</span>", 
+                heroDesc: "에그 파티의 가장 포괄적인 데이터베이스를 탐험하세요. 시즌 PV 시청, 스킨 및 아비 도감 확인, 최신 비디오 제작.", 
+                btnExplore: "탐험하기", btnWiki: "도감 입장", btnSearch: "검색", btnVisit: "사이트 방문",
+                titleCreation: "CREATOR <span>MATRIX</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", 
+                tabSkin: "시즌 스킨", tabAbby: "아비 도감", searchPlaceholder: "검색...", 
+                btnViewMore: "더 보기", 
+                friendDesc: "컴퓨터 기술 애호가 · 에그 파티 플레이어",
+                aboutInfoTitle: "사이트 정보", aboutName: "이름: ", aboutVersion: "버전: ", aboutDesc: "설명: ", 
+                aboutDescText: "저는 에그 파티를 사랑하는 비디오 크리에이터입니다. 이 웹사이트는 편리한 데이터 조회 및 콘텐츠 집계 서비스를 제공합니다. 도감, 시즌 PV 및 최신 비디오를 확인할 수 있습니다. 최신 몰입형 스크롤 UI와 다국어 지원을 제공합니다.",
+                aboutNewsTitle: "업데이트 내역"
             }
         };
 
+        // 全局公告
+        const newsData = [
+            { date: '2026-12-13', content: '🚀 网站 v2.1.0 更新：全新沉浸式滚动体验，新增歌单与折叠功能！' },
+            { date: '2026-11-28', content: '🎉 网站 2.0.0 大版本更新，全新UI与多语言支持！' },
+            { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 号艾比资料。' }
+        ];
+
+        // 创作数据
+        const allContent = [
+            { platform: "BiliBili", lang: ["zh-CN", "zh-TW"], icon: "fa-brands fa-bilibili", class: "tag-bili", title: "S34赛季全解析！新角色太美了", cover: "assets/banner1.jpg", url: "https://b23.tv/Y9D2tR9" },
+            { platform: "Douyin", lang: ["zh-CN", "zh-TW"], icon: "fa-brands fa-tiktok", class: "tag-douyin", title: "一分钟速通蛋仔新赛季！这彩蛋绝了", cover: "assets/banner2.jpg", url: "https://v.douyin.com/YuEr0aR3RSM/" },
+            { platform: "YouTube", lang: ["en", "ja", "ko"], icon: "fa-brands fa-youtube", class: "tag-yt", title: "Eggy Party S34: Otherworld Adventure Review", cover: "assets/banner3.jpg", url: "https://youtube.com/@蛋仔小鄒呀" },
+            { platform: "X (Twitter)", lang: ["en", "ja"], icon: "fa-brands fa-x-twitter", class: "tag-x", title: "New Skin showcase! #EggyParty", cover: "assets/banner4.jpg", url: "https://x.com/dzpddzxzy" }
+        ];
+
+        // 社交链接 (去除了无账号平台)
+        const socialLinks = {
+            "zh-CN": [
+                { name: "BiliBili", icon: "fa-brands fa-bilibili", url: "https://b23.tv/Y9D2tR9", color: "#fb7299" },
+                { name: "抖音", icon: "fa-brands fa-tiktok", url: "https://v.douyin.com/YuEr0aR3RSM/", color: "#000" },
+                { name: "小红书", icon: "fa-solid fa-book", url: "https://xhslink.com/m/2PO9N97jXhn", color: "#ff2442" },
+                { name: "快手", icon: "fa-solid fa-video", url: "https://v.kuaishou.com/KG1pc49y", color: "#ff6600" },
+                { name: "X (Twitter)", icon: "fa-brands fa-x-twitter", url: "https://x.com/dzpddzxzy", color: "#1da1f2" }
+            ],
+            "zh-TW": [
+                { name: "BiliBili", icon: "fa-brands fa-bilibili", url: "https://b23.tv/Y9D2tR9", color: "#fb7299" },
+                { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com", color: "#ff0000" },
+                { name: "X (Twitter)", icon: "fa-brands fa-x-twitter", url: "https://x.com", color: "#1da1f2" }
+            ],
+            "en": [
+                { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com", color: "#ff0000" },
+                { name: "X (Twitter)", icon: "fa-brands fa-x-twitter", url: "https://x.com", color: "#1da1f2" }
+            ],
+            "ja": [
+                { name: "X (Twitter)", icon: "fa-brands fa-x-twitter", url: "https://x.com", color: "#1da1f2" },
+                { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com", color: "#ff0000" }
+            ],
+            "ko": [
+                { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com", color: "#ff0000" }
+            ]
+        };
+
+        // 模拟歌单数据
+        const musicData = [
+            { title: "蛋仔派对部分赛季大厅音乐", desc: "包含了从S1至今的部分赛季蛋仔岛音乐。", url: "https://music.163.com/playlist?id=10006957310", icon: "fa-solid fa-music" },
+            { title: "蛋仔派对艾比大陆背景音乐", desc: "追光而遇，沐光而行——艾比们祝你前行路上事事顺！", url: "https://music.163.com/playlist?id=12465167263", icon: "fa-solid fa-headphones" }
+        ];
+
+        let currentLang = 'zh-CN';
         let encyclopediaData = [];
         let currentTab = 'skin';
+        
+        // 展开状态控制
+        let isWikiExpanded = false;
+        let isSeasonExpanded = false;
 
-        function applyLanguage() {
-            var t = texts[currentLang];
-            document.title = t.siteTitle;
-            var navLinks = document.querySelectorAll('.nav-menu .nav-link[data-page]');
-            var navMap = { home: t.navHome, season: t.navSeason, music: t.navMusic, encyclopedia: t.navEncyclopedia, anniversary: t.navAnniversary, social: t.navSocial };
-            for (var i = 0; i < navLinks.length; i++) {
-                var page = navLinks[i].getAttribute('data-page');
-                if (navMap[page]) navLinks[i].innerHTML = navMap[page];
-            }
-            var themeBtn = document.getElementById('themeToggle');
-            if (themeBtn) { if (document.body.classList.contains('light')) themeBtn.innerHTML = t.themeToggleDay; else themeBtn.innerHTML = t.themeToggleNight; }
-            var langBtn = document.getElementById('langToggle');
-            if (langBtn) langBtn.innerHTML = currentLang === 'zh-CN' ? '繁' : '简';
-            var siteDomain = document.querySelector('.site-domain'); if (siteDomain) siteDomain.innerText = t.heroDomain;
-            var mainSearch = document.getElementById('mainSearchInput'); if (mainSearch) mainSearch.placeholder = t.searchPlaceholder;
-            var seasonTitle = document.querySelector('#seasonPage h2'); if (seasonTitle) seasonTitle.innerHTML = t.seasonTitle;
-            var seasonSearch = document.getElementById('seasonSearchInput'); if (seasonSearch) seasonSearch.placeholder = t.seasonSearchPlaceholder;
-            var musicTitle = document.querySelector('#musicPage h2'); if (musicTitle) musicTitle.innerHTML = t.musicTitle;
-            var musicFooter = document.getElementById('musicFooterNote'); if (musicFooter) musicFooter.innerHTML = t.musicFooterNote;
-            var encTitle = document.getElementById('encyclopediaPageTitle'); if (encTitle) encTitle.innerHTML = t.encyclopediaTitle;
-            var tabSkinBtn = document.getElementById('tabSkin'); if (tabSkinBtn) tabSkinBtn.innerText = t.encyclopediaTabSkin;
-            var tabAbbyBtn = document.getElementById('tabAbby'); if (tabAbbyBtn) tabAbbyBtn.innerText = t.encyclopediaTabAbby;
-            var encSearch = document.getElementById('encyclopediaSearch'); if (encSearch) encSearch.placeholder = t.encyclopediaSearchPlaceholder;
-            var abbySearch = document.getElementById('abbySearchInput'); if (abbySearch) abbySearch.placeholder = t.abbySearchPlaceholder;
-            var socialTitleElem = document.querySelector('#socialPage h2'); if (socialTitleElem) socialTitleElem.innerHTML = t.socialTitle;
-            var authorTitleElem = document.querySelector('#aboutAuthor > div:first-child'); if (authorTitleElem) authorTitleElem.innerHTML = t.aboutAuthorTitle;
-            var authorTextElem = document.getElementById('authorText'); if (authorTextElem) authorTextElem.innerHTML = t.aboutAuthorText;
-            var footerLeftSpan = document.querySelector('.footer-left > span'); if (footerLeftSpan) footerLeftSpan.innerHTML = t.footerLeft;
-            var footerCopy = document.querySelector('.footer-copyright'); if (footerCopy) footerCopy.innerHTML = t.footerCopyright;
-            var trialPopup = document.getElementById('trialPopup');
-            if (trialPopup) {
-                var titleSpan = trialPopup.querySelector('.popup-header strong'); if (titleSpan) titleSpan.innerHTML = t.trialTitle;
-                var pElems = trialPopup.querySelectorAll('p');
-                if (pElems.length >= 2) { var parts = t.trialText.split('<br>'); pElems[0].innerHTML = parts[0] || ''; pElems[1].innerHTML = parts[1] || ''; if (pElems[2]) pElems[2].innerHTML = t.trialAutoClose; }
-            }
-            var friendTitle = document.querySelector('#socialPage .friend-section h3'); if (friendTitle) friendTitle.innerHTML = t.friendTitle;
-            var fname = document.querySelector('#socialPage .friend-card .fname'); if (fname) fname.innerHTML = t.friendName;
-            var fdesc = document.querySelector('#socialPage .friend-card .fdesc'); if (fdesc) fdesc.innerHTML = t.friendDesc;
-            var flink = document.querySelector('#socialPage .friend-card .friend-link'); if (flink) flink.innerHTML = t.friendLink;
-            renderNews(); renderSeasonVideos(); renderMusic(); renderSocialLinks();
+        /* ================= 功能逻辑 ================= */
+
+        // 1. 视差渐显 Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        function initReveal() {
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
         }
 
-        // 【修改】公告模块折叠逻辑
+        // 2. 页面切换与滚动
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(pageId + 'Page').classList.add('active-page');
+            
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('data-page') === pageId);
+            });
+            
+            document.getElementById('navMenu').classList.remove('open');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // 重新触发元素显现
+            setTimeout(initReveal, 100);
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage(link.getAttribute('data-page'));
+            });
+        });
+
+        // 3. 主题切换
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if(savedTheme === 'dark') { body.classList.replace('light', 'dark'); themeToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = body.classList.contains('dark');
+            body.className = isDark ? 'light' : 'dark';
+            themeToggle.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            localStorage.setItem('theme', body.className);
+        });
+
+        // 4. 多语言切换
+        function switchLanguage(lang) {
+            currentLang = lang;
+            const langMap = {'zh-CN':'简', 'zh-TW':'繁', 'en':'EN', 'ja':'日', 'ko':'한'};
+            document.getElementById('currentLangText').innerText = langMap[lang];
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    el.innerHTML = i18n[lang][key];
+                }
+            });
+
+            renderNews();
+            renderCreationGrid();
+            renderSocialGrid();
+            renderMusic();
+            if(encyclopediaData.length > 0) renderWiki(currentTab);
+            renderSeasons();
+        }
+
+        // 5. 数据渲染
         function renderNews() {
-            var t = texts[currentLang]; var container = document.getElementById('newsList'); if (!container) return;
-            var displayItems = t.newsItems.slice(0, 3); // 默认只显示前3条
-            var html = ''; 
-            for (var i = 0; i < displayItems.length; i++) { var item = displayItems[i]; html += '<div class="news-item"><span class="news-date">' + item.date + '</span><span class="news-content">' + item.content + '</span></div>'; }
-            
-            if (t.newsItems.length > 3) {
-                html += '<div style="text-align:center;margin-top:14px;"><button id="viewMoreNewsBtn" style="background:transparent;border:1px solid var(--title-color);color:var(--title-color);padding:6px 16px;border-radius:20px;cursor:pointer;font-size:0.85rem;transition:var(--transition);">' + t.viewMoreNews + '</button></div>';
-            }
-            container.innerHTML = html;
-            
-            var viewMoreBtn = document.getElementById('viewMoreNewsBtn');
-            if (viewMoreBtn) {
-                viewMoreBtn.addEventListener('click', function() {
-                    var allHtml = '';
-                    for (var i = 0; i < t.newsItems.length; i++) { var item = t.newsItems[i]; allHtml += '<div class="news-item"><span class="news-date">' + item.date + '</span><span class="news-content">' + item.content + '</span></div>'; }
-                    allHtml += '<div style="text-align:center;margin-top:14px;"><button id="hideNewsBtn" style="background:transparent;border:1px solid var(--title-color);color:var(--title-color);padding:6px 16px;border-radius:20px;cursor:pointer;font-size:0.85rem;transition:var(--transition);">' + t.hideNews + '</button></div>';
-                    container.innerHTML = allHtml;
-                    
-                    document.getElementById('hideNewsBtn').addEventListener('click', function() { renderNews(); });
-                });
-            }
-            
-            var items = document.querySelectorAll('.news-item');
-            if (items.length && t.newsItems[0].content.indexOf('S34') !== -1) { 
-                items[0].addEventListener('click', function() { 
-                    var modal = document.getElementById('videoModal'); 
-                    var mv = document.getElementById('modalVideo'); 
-                    var latestVideo = normalVideos.find(v => v.fileName === 'S34-异界大冒险.mp4'); 
-                    if (latestVideo) { 
-                        mv.src = VIDEO_BASE_PATH + latestVideo.fileName; 
-                        document.getElementById('modalTitle').innerText = latestVideo.title; 
-                        document.getElementById('modalDesc').innerText = latestVideo.description; 
-                        modal.style.display = 'flex'; 
-                        mv.play(); 
-                    } 
-                }); 
-            }
+            const html = newsData.map(n => `<div style="display:flex; gap:15px; padding:10px 0; border-bottom:1px dashed var(--border);"><span style="color:var(--accent); font-weight:bold; font-size:0.9rem;">${n.date}</span><span style="color:var(--text-muted);">${n.content}</span></div>`).join('');
+            document.getElementById('aboutNewsList').innerHTML = html;
         }
 
-        var normalVideos = [
-            { title: "S1-怪奇工厂", description: "蛋仔岛的建立离不开它们", fileName: "S01-怪奇工厂.mp4" }, { title: "S2-惊奇游乐园", description: "欢迎来到怪象丛生的游乐园", fileName: "S02-惊奇游乐园.mp4" }, { title: "S3-疯狂马戏团", description: "这里的表演一定会让你流连忘返", fileName: "S03-疯狂马戏团.mp4" }, { title: "S4-汪汪向前冲", description: "勇敢汪汪向前冲", fileName: "S04-汪汪向前冲.mp4" }, { title: "S5-糖果甜心", description: "尽情享受糖果的甜蜜吧", fileName: "S05-糖果甜心.mp4" }, { title: "S6-蛋糕蜜语", description: "聆听蛋糕们的奇幻蜜语", fileName: "S06-蛋糕蜜语.mp4" }, { title: "S7-音乐星企划", description: "这首歌，带来爱与勇气的力量", fileName: "S07-音乐星企划.mp4" }, { title: "S8-精灵之声", description: "传说中的精灵，拥有振奋人心的力量", fileName: "S08-精灵之声.mp4" }, { title: "S9-勇闯龙蛋岛", description: "来自远古丛林的神秘客人", fileName: "S09-勇闯龙蛋岛.mp4" }, { title: "S10-太空奇遇", description: "和太空小队一起穿越浪漫星河", fileName: "S10-太空奇遇.mp4" }, { title: "S11-梦幻星遇", description: "美梦守护联盟，点亮你的每个梦境", fileName: "S11-梦幻星遇.mp4" }, { title: "S12-寻秘狂欢", description: "探寻隐秘故事，徜徉童话世界", fileName: "S12-寻秘狂欢.mp4" }, { title: "S13-午夜魅影", description: "穿越午夜迷雾，点亮幽暗的梦之舞台", fileName: "S13-午夜魅影.mp4" }, { title: "S14-寻光冰雪", description: "踏上未知的旅程，追寻自然的微光", fileName: "S14-寻光冰雪.mp4" }, { title: "S15-玩具历险", description: "穿过奇妙玩具世界，寻找神秘心愿瀑布", fileName: "S15-玩具历险.mp4" }, { title: "S16-潮玩大作战", description: "误入惊叫之旅，开启极限逃生", fileName: "S16-潮玩大作战.mp4" }, { title: "S17-宝船拍卖夜", description: "载满珍宝的游船，现已为你靠岸", fileName: "S17-宝船拍卖夜.mp4" }, { title: "S18-深海逐金宴", description: "深海的罪恶，皆因黄金的引诱", fileName: "S18-深海逐金宴.mp4" }, { title: "S19-圆月哥特", description: "神秘的古堡中流传着怎样的传说", fileName: "S19-圆月哥特.mp4" }, { title: "S20-龙与剑之诗", description: "我们的诗歌将流传后世", fileName: "S20-龙与剑之诗.mp4" }, { title: "S21-时之回响", description: "时针指向二十一，一切都会推倒重来", fileName: "S21-时之回响.mp4" }, { title: "S22-金字塔传奇", description: "探秘金字塔，书写新的传奇", fileName: "S22-金字塔传奇.mp4" }, { title: "S23-绘梦校园", description: "体验奇异的校园冒险", fileName: "S23-绘梦校园.mp4" }, { title: "S24-蜜糖海迷踪", description: "遨游神秘的蜜糖之海", fileName: "S24-蜜糖海迷踪.mp4" }, { title: "S25-博物馆狂想", description: "在博物馆度过奇妙之夜", fileName: "S25-博物馆狂想.mp4" }, { title: "S26-国宝归乡", description: "带国宝回家", fileName: "S26-国宝归乡.mp4" }, { title: "S27-织梦寻星", description: "点亮通往幸福的星图", fileName: "S27-织梦寻星.mp4" }, { title: "S28-奇迹大马戏", description: "爱是最伟大的奇迹", fileName: "S28-奇迹大马戏.mp4" }, { title: "S29-心动魔法", description: "泪与魔法，华丽变身", fileName: "S29-心动魔法.mp4" }, { title: "S30-元气零食", description: "一口零食，元气满满", fileName: "S30-元气零食.mp4" }, { title: "S31-西湖寻缘", description: "寻缘断桥上，相逢烟雨中", fileName: "S31-西湖寻缘.mp4" }, { title: "S32-惊魂盛典", description: "欢迎参加惊魂明星云集的晚宴", fileName: "S32-惊魂盛典.mp4" }, 
-            { title: "S34-异界大冒险", description: "异界共赴，相伴如故", fileName: "S34-异界大冒险.mp4" }
-        ];
-        var easterEggs = [
-            { keyword: "一周年", title: "🎂 蛋仔派对一周年", content: "蛋仔派对一周年大合照", img: "assets/yzn.jpg" }, { keyword: "二周年", title: "🎂 蛋仔派对二周年", content: "蛋仔派对二周年大合照", img: "assets/ezn.jpg" }, { keyword: "三周年", title: "🎂 蛋仔派对三周年", content: "蛋仔派对三周年大合照", img: "assets/szn.jpg" }, { keyword: "四周年", title: "🎂 蛋仔派对四周年", content: "蛋仔派对四周年大合照", img: "assets/sizn.jpg" }
-        ];
-        var VIDEO_BASE_PATH = "videos/"; var currentSeasonFilter = "";
-        function escapeHtml(s) { if (!s) return ''; return s.replace(/[&<>]/g, function(m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
-
-        function renderSeasonVideos() {
-            var container = document.getElementById('videoContainer'); var keyword = currentSeasonFilter.toLowerCase().trim(); var t = texts[currentLang];
-            var matchedEaster = []; for (var i = 0; i < easterEggs.length; i++) { if (easterEggs[i].keyword === keyword) matchedEaster.push(easterEggs[i]); }
-            if (matchedEaster.length > 0) { var html = ''; for (var j = 0; j < matchedEaster.length; j++) { var egg = matchedEaster[j]; html += '<div class="easter-egg"><img src="' + egg.img + '" alt="彩蛋"><div><h4>' + escapeHtml(egg.title) + '</h4><p>' + escapeHtml(egg.content) + '</p></div></div>'; } container.innerHTML = html; return; }
-            var filtered = []; for (var k = 0; k < normalVideos.length; k++) { var v = normalVideos[k]; if (v.title.toLowerCase().indexOf(keyword) !== -1 || v.description.toLowerCase().indexOf(keyword) !== -1) { filtered.push(v); } }
-            if (filtered.length === 0) { container.innerHTML = '<div style="text-align:center;padding:30px;">' + t.noVideoFound + '</div>'; return; }
-            var html = ''; for (var m = 0; m < filtered.length; m++) { var v = filtered[m]; var url = VIDEO_BASE_PATH + v.fileName; html += '<div class="video-card" data-video-url="' + url + '" data-title="' + escapeHtml(v.title) + '" data-desc="' + escapeHtml(v.description) + '"><video preload="none" poster=""><source data-src="' + url + '" type="video/mp4"></video><div class="card-info"><div class="card-title">' + escapeHtml(v.title) + '</div><div>' + escapeHtml(v.description) + '</div><a href="' + url + '" download class="download-btn">' + t.downloadBtn + '</a></div></div>'; }
-            container.innerHTML = html; initVideoLazyLoad(); bindVideoClick();
+        function renderCreationGrid() {
+            const grid = document.getElementById('globalContentGrid');
+            grid.innerHTML = allContent.filter(c => c.lang.includes(currentLang)).map(item => `
+                <div class="game-card" onclick="window.open('${item.url}', '_blank')">
+                    <div class="card-img-wrap">
+                        <img src="${item.cover}" onerror="this.src='https://placehold.co/600x400/111/333?text=Cover'">
+                        <span class="tag ${item.class}"><i class="${item.icon}"></i> ${item.platform}</span>
+                    </div>
+                    <div class="card-info">
+                        <h4 class="card-title">${item.title}</h4>
+                        <span style="color:var(--primary); font-size:0.85rem; font-weight:700;">WATCH NOW <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function initVideoLazyLoad() { var cards = document.querySelectorAll('.video-card'); if (!cards.length) return; var obs = new IntersectionObserver(function(entries) { for (var i = 0; i < entries.length; i++) { var entry = entries[i]; var c = entry.target; if (entry.isIntersecting) { var ve = c.querySelector('video'); var se = ve ? ve.querySelector('source') : null; var ds = se ? se.getAttribute('data-src') : null; if (ds && !ve.src) { se.setAttribute('src', ds); ve.load(); ve.preload = 'metadata'; se.removeAttribute('data-src'); } c.classList.add('visible'); } else { c.classList.remove('visible'); } } }, { rootMargin: "100px", threshold: 0.1 }); for (var j = 0; j < cards.length; j++) { obs.observe(cards[j]); } }
-
-        function bindVideoClick() { var modal = document.getElementById('videoModal'); var mv = document.getElementById('modalVideo'); var mt = document.getElementById('modalTitle'); var md = document.getElementById('modalDesc'); var cards = document.querySelectorAll('.video-card'); for (var i = 0; i < cards.length; i++) { cards[i].addEventListener('click', function(e) { if (e.target.closest('.download-btn')) return; var url = this.getAttribute('data-video-url'); var title = this.getAttribute('data-title'); var desc = this.getAttribute('data-desc'); if (url) { mv.src = url; mt.innerText = title; md.innerText = desc; modal.style.display = 'flex'; mv.play(); } }); } }
-
-        async function fetchEncyclopediaData() {
-            try { const response = await fetch('encyclopedia-data.json'); if (!response.ok) throw new Error('网络响应异常'); encyclopediaData = await response.json(); }
-            catch (error) { console.error('加载百科数据失败:', error); document.getElementById('encyclopediaContainer').innerHTML = '<div style="text-align:center;padding:30px;color:#ff6b6b;">⚠️ 百科数据加载失败，请检查 encyclopedia-data.json 是否存在且路径正确（注意：必须在服务器环境访问，例如 GitHub Pages）。</div>'; }
+        function renderSocialGrid() {
+            const grid = document.getElementById('socialGrid');
+            const links = socialLinks[currentLang] || socialLinks['en'];
+            grid.innerHTML = links.map(link => `
+                <a href="${link.url}" target="_blank" class="game-card social-card" style="text-decoration: none;">
+                    <i class="${link.icon}" style="color: ${link.color};"></i>
+                    <h3 style="font-size: 1.1rem; color: var(--text-main); font-style: italic;">${link.name}</h3>
+                </a>
+            `).join('');
         }
-
-        function switchEncyclopediaTab(type) {
-            currentTab = type;
-            var tabSkin = document.getElementById('tabSkin'), tabAbby = document.getElementById('tabAbby'), contentSkin = document.getElementById('skinEncyclopediaContent'), contentAbby = document.getElementById('abbyEncyclopediaContent');
-            if (!tabSkin || !tabAbby || !contentSkin || !contentAbby) return;
-            if (type === 'skin') { tabSkin.classList.add('active'); tabAbby.classList.remove('active'); contentSkin.style.display = 'block'; contentAbby.style.display = 'none'; }
-            else { tabSkin.classList.remove('active'); tabAbby.classList.add('active'); contentSkin.style.display = 'none'; contentAbby.style.display = 'block'; }
-            var filtered = encyclopediaData.filter(item => item.type === type);
-            var container = document.getElementById(type === 'skin' ? 'encyclopediaContainer' : 'abbyGridContainer');
-            if (container) container.innerHTML = '';
-            var loader = document.getElementById(type === 'skin' ? 'loadingSkin' : 'loadingAbby');
-            if (loader) loader.classList.remove('active');
-            var html = '';
-            for (var i = 0; i < filtered.length; i++) {
-                var item = filtered[i];
-                if (item.type === 'skin') html += renderSkinCard(item, i);
-                else html += renderAbbyCard(item, i);
-            }
-            if (container) { container.innerHTML = html; var cards = container.querySelectorAll('.encyclopedia-card, .abby-card'); for (var j = 0; j < cards.length; j++) { cards[j].classList.add('visible'); } }
-        }
-
-        function renderSkinCard(item, index) {
-            var t = texts[currentLang]; var summaryText = item.summary ? item.summary : '探索该赛季的精彩角色';
-            return '<div class="encyclopedia-card" data-index="' + index + '" onclick="openDetailModal(\'' + item.id + '\')">' +
-                '<div class="card-header">' + escapeHtml(item.name) + '<span class="season-en">' + escapeHtml(item.nameEn) + '</span></div>' +
-                '<div class="abby-summary">' + escapeHtml(summaryText) + '</div>' +
-                '<div style="text-align:center; padding: 8px 0 12px;"><button class="view-detail-btn" onclick="event.stopPropagation(); openDetailModal(\'' + item.id + '\')">' + t.viewDetail + '</button></div></div>';
-        }
-
-        function renderAbbyCard(item, index) {
-            var t = texts[currentLang];
-            return '<div class="abby-card" data-index="' + index + '" onclick="openDetailModal(\'' + item.id + '\')">' +
-                '<div class="abby-header"><span class="abby-name">' + escapeHtml(item.name) + '</span><div class="abby-meta"><span>编号：' + escapeHtml(item.idNum) + '</span><span>体型：' + escapeHtml(item.size) + '</span></div></div>' +
-                '<div class="abby-summary">' + escapeHtml(item.summary) + '</div>' +
-                '<div style="text-align:center;"><button class="view-detail-btn" onclick="event.stopPropagation(); openDetailModal(\'' + item.id + '\')">' + t.viewDetail + '</button></div></div>';
-        }
-
-        var detailModal = document.getElementById('detailModal'), detailOverlay = document.getElementById('detailOverlay'), detailTitle = document.getElementById('detailTitle'), detailMeta = document.getElementById('detailMeta'), detailContent = document.getElementById('detailContent'), detailCloseBtn = document.getElementById('detailCloseBtn');
-        var currentSourceCard = null, isDetailOpen = false;
-
-        function openDetailModal(id) {
-            var item = encyclopediaData.find(d => d.id === id); if (!item) return;
-            var allCards = document.querySelectorAll('.encyclopedia-card, .abby-card');
-            for (var i = 0; i < allCards.length; i++) { var card = allCards[i]; if (card.getAttribute('data-index') !== null) { var idx = parseInt(card.getAttribute('data-index')); var filtered = encyclopediaData.filter(d => d.type === currentTab); if (filtered[idx] && filtered[idx].id === id) { currentSourceCard = card; break; } } }
-            if (!currentSourceCard) return;
-            var firstRect = currentSourceCard.getBoundingClientRect();
-            detailTitle.innerText = item.name;
-            if (item.type === 'skin') {
-                detailMeta.innerHTML = '<span>赛季名称：' + escapeHtml(item.name) + '</span><span>英文名：' + escapeHtml(item.nameEn) + '</span>';
-                var summaryHtml = item.summary ? '<p style="text-indent: 2em; line-height: 1.8; margin-bottom: 16px; text-align: center;">' + escapeHtml(item.summary) + '</p>' : '';
-                var chars = item.characters || []; var charHtml = '<ul class="detail-char-list">';
-                for (var j = 0; j < chars.length; j++) { var c = chars[j]; var linkHtml = c.link ? '<a href="' + c.link + '" target="_blank" class="baike-link">' + texts[currentLang].viewBaike + '</a>' : '<span class="not-ready">' + texts[currentLang].notReady + '</span>'; charHtml += '<li><span class="char-cn">' + escapeHtml(c.cn) + '</span><span class="char-en">' + escapeHtml(c.en) + '</span>' + linkHtml + '</li>'; }
-                charHtml += '</ul>'; detailContent.innerHTML = summaryHtml + charHtml;
-            } else {
-                detailMeta.innerHTML = '<span>编号：' + escapeHtml(item.idNum) + '</span><span>体型：' + escapeHtml(item.size) + '</span>';
-                detailContent.innerHTML = '<p style="text-indent: 2em; line-height: 1.8;">' + escapeHtml(item.details) + '</p>';
-            }
-            var targetWidth = window.innerWidth * 0.75, targetHeight = window.innerHeight * 0.75, targetLeft = (window.innerWidth - targetWidth) / 2, targetTop = (window.innerHeight - targetHeight) / 2;
-            if (window.innerWidth <= 768) { targetWidth = window.innerWidth * 0.9; targetHeight = window.innerHeight * 0.85; targetLeft = (window.innerWidth - targetWidth) / 2; targetTop = (window.innerHeight - targetHeight) / 2; }
-            detailModal.style.display = 'flex'; detailModal.style.transition = 'none'; detailModal.style.width = firstRect.width + 'px'; detailModal.style.height = firstRect.height + 'px'; detailModal.style.left = firstRect.left + 'px'; detailModal.style.top = firstRect.top + 'px'; detailModal.style.borderRadius = '20px'; detailModal.style.opacity = '1';
-            detailOverlay.classList.add('active'); detailModal.offsetHeight;
-            detailModal.style.transition = 'all 0.4s cubic-bezier(0.25, 1, 0.5, 1)'; detailModal.style.width = targetWidth + 'px'; detailModal.style.height = targetHeight + 'px'; detailModal.style.left = targetLeft + 'px'; detailModal.style.top = targetTop + 'px'; detailModal.style.borderRadius = '24px';
-            isDetailOpen = true; document.body.style.overflow = 'hidden';
-        }
-
-        function closeDetailModal() {
-            if (!isDetailOpen) return; var firstRect = currentSourceCard.getBoundingClientRect();
-            detailModal.style.transition = 'all 0.4s cubic-bezier(0.25, 1, 0.5, 1)'; detailModal.style.width = firstRect.width + 'px'; detailModal.style.height = firstRect.height + 'px'; detailModal.style.left = firstRect.left + 'px'; detailModal.style.top = firstRect.top + 'px'; detailModal.style.borderRadius = '20px';
-            detailOverlay.classList.remove('active');
-            setTimeout(function() { detailModal.style.display = 'none'; detailModal.style.transition = 'none'; detailModal.style.width = '0'; detailModal.style.height = '0'; isDetailOpen = false; currentSourceCard = null; document.body.style.overflow = ''; }, 400);
-        }
-        detailCloseBtn.addEventListener('click', closeDetailModal); detailOverlay.addEventListener('click', closeDetailModal);
-        document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isDetailOpen) closeDetailModal(); });
 
         function renderMusic() {
-            var grid = document.getElementById('musicGrid'); if (!grid) return; var t = texts[currentLang];
-            var playlists = [ { cover: "assets/gdtx.jpg", title: "蛋仔派对部分赛季大厅音乐", desc: "此歌单包含了从S1至今的部分赛季蛋仔岛音乐。", link: "https://music.163.com/playlist?id=10006957310&uct2=U2FsdGVkX18vBwNjZrmdOl1FCSZuiONcpEncPH41uRk=" }, { cover: "assets/abyy.jpg", title: "蛋仔派对艾比大陆背景音乐", desc: "追光而遇，沐光而行——艾比们祝你前行路上事事顺！", link: "https://music.163.com/playlist?id=12465167263&uct2=U2FsdGVkX18ZVr0RlfkjAXFkROXmY2aSB9KYgTEThjA=" } ];
-            var html = ''; for (var i = 0; i < playlists.length; i++) { var p = playlists[i]; html += '<div class="song-card"><div class="card-inner"><img class="card-cover" src="' + p.cover + '" alt="歌单封面" onerror="this.src=\'https://placehold.co/180x180/2c3e50/ffd966?text=Cover\'"><div class="card-info"><div class="card-title">' + escapeHtml(p.title) + '</div><div class="card-desc">' + escapeHtml(p.desc) + '</div><a href="' + p.link + '" target="_blank" class="download-btn">' + t.musicListen + '</a></div></div></div>'; } grid.innerHTML = html;
+            const grid = document.getElementById('musicGrid');
+            grid.innerHTML = musicData.map(item => `
+                <div class="game-card" style="padding: 30px; text-align:center;">
+                    <i class="${item.icon}" style="font-size: 2.5rem; color:var(--primary); margin-bottom:20px;"></i>
+                    <h3 style="font-size:1.2rem; margin-bottom:10px;">${item.title}</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">${item.desc}</p>
+                    <a href="${item.url}" target="_blank" class="btn-secondary" style="justify-content:center; padding:10px; font-size:0.85rem;">去网易云听歌</a>
+                </div>
+            `).join('');
         }
 
-        // 【修改】删除 Lofter
-        function renderSocialLinks() {
-            var container = document.getElementById('footerSocial'); if (!container) return; container.innerHTML = '';
-            var socials = [ 
-                { name: "BiliBili", url: "https://b23.tv/Y9D2tR9", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/bilibili.svg" }, 
-                { name: "抖音", url: "https://v.douyin.com/YuEr0aR3RSM/", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tiktok.svg" }, 
-                { name: "快手", url: "https://v.kuaishou.com/KG1pc49y", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/kuaishou.svg" }, 
-                { name: "小红书", url: "https://xhslink.com/m/2PO9N97jXhn", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/xiaohongshu.svg" }, 
-                { name: "网易云音乐", url: "https://y.music.163.com/m/user?id=7808133486", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/neteasecloudmusic.svg" }, 
-                { name: "X (Twitter)", url: "https://x.com/dzpddzxzy", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/x.svg" }, 
-                { name: "YouTube", url: "https://youtube.com/@蛋仔小鄒呀", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/youtube.svg" } 
-            ];
-            for (var i = 0; i < socials.length; i++) { var s = socials[i]; var a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.setAttribute('data-url', s.url); a.innerHTML = '<img src="' + s.icon + '" alt="' + s.name + '" width="24" height="24"><span>' + s.name + '</span><div class="qr-popup"></div>'; var qrDiv = a.querySelector('.qr-popup'); var qrImg = document.createElement('img'); qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=' + encodeURIComponent(s.url); qrImg.style.width = '60px'; qrImg.style.height = '60px'; qrDiv.appendChild(qrImg); container.appendChild(a); }
+        // 6. 百科逻辑 (带折叠)
+        async function fetchWikiData() {
+            try {
+                const res = await fetch('encyclopedia-data.json');
+                encyclopediaData = await res.json();
+                renderWiki('skin');
+            } catch(e) { 
+                document.getElementById('wikiGrid').innerHTML = '<p>百科数据加载失败。</p>';
+            }
         }
 
-        var pages = { home: document.getElementById('homePage'), season: document.getElementById('seasonPage'), music: document.getElementById('musicPage'), encyclopedia: document.getElementById('encyclopediaPage'), anniversary: document.getElementById('anniversaryPage'), social: document.getElementById('socialPage') };
-
-        function showPage(p) {
-            for (var key in pages) { if (pages[key]) pages[key].classList.remove('active-page'); }
-            if (pages[p]) pages[p].classList.add('active-page');
-            var navLinks = document.querySelectorAll('.nav-link[data-page]');
-            for (var i = 0; i < navLinks.length; i++) { navLinks[i].classList.remove('active'); if (navLinks[i].getAttribute('data-page') === p) navLinks[i].classList.add('active'); }
-            if (p === 'season') renderSeasonVideos();
-            if (p === 'encyclopedia') { if (encyclopediaData.length === 0) { fetchEncyclopediaData().then(function() { switchEncyclopediaTab(currentTab); }); } else { switchEncyclopediaTab(currentTab); } }
-            document.getElementById('searchResultsArea').classList.remove('active'); document.getElementById('navMenu').classList.remove('open');
+        function switchTab(type) {
+            currentTab = type;
+            isWikiExpanded = false; // 切换时重置展开状态
+            document.getElementById('tabSkin').classList.toggle('active', type === 'skin');
+            document.getElementById('tabAbby').classList.toggle('active', type === 'abby');
+            renderWiki(type);
         }
 
-        var navLinksAll = document.querySelectorAll('.nav-link[data-page]');
-        for (var i = 0; i < navLinksAll.length; i++) { navLinksAll[i].addEventListener('click', function(e) { e.preventDefault(); showPage(this.getAttribute('data-page')); }); }
-
-        document.getElementById('langToggle').addEventListener('click', function() { currentLang = currentLang === 'zh-CN' ? 'zh-TW' : 'zh-CN'; localStorage.setItem('lang', currentLang); applyLanguage(); if (encyclopediaData.length > 0) switchEncyclopediaTab(currentTab); });
-
-        var themeToggle = document.getElementById('themeToggle');
-        function setTheme(t) { if (t === 'light') { document.body.classList.remove('dark'); document.body.classList.add('light'); themeToggle.innerHTML = texts[currentLang].themeToggleDay; localStorage.setItem('theme', 'light'); } else { document.body.classList.remove('light'); document.body.classList.add('dark'); themeToggle.innerHTML = texts[currentLang].themeToggleNight; localStorage.setItem('theme', 'dark'); } }
-        var savedTheme = localStorage.getItem('theme'); setTheme(savedTheme === 'dark' ? 'dark' : 'light');
-        themeToggle.addEventListener('click', function() { setTheme(document.body.classList.contains('dark') ? 'light' : 'dark'); });
-
-        var mainSearchInput = document.getElementById('mainSearchInput');
-        var searchSuggestions = document.getElementById('searchSuggestions');
-        if (mainSearchInput) {
-            mainSearchInput.addEventListener('input', function() {
-                var val = this.value.trim();
-                if (val.length > 0) {
-                    var suggestions = [];
-                    for (var i = 0; i < normalVideos.length; i++) { var v = normalVideos[i]; if (v.title.indexOf(val) !== -1 && suggestions.length < 8) suggestions.push({ text: v.title, type: '🎬 视频' }); }
-                    if (encyclopediaData.length > 0) {
-                        for (var j = 0; j < encyclopediaData.length; j++) {
-                            var d = encyclopediaData[j];
-                            if (d.name.indexOf(val) !== -1 && suggestions.length < 8) suggestions.push({ text: d.name, type: d.type === 'skin' ? '📖 赛季' : '🏝️ 艾比' });
-                            if (d.type === 'skin' && d.characters) { for (var c = 0; c < d.characters.length; c++) { var char = d.characters[c]; if (char.cn.indexOf(val) !== -1 && suggestions.length < 8) suggestions.push({ text: char.cn, type: '📖 角色' }); } }
-                        }
-                    }
-                    var seenS = {}; var uniqueS = [];
-                    for (var m = 0; m < suggestions.length; m++) { var key = suggestions[m].text; if (!seenS[key]) { seenS[key] = true; uniqueS.push(suggestions[m]); } }
-                    if (uniqueS.length) {
-                        var html = '';
-                        for (var n = 0; n < uniqueS.length; n++) { var s = uniqueS[n]; html += '<div class="suggestion-item" data-text="' + escapeHtml(s.text) + '"><span class="s-tag">' + s.type + '</span><span>' + escapeHtml(s.text) + '</span></div>'; }
-                        searchSuggestions.innerHTML = html; searchSuggestions.classList.add('active');
-                        var items = searchSuggestions.querySelectorAll('.suggestion-item');
-                        for (var p = 0; p < items.length; p++) { items[p].addEventListener('click', function() { mainSearchInput.value = this.getAttribute('data-text'); searchSuggestions.classList.remove('active'); performSearch(this.getAttribute('data-text')); }); }
-                    } else { searchSuggestions.classList.remove('active'); }
-                } else { searchSuggestions.classList.remove('active'); }
-            });
+        function toggleWikiExpand() {
+            isWikiExpanded = !isWikiExpanded;
+            renderWiki(currentTab);
         }
 
-        document.getElementById('mainSearchBtn').addEventListener('click', function() { var val = mainSearchInput.value.trim(); if (val) { searchSuggestions.classList.remove('active'); performSearch(val); } });
-        mainSearchInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { var val = this.value.trim(); if (val) { searchSuggestions.classList.remove('active'); performSearch(val); } } });
-        document.addEventListener('click', function(e) { if (!e.target.closest('.main-search')) { searchSuggestions.classList.remove('active'); } });
-
-        var seasonSearch = document.getElementById('seasonSearchInput');
-        if (seasonSearch) { seasonSearch.addEventListener('input', function(e) { currentSeasonFilter = e.target.value; renderSeasonVideos(); }); }
-
-        // 皮肤百科搜索
-        var encSearch2 = document.getElementById('encyclopediaSearch');
-        if (encSearch2) {
-            encSearch2.addEventListener('input', function(e) {
-                var keyword = e.target.value.toLowerCase().trim();
-                if (currentTab === 'skin') {
-                    var filtered = encyclopediaData.filter(item => 
-                        item.type === 'skin' && 
-                        (item.name.toLowerCase().indexOf(keyword) !== -1 || (item.nameEn && item.nameEn.toLowerCase().indexOf(keyword) !== -1) ||
-                         (item.characters && item.characters.some(c => c.cn.toLowerCase().indexOf(keyword) !== -1 || (c.en && c.en.toLowerCase().indexOf(keyword) !== -1))))
-                    );
-                    var html = ''; for (var i = 0; i < filtered.length; i++) { html += renderSkinCard(filtered[i], i); }
-                    document.getElementById('encyclopediaContainer').innerHTML = html;
-                    var cards = document.getElementById('encyclopediaContainer').querySelectorAll('.encyclopedia-card'); for (var j = 0; j < cards.length; j++) { cards[j].classList.add('visible'); }
-                }
-            });
-        }
-
-        // 艾比百科搜索
-        var abbySearch2 = document.getElementById('abbySearchInput');
-        if (abbySearch2) {
-            abbySearch2.addEventListener('input', function(e) {
-                var keyword = e.target.value.toLowerCase().trim();
-                if (currentTab === 'abby') {
-                    var filtered = encyclopediaData.filter(item => 
-                        item.type === 'abby' && 
-                        (item.name.toLowerCase().indexOf(keyword) !== -1 || (item.idNum && item.idNum.indexOf(keyword) !== -1))
-                    );
-                    var html = ''; for (var i = 0; i < filtered.length; i++) { html += renderAbbyCard(filtered[i], i); }
-                    document.getElementById('abbyGridContainer').innerHTML = html;
-                    var cards = document.getElementById('abbyGridContainer').querySelectorAll('.abby-card'); for (var j = 0; j < cards.length; j++) { cards[j].classList.add('visible'); }
-                }
-            });
-        }
-
-        var footerFloat = document.getElementById('footerFloat');
-        // 【修改】添加手机侧边栏自动收回逻辑
-        window.addEventListener('scroll', function() { 
-            var st = window.pageYOffset || document.documentElement.scrollTop; 
-            var wh = window.innerHeight; 
-            var dh = document.documentElement.scrollHeight; 
-            if (st + wh >= dh - 100) footerFloat.classList.add('show'); else footerFloat.classList.remove('show'); 
+        function renderWiki(type) {
+            let filtered = encyclopediaData.filter(item => item.type === type);
+            const keyword = document.getElementById('wikiSearchInput').value.toLowerCase().trim();
+            if(keyword) {
+                filtered = filtered.filter(item => 
+                    item.name.toLowerCase().includes(keyword) || 
+                    (item.nameEn && item.nameEn.toLowerCase().includes(keyword)) ||
+                    (item.idNum && item.idNum.includes(keyword))
+                );
+            }
             
-            var navMenu = document.getElementById('navMenu');
-            if (navMenu.classList.contains('open') && st > 50) {
-                navMenu.classList.remove('open');
+            // 折叠逻辑：如果没展开且没搜索，只显示前8个
+            const btnMore = document.getElementById('btnWikiMore');
+            if (!isWikiExpanded && !keyword && filtered.length > 8) {
+                filtered = filtered.slice(0, 8);
+                btnMore.style.display = 'block';
+            } else {
+                btnMore.style.display = 'none';
             }
-        });
-        var backToTop = document.getElementById('backToTop');
-        window.addEventListener('scroll', function() { if (window.pageYOffset > 300) backToTop.classList.add('visible'); else backToTop.classList.remove('visible'); });
-        backToTop.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-        document.getElementById('hamburger').addEventListener('click', function() { document.getElementById('navMenu').classList.toggle('open'); });
-        window.closeTrialPopup = function() { document.getElementById('trialPopup').classList.add('hide'); };
-        setTimeout(function() { document.getElementById('trialPopup').classList.add('hide'); }, 5000);
-        window.closeModal = function() { var m = document.getElementById('videoModal'); m.style.display = 'none'; document.getElementById('modalVideo').pause(); document.getElementById('modalVideo').src = ''; };
-        window.onclick = function(e) { if (e.target === document.getElementById('videoModal')) closeModal(); };
+            // 如果搜索了，强制隐藏按钮
+            if(keyword) btnMore.style.display = 'none';
 
-        async function performSearch(query) {
-            if (encyclopediaData.length === 0) { await fetchEncyclopediaData(); }
-            var trimmed = query.trim(); var resultsArea = document.getElementById('searchResultsArea'); var resultGrid = document.getElementById('searchResultGrid');
-            if (!trimmed) { resultsArea.classList.remove('active'); return; }
-            var t = texts[currentLang];
-            var yearMatch = null; for (var i = 0; i < easterEggs.length; i++) { if (trimmed.indexOf(easterEggs[i].keyword) !== -1) { yearMatch = easterEggs[i]; break; } }
-            if (yearMatch) { var cardHtml = '<div class="anniversary-card" style="margin:0;max-width:700px;margin:0 auto;"><div class="card-title">' + yearMatch.title + '</div><div class="card-sub">' + yearMatch.content + '</div><img class="anniversary-photo" src="' + yearMatch.img + '" alt="' + yearMatch.title + '" onerror="this.src=\'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22400%22%3E%3Crect%20width%3D%22800%22%20height%3D%22400%22%20fill%3D%22%23ffd93d%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22200%22%20text-anchor%3D%22middle%22%20font-size%3D%2230%22%20fill%3D%22%23ff6b6b%22%3E🎂%20' + yearMatch.keyword + '%20🎂%3C%2Ftext%3E%3C%2Fsvg%3E\'"></div>'; resultGrid.innerHTML = cardHtml; resultsArea.classList.add('active'); return; }
-            var results = [];
-            for (var j = 0; j < normalVideos.length; j++) { var v = normalVideos[j]; if (v.title.toLowerCase().indexOf(trimmed.toLowerCase()) !== -1 || v.description.toLowerCase().indexOf(trimmed.toLowerCase()) !== -1) { results.push({ type: '🎬 赛季动画', title: v.title, desc: v.description, fileName: v.fileName }); } }
-            if (encyclopediaData.length > 0) {
-                for (var k = 0; k < encyclopediaData.length; k++) {
-                    var item = encyclopediaData[k];
-                    if (item.name.indexOf(trimmed) !== -1 || (item.nameEn && item.nameEn.toLowerCase().indexOf(trimmed.toLowerCase()) !== -1)) { results.push({ type: item.type === 'skin' ? '📖 赛季百科' : '🏝️ 艾比百科', title: item.name, desc: item.summary ? item.summary.substring(0, 50) + '...' : '', id: item.id, typeVal: item.type }); }
-                    if (item.type === 'skin' && item.characters) { for (var c = 0; c < item.characters.length; c++) { var char = item.characters[c]; if (char.cn.indexOf(trimmed) !== -1 || (char.en && char.en.toLowerCase().indexOf(trimmed.toLowerCase()) !== -1)) { results.push({ type: '📖 赛季角色', title: char.cn, desc: item.name + ' · ' + char.en, id: item.id, typeVal: 'skin', seasonName: item.name }); } } }
-                }
-            }
-            var seen = {}; var uniqueResults = [];
-            for (var m = 0; m < results.length; m++) { var key = results[m].title + results[m].type; if (!seen[key]) { seen[key] = true; uniqueResults.push(results[m]); } }
-            if (!uniqueResults.length) { resultGrid.innerHTML = '<div class="no-result">😭 没有找到与“' + escapeHtml(trimmed) + '”相关的内容</div>'; resultsArea.classList.add('active'); return; }
-            var html = ''; var maxShow = Math.min(uniqueResults.length, 12);
-            for (var n = 0; n < maxShow; n++) { var r = uniqueResults[n]; html += '<div class="result-item" data-type="' + r.type + '" data-title="' + escapeHtml(r.title) + '" data-file="' + (r.fileName || '') + '" data-season="' + (r.seasonName || '') + '" data-id="' + (r.id || '') + '" data-typeval="' + (r.typeVal || '') + '"><div class="r-type">' + r.type + '</div><div class="r-title">' + escapeHtml(r.title) + '</div><div class="r-desc">' + escapeHtml(r.desc) + '</div></div>'; }
-            resultGrid.innerHTML = html; resultsArea.classList.add('active');
-            var items = resultGrid.querySelectorAll('.result-item');
-            for (var p = 0; p < items.length; p++) {
-                items[p].addEventListener('click', function() {
-                    var type = this.getAttribute('data-type'); var title = this.getAttribute('data-title'); var fileName = this.getAttribute('data-file'); var id = this.getAttribute('data-id'); var typeVal = this.getAttribute('data-typeval');
-                    // 【修复】修复角色搜索无法点开的 Bug
-                    if (type.indexOf('动画') !== -1 && fileName) { 
-                        showPage('season'); 
-                        var searchInput = document.getElementById('seasonSearchInput'); 
-                        if (searchInput) { 
-                            searchInput.value = title; 
-                            currentSeasonFilter = title; 
-                            renderSeasonVideos(); 
-                            document.getElementById('seasonPage').scrollIntoView({ behavior: 'smooth' }); 
-                        } 
-                    } else if (id && (type.indexOf('百科') !== -1 || type.indexOf('角色') !== -1)) { 
-                        showPage('encyclopedia'); 
-                        switchEncyclopediaTab(typeVal === 'skin' ? 'skin' : 'abby'); 
-                        setTimeout(function() { openDetailModal(id); }, 500); 
-                    }
-                });
-            }
+            const grid = document.getElementById('wikiGrid');
+            grid.innerHTML = filtered.map((item, index) => `
+                <div class="game-card reveal delay-${index % 3}" onclick="openModal('${item.id}')" style="animation-delay: ${(index%3)*0.1}s;">
+                    <div class="card-info" style="padding: 25px;">
+                        <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 5px;">${item.name}</h3>
+                        <p style="color: var(--accent); font-size: 0.85rem; margin-bottom: 15px;">${item.nameEn || 'ID: ' + item.idNum}</p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${item.summary || item.details}</p>
+                    </div>
+                </div>
+            `).join('');
+            setTimeout(initReveal, 50); // 重新绑定动画
         }
 
-        (function init() {
-            var savedLang = localStorage.getItem('lang'); if (savedLang === 'zh-TW') currentLang = 'zh-TW'; else currentLang = 'zh-CN';
-            applyLanguage(); showPage('home'); fetchEncyclopediaData();
-        })();
+        // 百科搜索监听
+        document.getElementById('wikiSearchInput').addEventListener('input', () => renderWiki(currentTab));
+
+        // 7. 赛季PV逻辑 (带折叠)
+        const allSeasons = [
+            { title: "S34-异界大冒险", desc: "异界共赴，相伴如故", img: "assets/banner1.jpg", url: "#" },
+            { title: "S33-精灵幻梦", desc: "森林深处的奇妙相遇", img: "assets/banner2.jpg", url: "#" },
+            { title: "S32-惊魂盛典", desc: "欢迎参加惊魂明星云集的晚宴", img: "assets/banner3.jpg", url: "#" },
+            { title: "S31-西湖寻缘", desc: "寻缘断桥上，相逢烟雨中", img: "assets/banner4.jpg", url: "#" },
+            { title: "S30-元气零食", desc: "一口零食，元气满满", img: "assets/banner1.jpg", url: "#" },
+            { title: "S29-心动魔法", desc: "泪与魔法，华丽变身", img: "assets/banner2.jpg", url: "#" }
+        ];
+
+        function toggleSeasonExpand() {
+            isSeasonExpanded = !isSeasonExpanded;
+            renderSeasons();
+        }
+
+        function renderSeasons() {
+            let displaySeasons = allSeasons;
+            const btn = document.getElementById('btnSeasonMore');
+            
+            if (!isSeasonExpanded) {
+                displaySeasons = allSeasons.slice(0, 4); // 默认只显示4个
+                btn.style.display = 'block';
+                btn.innerHTML = i18n[currentLang].btnViewMore || '查看更多';
+            } else {
+                btn.style.display = 'none';
+            }
+
+            const grid = document.getElementById('seasonGrid');
+            grid.innerHTML = displaySeasons.map((item, index) => `
+                <div class="game-card reveal delay-${index % 3}">
+                    <div class="card-img-wrap">
+                        <img src="${item.img}" onerror="this.src='https://placehold.co/600x400/111/333?text=PV'">
+                        <i class="fas fa-play" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size:3rem; color:rgba(255,255,255,0.8); text-shadow:0 0 20px rgba(0,0,0,0.5); pointer-events:none;"></i>
+                    </div>
+                    <div class="card-info">
+                        <h4 class="card-title" style="color:var(--primary);">${item.title}</h4>
+                        <p style="font-size:0.9rem; color:var(--text-muted);">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            setTimeout(initReveal, 50);
+        }
+
+        // 8. 搜索跳转
+        function doSearch() {
+            const val = document.getElementById('homeSearchInput').value.trim();
+            if(!val) return;
+            document.getElementById('wikiSearchInput').value = val;
+            isWikiExpanded = false;
+            renderWiki(currentTab);
+            showPage('encyclopedia');
+        }
+
+        // 9. 弹窗控制
+        function openModal(id) {
+            const item = encyclopediaData.find(d => d.id === id);
+            if(!item) return;
+            document.getElementById('modalTitle').innerText = item.name;
+            let content = '';
+            if (item.type === 'skin') {
+                content = `<p style="color:var(--accent);margin-bottom:15px;">Season: ${item.nameEn}</p><p>${item.summary}</p><hr style="border-color:var(--border);margin:20px 0;"><ul style="padding-left:20px;">${item.characters.map(c=>`<li>${c.cn} (${c.en})</li>`).join('')}</ul>`;
+            } else {
+                content = `<p style="color:var(--accent);margin-bottom:15px;">ID: ${item.idNum} | Size: ${item.size}</p><p>${item.details || item.summary}</p>`;
+            }
+            document.getElementById('modalBody').innerHTML = content;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById('modalBox').style.display = 'flex';
+        }
+        document.getElementById('modalClose').onclick = () => {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.getElementById('modalBox').style.display = 'none';
+        };
+
+        /* ================= 流浪地球 彩蛋实现 ================= */
+        function mossAlert() {
+            alert("【MOSS 提示】\n\n“流浪地球计划，即将进入下一个阶段。”\n\n\n\n\n*彩蛋：期待 2027 年大年初一《流浪地球3》！*");
+        }
+        // 控制台彩蛋
+        console.log("%c🌍 550W / MOSS", "font-size: 24px; font-weight: bold; color: #00E5FF;");
+        console.log("%c“让人类永远保持理智，确实是一种奢求。”", "font-size: 16px; color: #FFD700;");
+        console.log("%c—— 距离《流浪地球3》上映还有...", "font-size: 14px; color: #fff;");
+
+        // 初始化
+        window.onload = () => {
+            document.getElementById('mobileBtn').onclick = () => document.getElementById('navMenu').classList.toggle('open');
+            switchLanguage('zh-CN');
+            fetchWikiData();
+            renderSeasons();
+            initReveal();
+        };
     </script>
 </body>
 </html>
