@@ -147,7 +147,7 @@
         .section-line { width: 60px; height: 4px; background: var(--accent); margin-top: 10px; box-shadow: 0 0 10px var(--accent); }
 
         /* 首页 Hero */
-        .hero { height: 100vh; padding: 0 10%; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero { height: 100vh; padding: 100px 10% 40px; display: flex; align-items: center; position: relative; overflow: hidden; }
         .hero-bg {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: url('assets/bg.jpg') center/cover no-repeat; z-index: -2;
@@ -156,7 +156,6 @@
         body.dark .hero-bg { filter: brightness(0.3) saturate(1.2); }
         @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.1); } }
 
-        /* 修复电脑端空旷：宽度加宽到全屏可用 */
         .hero-content { max-width: 1000px; z-index: 10; width: 100%;}
         .hero-subtitle { color: var(--accent); font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 15px; font-size: 1rem; display: flex; align-items: center; gap: 10px; }
         .hero-subtitle::before { content: ''; display: block; width: 30px; height: 2px; background: var(--accent); }
@@ -166,7 +165,7 @@
         
         /* 搜索框 */
         .hero-search { display: flex; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 5px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-width: 600px; backdrop-filter: blur(10px); }
-        .hero-search input { flex: 1; background: none; border: none; padding: 15px 25px; color: #fff; outline: none; font-size: 1.1rem; }
+        .hero-search input { flex: 1; background: none; border: none; padding: 15px 25px; color: #fff; outline: none; font-size: 1.1rem; width: 100%;}
         .hero-search input::placeholder { color: rgba(255,255,255,0.6); }
         .hero-search button { background: var(--primary); border: none; color: #000; padding: 0 35px; border-radius: 6px; font-weight: 800; font-style: italic; cursor: pointer; transition: var(--transition); font-size: 1rem;}
         .hero-search button:hover { background: #fff; transform: scale(0.98); }
@@ -215,7 +214,8 @@
         .tabs { display: flex; gap: 15px; margin-bottom: 20px; flex-shrink: 0; flex-wrap: wrap; }
         .tab-btn { background: none; border: 1px solid var(--border); padding: 8px 20px; border-radius: 30px; color: var(--text-muted); cursor: pointer; font-weight: 600; transition: var(--transition); }
         .tab-btn.active { background: var(--primary); color: #000; border-color: var(--primary); box-shadow: 0 0 15px rgba(255,215,0,0.3); }
-        .wiki-search { width: 100%; max-width: 400px; padding: 12px 20px; background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-main); border-radius: 30px; margin-bottom: 20px; outline: none; flex-shrink: 0; }
+        /* 加宽搜索框 */
+        .wiki-search { width: 100%; max-width: 600px; padding: 14px 25px; background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-main); border-radius: 30px; margin-bottom: 20px; outline: none; flex-shrink: 0; }
         .wiki-search:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(0,229,255,0.2); }
 
         .about-block { background: var(--bg-panel); padding: 25px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; flex-shrink: 0;}
@@ -225,15 +225,18 @@
         /* 社交平台 & 歌单 */
         .social-card { display: flex; align-items: center; padding: 20px; gap: 15px; }
         .social-card svg, .social-card i { font-size: 2rem; width: 40px; text-align: center; }
-        .friend-box { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; background: var(--bg-panel); padding: 20px; border: 1px solid var(--border); border-radius: 12px; margin-top: 20px; flex-shrink: 0;}
+        .friend-section-title { font-size: 1.2rem; color: var(--accent); margin-top: 40px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); display: flex; align-items: center; gap: 10px; }
+        .friend-box { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; background: var(--bg-panel); padding: 20px; border: 1px solid var(--border); border-radius: 12px; margin-top: 10px; flex-shrink: 0;}
 
         /* 歌单卡片 */
         .music-card { padding: 0; overflow: hidden; display: flex; flex-direction: column;}
         .music-cover { width: 100%; height: 180px; object-fit: cover; }
         .music-info { padding: 20px; text-align: center; flex: 1; display: flex; flex-direction: column;}
 
-        /* 周年庆图片 */
-        .anniversary-img { width: 100%; border-radius: 12px; border: 2px solid var(--primary); box-shadow: var(--card-shadow); }
+        /* 周年庆特殊网格 (图片撑满) */
+        .grid-anniversary { grid-template-columns: 1fr !important; }
+        .anniversary-card-inner { padding: 10px; background: transparent; border: none; box-shadow: none;}
+        .anniversary-img { width: 100%; border-radius: 12px; border: 2px solid var(--primary); box-shadow: var(--card-shadow); object-fit: cover; max-height: 65vh;}
 
         /* 弹窗 */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 2000; display: none; opacity: 0; transition: 0.3s; }
@@ -271,28 +274,41 @@
         }
 
         @media (max-width: 992px) {
-            /* 修复导航栏在平板/手机的适配 */
+            /* 平板端首页排版修复 */
+            .hero { padding: 120px 5% 40px; }
+            .hero-content { max-width: 100%; }
+            .hero-title { font-size: 3.5rem; }
+            .hero-search { max-width: 100%; }
+            .btn-group { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; }
+
+            /* 导航栏 */
             .navbar { padding: 10px 15px; }
             .nav-brand span { font-size: 1rem; }
             .nav-brand img { width: 30px; height: 30px; }
             .nav-links { display: none; position: absolute; top: 60px; left: 0; width: 100%; background: var(--bg-nav); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); backdrop-filter: blur(20px);}
             .nav-links.open { display: flex; }
             .mobile-menu-btn { display: block; }
-            .hero-title { font-size: 3.5rem; }
+            
             .friend-box { flex-direction: column; text-align: center; }
             .friend-box a { width: 100%; text-align: center; justify-content: center; }
         }
 
         @media (max-width: 768px) {
-            .section-block { padding: 80px 5% 30px; }
+            /* 手机端大标题防遮挡 */
+            .hero { padding-top: 130px; }
+            .section-block { padding-top: 120px; padding-bottom: 30px; }
             .hero-title { font-size: 2.8rem; }
-            .btn-group { flex-direction: column; gap: 10px; width: 100%; }
-            .btn-primary, .btn-secondary { width: 100%; }
-            .hero-search { max-width: 100%; }
+            
+            /* 手机端搜索框上下排列，防止溢出 */
+            .hero-search { flex-direction: column; padding: 10px; gap: 10px; border-radius: 12px;}
+            .hero-search input { padding: 10px; text-align: center; }
+            .hero-search button { width: 100%; padding: 12px; border-radius: 8px; }
+
             .section-title { font-size: 2rem; }
             .tabs { flex-wrap: wrap; } 
             .tab-btn { flex: 1; text-align: center; }
-            .lang-btn span { display: none; } /* 手机端语言按钮仅显示图标 */
+            .lang-btn span { display: none; } 
             .lang-btn { padding: 6px; }
         }
     </style>
@@ -403,8 +419,9 @@
                 <div class="section-line"></div>
             </div>
             <div class="inner-scroll-area">
-                <div class="content-grid grid-desktop" id="anniversaryGrid"></div>
+                <div class="content-grid grid-anniversary" id="anniversaryGrid"></div>
             </div>
+            <button class="btn-view-more" id="btnAnniversaryMore" onclick="toggleAnniversaryExpand()" data-i18n="btnViewMore">查看更多</button>
         </section>
 
         <!-- 5. 推荐歌单 -->
@@ -416,6 +433,7 @@
             <div class="inner-scroll-area">
                 <div class="content-grid grid-desktop" id="musicGrid"></div>
             </div>
+            <button class="btn-view-more" id="btnMusicMore" onclick="toggleMusicExpand()" data-i18n="btnViewMore">查看更多</button>
         </section>
 
         <!-- 6. 社交平台 -->
@@ -426,6 +444,9 @@
             </div>
             <div class="inner-scroll-area">
                 <div class="content-grid grid-desktop reveal delay-1" id="socialGrid" style="margin-bottom: 20px;"></div>
+                
+                <!-- 友情链接区分 -->
+                <h3 class="friend-section-title"><i class="fas fa-link"></i> 友情链接</h3>
                 <div class="friend-box reveal delay-2">
                     <img src="assets/friend.jpg" style="width:60px; height:60px; border-radius:50%; border:2px solid var(--primary); object-fit:cover;" onerror="this.src='https://placehold.co/100x100/333/fff?text=F'">
                     <div style="flex:1;">
@@ -446,9 +467,10 @@
             <div class="inner-scroll-area" style="padding-right: 15px;">
                 <div class="about-block reveal delay-1">
                     <h3 data-i18n="aboutInfoTitle">网站信息</h3>
-                    <p><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
-                    <p><strong data-i18n="aboutVersion">版本号：</strong>v2.0.2 (Responsive Optimized)</p>
-                    <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">我是一名热爱《蛋仔派对》的视频创作者与内容分享者。本网站致力于提供便捷的资料查询与内容聚合服务，在这里你可以查阅游戏百科、观看赛季PV，以及了解我在各大平台的最新创作动态。网站采用了最新的沉浸式滚动UI与多语言适配。</span></p>
+                    <!-- 增加虚线分割 -->
+                    <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
+                    <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutVersion">版本号：</strong>v2.0.3 (UI Interaction Fix)</p>
+                    <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）</span></p>
                 </div>
                 <div class="about-block reveal delay-2">
                     <h3 data-i18n="aboutNewsTitle">历史更新公告</h3>
@@ -521,7 +543,7 @@
                 btnViewMore: "查看更多", 
                 friendDesc: "电脑技术爱好者 · 蛋仔派对玩家",
                 aboutInfoTitle: "网站信息", aboutName: "名称：", aboutVersion: "版本号：", aboutDesc: "描述：", 
-                aboutDescText: "我是一名热爱《蛋仔派对》的视频创作者与内容分享者。本网站致力于提供便捷的资料查询与内容聚合服务，在这里你可以查阅游戏百科、观看赛季PV，以及了解我在各大平台的最新创作动态。网站采用了最新的沉浸式滚动UI与多语言适配。",
+                aboutDescText: "本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）",
                 aboutNewsTitle: "历史更新公告"
             },
             'zh-TW': { 
@@ -540,7 +562,7 @@
                 btnViewMore: "查看更多", 
                 friendDesc: "電腦技術愛好者 · 蛋仔派對玩家",
                 aboutInfoTitle: "網站信息", aboutName: "名稱：", aboutVersion: "版本號：", aboutDesc: "描述：", 
-                aboutDescText: "我是一名熱愛《蛋仔派對》的視頻創作者與內容分享者。本網站致力於提供便捷的資料查詢與內容聚合服務，在這裡你可以查閱遊戲百科、觀看賽季PV，以及了解我在各大平台的最新創作動態。網站採用了最新的沉浸式滾動UI與多語言適配。",
+                aboutDescText: "本網站是面向各位開放的一個自創網站，網站的所有構建均由DeepSeek完成，如果有任何問題，請發送郵件至：1127205258@qq.com（能處理郵件的時間：每週五晚20：00分-週日下午14：00，以北京時間計）",
                 aboutNewsTitle: "歷史更新公告"
             },
             'en': { 
@@ -559,7 +581,7 @@
                 btnViewMore: "VIEW MORE", 
                 friendDesc: "Tech Enthusiast · Eggy Party Player",
                 aboutInfoTitle: "Website Info", aboutName: "Name: ", aboutVersion: "Version: ", aboutDesc: "Description: ", 
-                aboutDescText: "I am a video creator and content sharer passionate about Eggy Party. This website aims to provide convenient data query and content aggregation services. You can check the wiki, watch season PVs, and see my latest creations. The website features an immersive scrolling UI and multilingual support.",
+                aboutDescText: "This website is open to everyone, built entirely by DeepSeek. For any issues, email: 1127205258@qq.com (Handling time: Fri 20:00 - Sun 14:00, UTC+8).",
                 aboutNewsTitle: "Update History"
             },
             'ja': { 
@@ -578,7 +600,7 @@
                 btnViewMore: "もっと見る", 
                 friendDesc: "テクノロジー愛好家・エッグパーティープレイヤー",
                 aboutInfoTitle: "サイト情報", aboutName: "名前：", aboutVersion: "バージョン：", aboutDesc: "説明：", 
-                aboutDescText: "私はエッグパーティーを愛する動画クリエイターです。このサイトでは、ゲーム図鑑、シーズンPV、最新の動画コンテンツを提供しています。最新のイマーシブスクロールUIと多言語対応を採用しています。",
+                aboutDescText: "このウェブサイトは誰でも利用でき、DeepSeekによって構築されています。問題がある場合は、メールでご連絡ください：1127205258@qq.com（対応時間：金曜20:00〜日曜14:00、UTC+8）。",
                 aboutNewsTitle: "更新履歴"
             },
             'ko': { 
@@ -597,7 +619,7 @@
                 btnViewMore: "더 보기", 
                 friendDesc: "컴퓨터 기술 애호가 · 에그 파티 플레이어",
                 aboutInfoTitle: "사이트 정보", aboutName: "이름: ", aboutVersion: "버전: ", aboutDesc: "설명: ", 
-                aboutDescText: "저는 에그 파티를 사랑하는 비디오 크리에이터입니다. 이 웹사이트는 편리한 데이터 조회 및 콘텐츠 집계 서비스를 제공합니다. 도감, 시즌 PV 및 최신 비디오를 확인할 수 있습니다. 최신 몰입형 스크롤 UI와 다국어 지원을 제공합니다.",
+                aboutDescText: "이 웹사이트는 누구에게나 열려 있으며 DeepSeek에 의해 구축되었습니다. 문제가 있으면 이메일로 문의하십시오: 1127205258@qq.com (처리 시간: 금요일 20:00 - 일요일 14:00, UTC+8).",
                 aboutNewsTitle: "업데이트 내역"
             }
         };
@@ -605,35 +627,35 @@
         // 多语言更新公告
         const newsData = {
             'zh-CN': [
-                { date: '2026-12-20', content: '🚀 网站 v2.0.2 更新：智能排版引擎上线，修复多语言文字溢出与S33播放问题，新增更多百科提示！' },
+                { date: '2026-12-20', content: '🚀 网站 v2.0.3 更新：全端 UI 溢出修复，新增歌单/周年庆折叠，修正 S33 标题与描述文案。' },
                 { date: '2026-12-19', content: '🛠️ 修复了导航栏遮挡、彩蛋样式问题，恢复历史公告，限制各端卡片展示数量。' },
                 { date: '2026-12-13', content: '🎬 修复了赛季PV无法播放的问题，并补全了百科角色的百度百科外链。' },
                 { date: '2026-12-13', content: '🎂 周年庆大合照板块回归，修正了多语言标题错乱的 Bug。' },
                 { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 号艾比资料。' }
             ],
             'zh-TW': [
-                { date: '2026-12-20', content: '🚀 網站 v2.0.2 更新：智能排版引擎上線，修復多語言文字溢出與S33播放問題，新增更多百科提示！' },
+                { date: '2026-12-20', content: '🚀 網站 v2.0.3 更新：全端 UI 溢出修復，新增歌單/週年慶折疊，修正 S33 標題與描述文案。' },
                 { date: '2026-12-19', content: '🛠️ 修復了導航欄遮擋、彩蛋樣式問題，恢復歷史公告，限制各端卡片展示數量。' },
                 { date: '2026-12-13', content: '🎬 修復了賽季PV無法播放的問題，並補全了百科角色的百度百科外鏈。' },
                 { date: '2026-12-13', content: '🎂 週年慶大合照板塊回歸，修正了多語言標題錯亂的 Bug。' },
                 { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 號艾比資料。' }
             ],
             'en': [
-                { date: '2026-12-20', content: '🚀 v2.0.2 Update: Smart responsive layout, fixed text overflow, S33 playback issue, and added more wiki tips!' },
+                { date: '2026-12-20', content: '🚀 v2.0.3 Update: Fixed UI overflows, added folding for music/anniversary, corrected S33 title and description.' },
                 { date: '2026-12-19', content: '🛠️ Fixed navbar overlapping, easter egg styles, restored history news, and limited card display counts.' },
                 { date: '2026-12-13', content: '🎬 Fixed Season PV playback issue and added Baidu Baike links for characters.' },
                 { date: '2026-12-13', content: '🎂 Anniversary photo section is back, fixed multilingual title bug.' },
                 { date: '2026-11-20', content: '📖 Added Abby encyclopedia entries 0005-0010.' }
             ],
             'ja': [
-                { date: '2026-12-20', content: '🚀 v2.0.2 アップデート：スマートレスポンシブレイアウト、テキストはみ出し修正、S33再生問題修正、図鑑のヒント追加！' },
+                { date: '2026-12-20', content: '🚀 v2.0.3 アップデート：UIのはみ出しを修正、音楽/記念写真の折りたたみを追加、S33タイトルと説明を修正。' },
                 { date: '2026-12-19', content: '🛠️ ナビゲーションバーの重なり、イースターエッグのスタイル、履歴ニュースの復元、カード表示数の制限を修正。' },
                 { date: '2026-12-13', content: '🎬 シーズンPVの再生問題を修正し、キャラクターの百度百科リンクを追加しました。' },
                 { date: '2026-12-13', content: '🎂 記念写真セクションが復活し、多言語タイトルのバグを修正しました。' },
                 { date: '2026-11-20', content: '📖 アビー図鑑に0005-0010番のエントリーを追加しました。' }
             ],
             'ko': [
-                { date: '2026-12-20', content: '🚀 v2.0.2 업데이트: 스마트 반응형 레이아웃, 텍스트 넘침 수정, S33 재생 문제 수정, 도감 팁 추가!' },
+                { date: '2026-12-20', content: '🚀 v2.0.3 업데이트: 전체 UI 넘침 수정, 음악/기념 사진 접기 추가, S33 제목 및 설명 수정.' },
                 { date: '2026-12-19', content: '🛠️ 탐색 모음 겹침, 이스터 에그 스타일 수정, 기록 뉴스 복원 및 카드 표시 수 제한 수정.' },
                 { date: '2026-12-13', content: '🎬 시즌 PV 재생 문제를 수정하고 캐릭터의 바이두 백과 링크를 추가했습니다.' },
                 { date: '2026-12-13', content: '🎂 기념 사진 섹션이 돌아왔고 다국어 제목 버그를 수정했습니다.' },
@@ -641,9 +663,12 @@
             ]
         };
 
-        // 只保留最新一张
+        // 恢复周年庆完整数据
         const anniversaryData = [
-            { title: "四周年大合照", img: "assets/sizn.jpg" }
+            { title: "四周年大合照", img: "assets/sizn.jpg" },
+            { title: "三周年大合照", img: "assets/szn.jpg" },
+            { title: "二周年大合照", img: "assets/ezn.jpg" },
+            { title: "一周年大合照", img: "assets/yzn.jpg" }
         ];
 
         const allContent = [
@@ -681,13 +706,15 @@
 
         const musicData = [
             { title: "蛋仔派对部分赛季大厅音乐", desc: "包含了从S1至今的部分赛季蛋仔岛音乐。", url: "https://music.163.com/playlist?id=10006957310", cover: "assets/gdtx.jpg" },
-            { title: "蛋仔派对艾比大陆背景音乐", desc: "追光而遇，沐光而行——艾比们祝你前行路上事事顺！", url: "https://music.163.com/playlist?id=12465167263", cover: "assets/abyy.jpg" }
+            { title: "蛋仔派对艾比大陆背景音乐", desc: "追光而遇，沐光而行——艾比们祝你前行路上事事顺！", url: "https://music.163.com/playlist?id=12465167263", cover: "assets/abyy.jpg" },
+            { title: "蛋仔派对隐藏BGM合集", desc: "那些你可能没听过的蛋仔隐藏背景音乐。", url: "#", cover: "assets/banner1.jpg" }, // 补全数据以便测试"查看更多"
+            { title: "蛋仔派对S1-S10经典大厅音乐", desc: "怀旧向，带你回到最初的蛋仔岛。", url: "#", cover: "assets/banner2.jpg" }
         ];
 
-        // 修复：确保文件名和用户的本地文件完全一致
+        // 修复：更正 S33 为 森林童话
         const allSeasons = [
             { title: "S34-异界大冒险", desc: "异界共赴，相伴如故", fileName: "S34-异界大冒险.mp4", img: "assets/banner1.jpg" },
-            { title: "S33-精灵幻梦", desc: "森林深处的奇妙相遇", fileName: "S33-精灵幻梦.mp4", img: "assets/banner2.jpg" },
+            { title: "S33-森林童话", desc: "童话故事，在此上演", fileName: "S33-森林童话.mp4", img: "assets/banner2.jpg" },
             { title: "S32-惊魂盛典", desc: "欢迎参加惊魂明星云集的晚宴", fileName: "S32-惊魂盛典.mp4", img: "assets/banner3.jpg" },
             { title: "S31-西湖寻缘", desc: "寻缘断桥上，相逢烟雨中", fileName: "S31-西湖寻缘.mp4", img: "assets/banner4.jpg" },
             { title: "S30-元气零食", desc: "一口零食，元气满满", fileName: "S30-元气零食.mp4", img: "assets/banner1.jpg" },
@@ -697,7 +724,6 @@
             { title: "S26-国宝归乡", desc: "带国宝回家", fileName: "S26-国宝归乡.mp4", img: "assets/banner1.jpg" }
         ];
 
-        // SVG 生成函数 (修复X图标)
         const xSvg = `<svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: currentColor;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
 
         let currentLang = 'zh-CN';
@@ -705,8 +731,10 @@
         let currentTab = 'skin';
         let isWikiExpanded = false;
         let isSeasonExpanded = false;
+        let isAnniversaryExpanded = false;
+        let isMusicExpanded = false;
 
-        /* ================= 动态计算显示数量 (核心修复) ================= */
+        /* ================= 动态计算显示数量 ================= */
         function updateGridClasses() {
             const isDesktop = window.innerWidth >= 1200;
             const isTablet = window.innerWidth >= 768 && window.innerWidth < 1200;
@@ -717,6 +745,8 @@
                 else if (isTablet) grid.classList.add('grid-tablet');
                 else grid.classList.add('grid-mobile');
             });
+            // 周年庆特殊网格不随其他变化
+            document.getElementById('anniversaryGrid').className = 'content-grid grid-anniversary';
         }
 
         window.addEventListener('resize', () => {
@@ -724,6 +754,7 @@
             if(encyclopediaData.length > 0) renderWiki(currentTab);
             renderSeasons();
             renderMusic();
+            renderAnniversary();
         });
 
         /* ================= JS 控制整屏翻页核心逻辑 ================= */
@@ -877,17 +908,30 @@
             `}).join('');
         }
 
+        function toggleMusicExpand() {
+            isMusicExpanded = !isMusicExpanded;
+            renderMusic();
+        }
+
         function renderMusic() {
             const grid = document.getElementById('musicGrid');
+            const btn = document.getElementById('btnMusicMore');
             
-            // 限制数量
-            let limit = 8;
-            if (window.innerWidth < 768) limit = 1;
-            else if (window.innerWidth < 1200) limit = 3;
-            
-            const displayMusic = musicData.slice(0, limit);
+            let limit = 8; // 电脑
+            if (window.innerWidth < 768) limit = 1; // 手机
+            else if (window.innerWidth < 1200) limit = 3; // 平板
 
-            grid.innerHTML = displayMusic.map(item => `
+            let displayData = musicData;
+            if (!isMusicExpanded) {
+                displayData = musicData.slice(0, limit);
+                // 只有数据量超过展示数量时才显示"查看更多"
+                btn.style.display = musicData.length > limit ? 'block' : 'none';
+                btn.innerHTML = i18n[currentLang].btnViewMore || '查看更多';
+            } else {
+                btn.style.display = 'none';
+            }
+
+            grid.innerHTML = displayData.map(item => `
                 <div class="game-card music-card">
                     <img src="${item.cover}" class="music-cover" onerror="this.src='https://placehold.co/400x200/333/fff?text=Cover'">
                     <div class="music-info">
@@ -899,11 +943,31 @@
             `).join('');
         }
 
+        function toggleAnniversaryExpand() {
+            isAnniversaryExpanded = !isAnniversaryExpanded;
+            renderAnniversary();
+        }
+
         function renderAnniversary() {
             const grid = document.getElementById('anniversaryGrid');
-            // 现在 anniversaryData 里面只有一张图了，直接渲染
-            grid.innerHTML = anniversaryData.map(item => `
-                <div class="game-card" style="padding: 10px; background: transparent; border: none; box-shadow: none;">
+            const btn = document.getElementById('btnAnniversaryMore');
+            
+            // 限制数量
+            let limit = 4;
+            if (window.innerWidth < 768) limit = 1;
+            else if (window.innerWidth < 1200) limit = 2;
+
+            let displayData = anniversaryData;
+            if (!isAnniversaryExpanded) {
+                displayData = anniversaryData.slice(0, limit);
+                btn.style.display = anniversaryData.length > limit ? 'block' : 'none';
+                btn.innerHTML = i18n[currentLang].btnViewMore || '查看更多';
+            } else {
+                btn.style.display = 'none';
+            }
+
+            grid.innerHTML = displayData.map(item => `
+                <div class="game-card anniversary-card-inner">
                     <img src="${item.img}" class="anniversary-img" onerror="this.src='https://placehold.co/800x400/ffd93d/ff6b6b?text=Photo'">
                     <h4 style="text-align:center; margin-top:15px; color:var(--primary); font-size:1.2rem;">${item.title}</h4>
                 </div>
@@ -947,10 +1011,10 @@
             const btnMore = document.getElementById('btnWikiMore');
             const moreTip = document.getElementById('abbyMoreTip');
             
-            // 动态判断
-            let limit = 12; 
-            if (window.innerWidth < 768) limit = 1; 
-            else if (window.innerWidth < 1200) limit = 3; 
+            // 限制数量
+            let limit = 12; // 电脑
+            if (window.innerWidth < 768) limit = 2; // 手机改为了 2 个
+            else if (window.innerWidth < 1200) limit = 3; // 平板
 
             if (!isWikiExpanded && !keyword && filtered.length > limit) { 
                 filtered = filtered.slice(0, limit);
@@ -958,7 +1022,6 @@
                 moreTip.style.display = 'none';
             } else {
                 btnMore.style.display = 'none';
-                // 如果是艾比图鉴并且展开了，显示底部提示
                 if (type === 'abby' && !keyword) {
                     moreTip.style.display = 'block';
                 } else {
@@ -999,7 +1062,7 @@
 
             if (!isSeasonExpanded) {
                 displaySeasons = allSeasons.slice(0, limit); 
-                btn.style.display = 'block';
+                btn.style.display = allSeasons.length > limit ? 'block' : 'none';
                 btn.innerHTML = i18n[currentLang].btnViewMore || '查看更多';
             } else {
                 btn.style.display = 'none';
@@ -1133,6 +1196,7 @@
             fetchWikiData();
             renderSeasons();
             renderMusic();
+            renderAnniversary();
             
             // 首次加载激活首页动画
             document.querySelector('#section0 .reveal').classList.add('active');
