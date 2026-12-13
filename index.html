@@ -41,7 +41,7 @@
             width: 100%;
             margin: 0;
             padding: 0;
-            overflow: hidden; /* 彻底锁定原生滚动 */
+            overflow: hidden; 
         }
 
         body {
@@ -51,15 +51,13 @@
             transition: background 0.5s, color 0.5s;
         }
 
-        /* 外层容器，负责执行翻页动画 */
         #appWrapper {
             height: 100vh;
             width: 100vw;
-            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1); /* 柔和的翻页动画 */
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1); 
             will-change: transform;
         }
 
-        /* 单个页面板块 */
         .section-block {
             height: 100vh;
             width: 100%;
@@ -68,20 +66,20 @@
             flex-direction: column;
             position: relative;
             box-sizing: border-box;
-            overflow: hidden; /* 防止内容溢出撑破页面 */
+            overflow: hidden; 
         }
 
-        /* 内部滚动容器 */
         .inner-scroll-area {
             flex: 1;
+            min-height: 0; 
             overflow-y: auto;
             padding-right: 10px;
             margin-bottom: 10px;
+            -webkit-overflow-scrolling: touch; 
         }
         .inner-scroll-area::-webkit-scrollbar { width: 6px; }
         .inner-scroll-area::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); border-radius: 4px; }
 
-        /* 背景网格 */
         body::before {
             content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
@@ -173,7 +171,7 @@
         .btn-group { display: flex; gap: 20px; }
         .btn-primary, .btn-secondary {
             padding: 15px 35px; font-size: 1rem; font-weight: 800; font-style: italic; text-transform: uppercase;
-            cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+            cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
             clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
         }
         .btn-primary { background: var(--primary); color: #000; border: none; box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
@@ -182,7 +180,7 @@
         .btn-secondary:hover { background: rgba(255,255,255,0.2); border-color: var(--primary); transform: translateY(-3px); }
 
         /* 卡片网格 */
-        .content-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .content-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-content: start; }
         .game-card {
             background: var(--bg-panel); border: 1px solid var(--border);
             clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
@@ -219,10 +217,10 @@
         .about-block h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: 15px; }
         .about-block p { color: var(--text-muted); margin-bottom: 10px; line-height: 1.6; font-size: 0.95rem; }
 
-        /* 社交/歌单 */
+        /* 社交平台 & 歌单 */
         .social-card { display: flex; align-items: center; padding: 20px; gap: 15px; }
         .social-card i { font-size: 2rem; width: 40px; text-align: center; }
-        .friend-box { display: flex; align-items: center; gap: 20px; background: var(--bg-panel); padding: 20px; border: 1px solid var(--border); border-radius: 12px; margin-top: 20px; flex-shrink: 0;}
+        .friend-box { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; background: var(--bg-panel); padding: 20px; border: 1px solid var(--border); border-radius: 12px; margin-top: 20px; flex-shrink: 0;}
 
         /* 歌单卡片 */
         .music-card { padding: 0; overflow: hidden; display: flex; flex-direction: column;}
@@ -241,21 +239,39 @@
         .modal-close { background: none; border: none; font-size: 1.5rem; color: var(--text-main); cursor: pointer; }
         .modal-body { padding: 20px; overflow-y: auto; color: var(--text-main); line-height: 1.8; }
 
-        /* 流浪地球彩蛋图标 */
-        #wanderingEarthEgg { text-align: center; margin-top: 20px; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        #wanderingEarthEgg img { width: 100px; mix-blend-mode: multiply; transition: var(--transition); }
-        body.dark #wanderingEarthEgg img { mix-blend-mode: normal; filter: none; background: #fff; border-radius: 8px; padding: 5px; }
-        #wanderingEarthEgg:hover img { transform: scale(1.1); filter: drop-shadow(0 0 10px var(--accent)); }
-        #wanderingEarthEgg p { font-size: 0.7rem; letter-spacing: 2px; color: var(--text-muted); font-family: monospace; }
+        /* 流浪地球彩蛋专属修复 */
+        #wanderingEarthEgg { text-align: center; margin-top: 20px; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        #wanderingEarthEgg img { width: 120px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); border: 1px solid rgba(0,0,0,0.05); transition: var(--transition); }
+        body.dark #wanderingEarthEgg img { border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 8px 25px rgba(0,0,0,0.5); }
+        #wanderingEarthEgg:hover img { transform: translateY(-5px) scale(1.05); box-shadow: 0 12px 30px rgba(0, 229, 255, 0.3); }
+        #wanderingEarthEgg p { font-size: 0.75rem; letter-spacing: 3px; color: var(--text-muted); font-family: monospace; }
 
-        /* ================= 响应式调整 ================= */
+        /* ================= 全端响应式适配 ================= */
+        @media (max-width: 1200px) {
+            .section-block { padding: 80px 5% 40px; }
+            .content-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+        }
+
         @media (max-width: 992px) {
             .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: var(--bg-nav); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); backdrop-filter: blur(20px);}
             .nav-links.open { display: flex; }
             .mobile-menu-btn { display: block; }
-            .hero-title { font-size: 3rem; }
+            .hero-title { font-size: 3.5rem; }
+            .content-grid { grid-template-columns: repeat(2, 1fr); }
+            
+            .friend-box { flex-direction: column; text-align: center; }
+            .friend-box a { width: 100%; text-align: center; justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            .section-block { padding: 70px 5% 30px; }
+            .hero-title { font-size: 2.8rem; }
             .content-grid { grid-template-columns: 1fr; }
+            .btn-group { flex-direction: column; gap: 10px; }
             .hero-search { max-width: 100%; }
+            .section-title { font-size: 2rem; }
+            .tabs { flex-wrap: wrap; } 
+            .tab-btn { flex: 1; text-align: center; }
         }
     </style>
 </head>
@@ -374,7 +390,9 @@
                 <h2 class="section-title" data-i18n="titleMusic">推荐 <span>歌单</span></h2>
                 <div class="section-line"></div>
             </div>
-            <div class="content-grid" id="musicGrid" style="flex-shrink:0;"></div>
+            <div class="inner-scroll-area">
+                <div class="content-grid" id="musicGrid"></div>
+            </div>
         </section>
 
         <!-- 6. 社交平台 -->
@@ -383,44 +401,47 @@
                 <h2 class="section-title" data-i18n="titleSocial">社交 <span>平台</span></h2>
                 <div class="section-line"></div>
             </div>
-            <div class="content-grid reveal delay-1" id="socialGrid" style="flex-shrink:0; margin-bottom: 20px;"></div>
-            <div class="friend-box reveal delay-2">
-                <img src="assets/friend.jpg" style="width:60px; height:60px; border-radius:50%; border:2px solid var(--primary);" onerror="this.src='https://placehold.co/100x100/333/fff?text=F'">
-                <div style="flex:1;">
-                    <h4 style="font-size:1.1rem; margin-bottom:5px;">搞电脑的查拉</h4>
-                    <p style="font-size:0.85rem; color:var(--text-muted);" data-i18n="friendDesc">电脑技术爱好者 · 蛋仔派对玩家</p>
+            <div class="inner-scroll-area">
+                <div class="content-grid reveal delay-1" id="socialGrid" style="margin-bottom: 20px;"></div>
+                <div class="friend-box reveal delay-2">
+                    <img src="assets/friend.jpg" style="width:60px; height:60px; border-radius:50%; border:2px solid var(--primary); object-fit:cover;" onerror="this.src='https://placehold.co/100x100/333/fff?text=F'">
+                    <div style="flex:1;">
+                        <h4 style="font-size:1.1rem; margin-bottom:5px;">搞电脑的查拉</h4>
+                        <p style="font-size:0.85rem; color:var(--text-muted);" data-i18n="friendDesc">电脑技术爱好者 · 蛋仔派对玩家</p>
+                    </div>
+                    <a href="https://biyonfu.github.io" target="_blank" class="btn-secondary" style="padding:10px 20px; font-size:0.85rem;" data-i18n="btnVisit">前往网站</a>
                 </div>
-                <a href="https://biyonfu.github.io" target="_blank" class="btn-secondary" style="padding:10px 20px; font-size:0.85rem;" data-i18n="btnVisit">前往网站</a>
             </div>
         </section>
 
         <!-- 7. 关于网站 -->
-        <section class="section-block page-section" id="section7" style="overflow-y: auto;">
+        <section class="section-block page-section" id="section7">
             <div class="section-header reveal">
                 <h2 class="section-title" data-i18n="titleAbout">关于 <span>网站</span></h2>
                 <div class="section-line"></div>
             </div>
-            <div class="about-block reveal delay-1">
-                <h3 data-i18n="aboutInfoTitle">网站信息</h3>
-                <p><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
-                <p><strong data-i18n="aboutVersion">版本号：</strong>v2.0.1 (Official Release)</p>
-                <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">我是一名热爱《蛋仔派对》的视频创作者与内容分享者。本网站致力于提供便捷的资料查询与内容聚合服务，在这里你可以查阅游戏百科、观看赛季PV，以及了解我在各大平台的最新创作动态。网站采用了最新的沉浸式滚动UI与多语言适配。</span></p>
-            </div>
-            <div class="about-block reveal delay-2">
-                <h3 data-i18n="aboutNewsTitle">历史更新公告</h3>
-                <div class="news-list" id="aboutNewsList"></div>
-            </div>
-            
-            <!-- 流浪地球彩蛋：UEG 监控终端 -->
-            <div id="wanderingEarthEgg" class="reveal delay-3" onclick="mossAlert()">
-                <img src="assets/550w.png" alt="550W" onerror="this.src='https://placehold.co/200x200/fff/c00?text=550W'">
-                <p>UEG SYSTEM MONITORING</p>
+            <div class="inner-scroll-area" style="padding-right: 15px;">
+                <div class="about-block reveal delay-1">
+                    <h3 data-i18n="aboutInfoTitle">网站信息</h3>
+                    <p><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
+                    <p><strong data-i18n="aboutVersion">版本号：</strong>v2.0.1 (Official Release)</p>
+                    <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">我是一名热爱《蛋仔派对》的视频创作者与内容分享者。本网站致力于提供便捷的资料查询与内容聚合服务，在这里你可以查阅游戏百科、观看赛季PV，以及了解我在各大平台的最新创作动态。网站采用了最新的沉浸式滚动UI与多语言适配。</span></p>
+                </div>
+                <div class="about-block reveal delay-2">
+                    <h3 data-i18n="aboutNewsTitle">历史更新公告</h3>
+                    <div class="news-list" id="aboutNewsList"></div>
+                </div>
+                
+                <div id="wanderingEarthEgg" class="reveal delay-3" onclick="mossAlert()">
+                    <img src="assets/550w.png" alt="550W" onerror="this.src='https://placehold.co/200x200/fff/c00?text=550W'">
+                    <p>UEG SYSTEM MONITORING</p>
+                </div>
             </div>
         </section>
 
     </div>
 
-    <!-- 弹窗 (通用) -->
+    <!-- 弹窗 (用于百科详情 和 视频播放) -->
     <div class="modal-overlay" id="modalOverlay"></div>
     <div class="modal-box" id="modalBox">
         <div class="modal-header">
@@ -438,7 +459,7 @@
             <button class="modal-close" onclick="closeMoss()" style="color: #d00;"><i class="fas fa-times"></i></button>
         </div>
         <div class="modal-body" style="text-align: center; color: #fff; padding: 30px;">
-            <img src="assets/ueg.png" alt="UEG" style="width: 100px; margin-bottom: 20px;" onerror="this.style.display='none'">
+            <img src="assets/ueg.png" alt="UEG" style="width: 180px; max-width: 80%; margin-bottom: 25px; display: inline-block;" onerror="this.style.display='none'">
             <p style="color: #0f0; font-size: 1.2rem; margin-bottom: 15px;">> 访问权限：最高级</p>
             <p style="margin-bottom: 15px;">“流浪地球计划，即将进入下一个阶段。”</p>
             <p style="color: #d00; font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; margin: 20px 0;">距离《流浪地球3》上映</p>
@@ -548,8 +569,8 @@
         };
 
         const newsData = [
-            { date: '2026-12-13', content: '🚀 网站 v2.0.1 正式版发布：全面优化翻页手感，修复歌单封面显示！' },
-            { date: '2026-12-13', content: '💡 版本号规范：日常内容更新（歌单/视频/PV）不改变版本号，架构/UI大更新才递增。' },
+            { date: '2026-12-13', content: '🚀 网站 v2.0.1 正式版发布：全面优化全端UI适配，修复内部滑动冲突，修复图片白边！' },
+            { date: '2026-12-13', content: '🎬 修复了赛季PV无法播放的问题，并补全了百科角色的百度百科外链。' },
             { date: '2026-12-13', content: '🎂 周年庆大合照板块回归，修正了多语言标题错乱的 Bug。' }
         ];
 
@@ -598,6 +619,19 @@
             { title: "蛋仔派对艾比大陆背景音乐", desc: "追光而遇，沐光而行——艾比们祝你前行路上事事顺！", url: "https://music.163.com/playlist?id=12465167263", cover: "assets/abyy.jpg" }
         ];
 
+        // 修复：完整的视频数据与真实的文件路径
+        const allSeasons = [
+            { title: "S34-异界大冒险", desc: "异界共赴，相伴如故", fileName: "S34-异界大冒险.mp4", img: "assets/banner1.jpg" },
+            { title: "S33-精灵幻梦", desc: "森林深处的奇妙相遇", fileName: "S33-精灵幻梦.mp4", img: "assets/banner2.jpg" },
+            { title: "S32-惊魂盛典", desc: "欢迎参加惊魂明星云集的晚宴", fileName: "S32-惊魂盛典.mp4", img: "assets/banner3.jpg" },
+            { title: "S31-西湖寻缘", desc: "寻缘断桥上，相逢烟雨中", fileName: "S31-西湖寻缘.mp4", img: "assets/banner4.jpg" },
+            { title: "S30-元气零食", desc: "一口零食，元气满满", fileName: "S30-元气零食.mp4", img: "assets/banner1.jpg" },
+            { title: "S29-心动魔法", desc: "泪与魔法，华丽变身", fileName: "S29-心动魔法.mp4", img: "assets/banner2.jpg" },
+            { title: "S28-奇迹大马戏", desc: "爱是最伟大的奇迹", fileName: "S28-奇迹大马戏.mp4", img: "assets/banner3.jpg" },
+            { title: "S27-织梦寻星", desc: "点亮通往幸福的星图", fileName: "S27-织梦寻星.mp4", img: "assets/banner4.jpg" },
+            { title: "S26-国宝归乡", desc: "带国宝回家", fileName: "S26-国宝归乡.mp4", img: "assets/banner1.jpg" }
+        ];
+
         let currentLang = 'zh-CN';
         let encyclopediaData = [];
         let currentTab = 'skin';
@@ -611,32 +645,24 @@
         
         let currentPageIndex = 0;
         const totalPages = sections.length;
-        let isAnimating = false; // 防止连续快速滑动翻过好几页
+        let isAnimating = false;
 
-        // 翻页执行函数
         function goToPage(index) {
             if (index < 0 || index >= totalPages || isAnimating) return;
             isAnimating = true;
             currentPageIndex = index;
 
-            // 整个页面向上位移
             appWrapper.style.transform = `translateY(-${currentPageIndex * 100}vh)`;
 
-            // 更新导航栏高亮
             navLinks.forEach((link, i) => {
                 link.classList.toggle('active', i === currentPageIndex);
             });
 
-            // 触发当前屏内的渐显动画
             sections[currentPageIndex].querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
 
-            // 动画结束后解锁 (700ms 对应 CSS 的 transition 时长)
-            setTimeout(() => {
-                isAnimating = false;
-            }, 700);
+            setTimeout(() => { isAnimating = false; }, 700);
         }
 
-        // 绑定导航栏点击事件
         navLinks.forEach((link, index) => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -645,22 +671,25 @@
             });
         });
 
-        // 监听电脑端滚轮
+        /* ================= 修复滑动冲突的终极逻辑 ================= */
+        function canPropagateScroll(scrollable, deltaY) {
+            if (!scrollable) return true;
+            if (scrollable.scrollHeight <= scrollable.clientHeight) return true;
+
+            const isAtTop = scrollable.scrollTop <= 0;
+            const isAtBottom = Math.ceil(scrollable.scrollTop + scrollable.clientHeight) >= scrollable.scrollHeight;
+
+            if (deltaY > 0 && !isAtBottom) return false; 
+            if (deltaY < 0 && !isAtTop) return false;    
+
+            return true; 
+        }
+
         let wheelTimeout;
         window.addEventListener('wheel', (e) => {
-            // 1. 检查是否在内部滚动区域触发
             const scrollable = e.target.closest('.inner-scroll-area');
-            if (scrollable) {
-                const isAtTop = scrollable.scrollTop <= 0;
-                const isAtBottom = Math.ceil(scrollable.scrollTop + scrollable.clientHeight) >= scrollable.scrollHeight;
+            if (!canPropagateScroll(scrollable, e.deltaY)) return;
 
-                // 如果内部列表还没滚到底，允许内部滚动，不触发翻页
-                if (e.deltaY > 0 && !isAtBottom) return;
-                // 如果内部列表还没滚到顶，允许内部滚动，不触发翻页
-                if (e.deltaY < 0 && !isAtTop) return;
-            }
-
-            // 2. 防抖处理，防止一下滚过好几页
             clearTimeout(wheelTimeout);
             wheelTimeout = setTimeout(() => {
                 if (e.deltaY > 50) goToPage(currentPageIndex + 1);
@@ -668,7 +697,6 @@
             }, 50);
         }, { passive: true });
 
-        // 监听手机端触摸
         let touchStartY = 0;
         let touchEndY = 0;
 
@@ -678,23 +706,15 @@
 
         window.addEventListener('touchend', (e) => {
             touchEndY = e.changedTouches[0].clientY;
-            const deltaY = touchStartY - touchEndY; // 正数代表手指向上滑（看下一页）
+            const deltaY = touchStartY - touchEndY; 
 
-            // 检查是否在内部滚动区域触发
+            if (Math.abs(deltaY) < 50) return; 
+
             const scrollable = e.target.closest('.inner-scroll-area');
-            if (scrollable) {
-                const isAtTop = scrollable.scrollTop <= 0;
-                const isAtBottom = Math.ceil(scrollable.scrollTop + scrollable.clientHeight) >= scrollable.scrollHeight;
+            if (!canPropagateScroll(scrollable, deltaY)) return;
 
-                if (deltaY > 0 && !isAtBottom) return;
-                if (deltaY < 0 && !isAtTop) return;
-            }
-
-            // 滑动阈值判定 (大于 50px 才触发翻页)
-            if (Math.abs(deltaY) > 50) {
-                if (deltaY > 0) goToPage(currentPageIndex + 1);
-                else goToPage(currentPageIndex - 1);
-            }
+            if (deltaY > 0) goToPage(currentPageIndex + 1);
+            else goToPage(currentPageIndex - 1);
         }, { passive: true });
 
 
@@ -833,7 +853,7 @@
 
             const grid = document.getElementById('wikiGrid');
             grid.innerHTML = filtered.map((item, index) => `
-                <div class="game-card" onclick="openModal('${item.id}')">
+                <div class="game-card" onclick="openWikiModal('${item.id}')">
                     <div class="card-info" style="padding: 20px;">
                         <h3 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 5px;">${item.name}</h3>
                         <p style="color: var(--accent); font-size: 0.8rem; margin-bottom: 10px;">${item.nameEn || 'ID: ' + item.idNum}</p>
@@ -844,15 +864,6 @@
         }
 
         document.getElementById('wikiSearchInput').addEventListener('input', () => renderWiki(currentTab));
-
-        const allSeasons = [
-            { title: "S34-异界大冒险", desc: "异界共赴，相伴如故", img: "assets/banner1.jpg", url: "#" },
-            { title: "S33-精灵幻梦", desc: "森林深处的奇妙相遇", img: "assets/banner2.jpg", url: "#" },
-            { title: "S32-惊魂盛典", desc: "欢迎参加惊魂明星云集的晚宴", img: "assets/banner3.jpg", url: "#" },
-            { title: "S31-西湖寻缘", desc: "寻缘断桥上，相逢烟雨中", img: "assets/banner4.jpg", url: "#" },
-            { title: "S30-元气零食", desc: "一口零食，元气满满", img: "assets/banner1.jpg", url: "#" },
-            { title: "S29-心动魔法", desc: "泪与魔法，华丽变身", img: "assets/banner2.jpg", url: "#" }
-        ];
 
         function toggleSeasonExpand() {
             isSeasonExpanded = !isSeasonExpanded;
@@ -873,7 +884,7 @@
 
             const grid = document.getElementById('seasonGrid');
             grid.innerHTML = displaySeasons.map((item, index) => `
-                <div class="game-card">
+                <div class="game-card" onclick="playVideo('${item.fileName}', '${item.title}', '${item.desc}')">
                     <div class="card-img-wrap">
                         <img src="${item.img}" onerror="this.src='https://placehold.co/600x400/111/333?text=PV'">
                         <i class="fas fa-play" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size:3rem; color:rgba(255,255,255,0.8); text-shadow:0 0 20px rgba(0,0,0,0.5); pointer-events:none;"></i>
@@ -895,24 +906,72 @@
             goToPage(2);
         }
 
-        function openModal(id) {
+        /* ================= 弹窗与百科/视频控制 ================= */
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalBox = document.getElementById('modalBox');
+        const modalBody = document.getElementById('modalBody');
+        const modalTitle = document.getElementById('modalTitle');
+
+        // 1. 百科详情弹窗（修复外链渲染）
+        function openWikiModal(id) {
             const item = encyclopediaData.find(d => d.id === id);
             if(!item) return;
-            document.getElementById('modalTitle').innerText = item.name;
+            modalTitle.innerText = item.name;
             let content = '';
+            
             if (item.type === 'skin') {
-                content = `<p style="color:var(--accent);margin-bottom:15px;">Season: ${item.nameEn}</p><p>${item.summary}</p><hr style="border-color:var(--border);margin:20px 0;"><ul style="padding-left:20px;">${item.characters.map(c=>`<li>${c.cn} (${c.en})</li>`).join('')}</ul>`;
+                // 渲染角色列表，如果有 link 则添加外链按钮
+                const charListHtml = item.characters.map(c => {
+                    let linkHtml = '';
+                    if (c.link) {
+                        linkHtml = ` <a href="${c.link}" target="_blank" style="color:var(--accent); font-size:0.8rem; text-decoration:none; margin-left:10px; border-bottom:1px dashed var(--accent);"><i class="fas fa-external-link-alt"></i> 查看百科</a>`;
+                    }
+                    return `<li style="margin-bottom:8px;">${c.cn} (${c.en}) ${linkHtml}</li>`;
+                }).join('');
+                
+                content = `
+                    <p style="color:var(--accent);margin-bottom:15px;">Season: ${item.nameEn}</p>
+                    <p>${item.summary}</p>
+                    <hr style="border-color:var(--border);margin:20px 0;">
+                    <h4 style="margin-bottom:10px; color:var(--primary);">包含角色：</h4>
+                    <ul style="padding-left:20px; line-height:1.8;">${charListHtml}</ul>
+                `;
             } else {
                 content = `<p style="color:var(--accent);margin-bottom:15px;">ID: ${item.idNum} | Size: ${item.size}</p><p>${item.details || item.summary}</p>`;
             }
-            document.getElementById('modalBody').innerHTML = content;
-            document.getElementById('modalOverlay').classList.add('active');
-            document.getElementById('modalBox').style.display = 'flex';
+            modalBody.innerHTML = content;
+            modalOverlay.classList.add('active');
+            modalBox.style.display = 'flex';
         }
+
+        // 2. 视频播放弹窗（恢复视频播放功能）
+        function playVideo(fileName, title, desc) {
+            if(!fileName) return;
+            modalTitle.innerText = title;
+            
+            // 视频文件在 videos/ 目录下
+            const videoUrl = `videos/${fileName}`;
+            
+            modalBody.innerHTML = `
+                <video src="${videoUrl}" controls autoplay style="width: 100%; border-radius: 8px; background: #000; outline: none;"></video>
+                <p style="margin-top: 15px; color: var(--text-muted);">${desc}</p>
+            `;
+            modalOverlay.classList.add('active');
+            modalBox.style.display = 'flex';
+        }
+
+        // 关闭弹窗并清空内容（防止视频在后台继续播放）
         document.getElementById('modalClose').onclick = () => {
-            document.getElementById('modalOverlay').classList.remove('active');
-            document.getElementById('modalBox').style.display = 'none';
+            modalOverlay.classList.remove('active');
+            modalBox.style.display = 'none';
+            modalBody.innerHTML = ''; 
         };
+        modalOverlay.onclick = () => {
+            modalOverlay.classList.remove('active');
+            modalBox.style.display = 'none';
+            modalBody.innerHTML = ''; 
+        };
+
 
         /* ================= 流浪地球3 专属彩蛋 ================= */
         function mossAlert() {
