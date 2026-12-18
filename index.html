@@ -7,13 +7,11 @@
     <link rel="preload" as="image" href="assets/bg.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* ================= 核心变量与主题 ================= */
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
             --font-main: 'Poppins', 'Noto Sans SC', system-ui, sans-serif;
-            --primary: #FFD700; /* 蛋仔黄 */
-            --accent: #00E5FF; /* 科技蓝 */
-            
+            --primary: #FFD700;
+            --accent: #00E5FF;
             --bg-body: #F0F4FA;
             --bg-panel: rgba(255, 255, 255, 0.85);
             --bg-nav: rgba(255, 255, 255, 0.9);
@@ -21,10 +19,8 @@
             --text-muted: #5A6B85;
             --border: rgba(0, 0, 0, 0.08);
             --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            
             --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
         }
-
         body.dark {
             --bg-body: #090b10;
             --bg-panel: rgba(18, 22, 33, 0.85);
@@ -34,1118 +30,863 @@
             --border: rgba(255, 255, 255, 0.08);
             --card-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
-
-        /* ================= 全新 JS 驱动翻页架构 ================= */
-        html, body {
-            height: 100vh;
-            width: 100%;
-            margin: 0;
-            padding: 0;
-            overflow: hidden; 
-        }
-
-        body {
-            font-family: var(--font-main);
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            transition: background 0.5s, color 0.5s;
-        }
-
-        #appWrapper {
-            height: 100vh;
-            width: 100vw;
-            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1); 
-            will-change: transform;
-        }
-
-        .section-block {
-            height: 100vh;
-            width: 100%;
-            padding: 110px 5% 40px; /* 加大顶部间距，防止大标题被挡 */
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            box-sizing: border-box;
-            overflow: hidden; 
-        }
-
-        .inner-scroll-area {
-            flex: 1;
-            min-height: 0; 
-            overflow-y: auto;
-            padding-right: 10px;
-            margin-bottom: 10px;
-            -webkit-overflow-scrolling: touch; 
-        }
+        html, body { height: 100vh; width: 100%; margin: 0; padding: 0; overflow: hidden; }
+        body { font-family: var(--font-main); background-color: var(--bg-body); color: var(--text-main); transition: background 0.5s, color 0.5s; }
+        #appWrapper { height: 100vh; width: 100vw; transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1); will-change: transform; }
+        .section-block { height: 100vh; width: 100%; padding: 110px 5% 40px; display: flex; flex-direction: column; position: relative; box-sizing: border-box; overflow: hidden; }
+        .inner-scroll-area { flex: 1; min-height: 0; overflow-y: auto; padding-right: 10px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
         .inner-scroll-area::-webkit-scrollbar { width: 6px; }
         .inner-scroll-area::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); border-radius: 4px; }
-
-        body::before {
-            content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
-            background-size: 50px 50px; z-index: -1; pointer-events: none; opacity: 0.3;
-        }
-
-        /* ================= 导航栏 ================= */
-        .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; padding: 15px 40px;
-            display: flex; justify-content: space-between; align-items: center;
-            background: var(--bg-nav); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
-            z-index: 1000; transition: var(--transition);
-            box-sizing: border-box;
-        }
-        .nav-brand { display: flex; align-items: center; gap: 12px; font-size: 1.3rem; font-weight: 900; font-style: italic; color: var(--primary); letter-spacing: 1px; cursor: pointer; flex-shrink: 0;}
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 50px 50px; z-index: -1; pointer-events: none; opacity: 0.3; }
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; background: var(--bg-nav); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 1000; transition: var(--transition); box-sizing: border-box; }
+        .nav-brand { display: flex; align-items: center; gap: 12px; font-size: 1.3rem; font-weight: 900; font-style: italic; color: var(--primary); letter-spacing: 1px; cursor: pointer; flex-shrink: 0; }
         .nav-brand img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--primary); }
-        
         .nav-links { display: flex; gap: 20px; list-style: none; margin: 0 auto; }
-        .nav-links a {
-            color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 0.9rem;
-            text-transform: uppercase; letter-spacing: 1px; position: relative; cursor: pointer;
-            padding: 5px 0; transition: var(--transition);
-            white-space: nowrap;
-        }
-        .nav-links a::after {
-            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
-            background: var(--primary); transition: var(--transition); box-shadow: 0 0 10px var(--primary);
-        }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; position: relative; cursor: pointer; padding: 5px 0; transition: var(--transition); white-space: nowrap; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); box-shadow: 0 0 10px var(--primary); }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
         .nav-links a:hover, .nav-links a.active { color: var(--primary); }
-        
         .nav-tools { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
         .icon-btn { background: none; border: none; color: var(--text-main); font-size: 1.2rem; cursor: pointer; transition: var(--transition); }
         .icon-btn:hover { color: var(--primary); transform: scale(1.1); }
-
-        /* 语言下拉菜单 */
         .lang-dropdown { position: relative; }
-        .lang-btn { background: rgba(128,128,128,0.1); border: 1px solid var(--border); padding: 6px 12px; border-radius: 4px; font-weight: 600; color: var(--text-main); cursor: pointer; display: flex; align-items: center; gap: 6px;}
-        .lang-menu {
-            position: absolute; top: 100%; right: 0; margin-top: 10px; background: var(--bg-panel);
-            border: 1px solid var(--border); border-radius: 4px; display: none; flex-direction: column; min-width: 120px;
-            box-shadow: var(--card-shadow); overflow: hidden; backdrop-filter: blur(20px); z-index: 1001;
-        }
+        .lang-btn { background: rgba(128,128,128,0.1); border: 1px solid var(--border); padding: 6px 12px; border-radius: 4px; font-weight: 600; color: var(--text-main); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .lang-menu { position: absolute; top: 100%; right: 0; margin-top: 10px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 4px; display: none; flex-direction: column; min-width: 120px; box-shadow: var(--card-shadow); overflow: hidden; backdrop-filter: blur(20px); z-index: 1001; }
         .lang-dropdown:hover .lang-menu { display: flex; }
-        .lang-menu button { background: none; border: none; padding: 10px 20px; text-align: left; color: var(--text-main); cursor: pointer; transition: var(--transition); font-size: 0.9rem;}
+        .lang-menu button { background: none; border: none; padding: 10px 20px; text-align: left; color: var(--text-main); cursor: pointer; transition: var(--transition); font-size: 0.9rem; }
         .lang-menu button:hover { background: rgba(255, 215, 0, 0.1); color: var(--primary); }
-
         .mobile-menu-btn { display: none; }
-
-        /* ================= 滚动渐显动画 ================= */
-        .reveal {
-            opacity: 0; transform: translateY(30px);
-            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1); 
-        }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
-        .delay-1 { transition-delay: 0.15s; }
-        .delay-2 { transition-delay: 0.3s; }
-        .delay-3 { transition-delay: 0.45s; }
-
-        /* ================= 各板块内容 ================= */
+        .delay-1 { transition-delay: 0.15s; } .delay-2 { transition-delay: 0.3s; } .delay-3 { transition-delay: 0.45s; }
         .section-header { margin-bottom: 30px; position: relative; flex-shrink: 0; }
+        .section-header-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 15px; flex-wrap: wrap; width: 100%; }
+        .section-actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .section-title { font-size: 2.5rem; font-weight: 900; font-style: italic; text-transform: uppercase; }
         .section-title span { color: var(--primary); }
         .section-line { width: 60px; height: 4px; background: var(--accent); margin-top: 10px; box-shadow: 0 0 10px var(--accent); }
-
-        /* 首页 Hero */
+        .section-toggle { background: transparent; border: 2px solid var(--primary); color: var(--primary); font-weight: 800; font-style: italic; border-radius: 30px; padding: 8px 18px; cursor: pointer; transition: var(--transition); font-size: 0.8rem; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+        .section-toggle:hover { background: var(--primary); color: #000; box-shadow: 0 0 20px rgba(255,215,0,0.4); }
         .hero { height: 100vh; padding: 140px 10% 40px; display: flex; align-items: center; position: relative; overflow: hidden; }
-        .hero-bg {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: url('assets/bg.jpg') center/cover no-repeat; z-index: -2;
-            filter: brightness(0.6); transform: scale(1.05); animation: slowZoom 20s infinite alternate;
-        }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('assets/bg.jpg') center/cover no-repeat; z-index: -2; filter: brightness(0.6); transform: scale(1.05); animation: slowZoom 20s infinite alternate; }
         body.dark .hero-bg { filter: brightness(0.3) saturate(1.2); }
         @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.1); } }
-
         .hero-content { max-width: 1000px; z-index: 10; width: 100%; box-sizing: border-box; }
         .hero-subtitle { color: var(--accent); font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 15px; font-size: 1rem; display: flex; align-items: center; gap: 10px; }
         .hero-subtitle::before { content: ''; display: block; width: 30px; height: 2px; background: var(--accent); }
-        .hero-title { font-size: 4.5rem; font-weight: 900; font-style: italic; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; text-shadow: 0 10px 30px rgba(0,0,0,0.5); color: #fff; word-break: break-word;}
+        .hero-title { font-size: 4.5rem; font-weight: 900; font-style: italic; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; text-shadow: 0 10px 30px rgba(0,0,0,0.5); color: #fff; word-break: break-word; }
         .hero-title span { color: var(--primary); display: block; -webkit-text-stroke: 1px var(--primary); color: transparent; }
-        .hero-desc { font-size: 1.2rem; color: #E2E8F0; margin-bottom: 30px; line-height: 1.8; text-shadow: 0 2px 10px rgba(0,0,0,0.5); max-width: 800px;}
-        
-        /* 搜索框 */
+        .hero-desc { font-size: 1.2rem; color: #E2E8F0; margin-bottom: 30px; line-height: 1.8; text-shadow: 0 2px 10px rgba(0,0,0,0.5); max-width: 800px; }
         .hero-search { display: flex; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 5px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-width: 600px; width: 100%; box-sizing: border-box; backdrop-filter: blur(10px); }
         .hero-search input { flex: 1; background: none; border: none; padding: 15px 25px; color: #fff; outline: none; font-size: 1.1rem; width: 100%; min-width: 0; }
         .hero-search input::placeholder { color: rgba(255,255,255,0.6); }
-        .hero-search button { background: var(--primary); border: none; color: #000; padding: 0 35px; border-radius: 6px; font-weight: 800; font-style: italic; cursor: pointer; transition: var(--transition); font-size: 1rem; flex-shrink: 0;}
+        .hero-search button { background: var(--primary); border: none; color: #000; padding: 0 35px; border-radius: 6px; font-weight: 800; font-style: italic; cursor: pointer; transition: var(--transition); font-size: 1rem; flex-shrink: 0; }
         .hero-search button:hover { background: #fff; transform: scale(0.98); }
-
-        /* 多语言文字防溢出 */
-        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; width: 100%; box-sizing: border-box;}
-        .btn-primary, .btn-secondary {
-            padding: 15px 35px; font-size: 1rem; font-weight: 800; font-style: italic; text-transform: uppercase;
-            cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
-            white-space: normal; text-align: center; line-height: 1.4; word-break: break-word; box-sizing: border-box;
-        }
+        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; width: 100%; box-sizing: border-box; }
+        .btn-primary, .btn-secondary { padding: 15px 35px; font-size: 1rem; font-weight: 800; font-style: italic; text-transform: uppercase; cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px); white-space: normal; text-align: center; line-height: 1.4; word-break: break-word; box-sizing: border-box; }
         .btn-primary { background: var(--primary); color: #000; border: none; box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
         .btn-primary:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5); }
         .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px); }
         .btn-secondary:hover { background: rgba(255,255,255,0.2); border-color: var(--primary); transform: translateY(-3px); }
-
-        /* 卡片网格 */
         .content-grid { display: grid; gap: 20px; align-content: start; }
-        .game-card {
-            background: var(--bg-panel); border: 1px solid var(--border);
-            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-            transition: var(--transition); display: flex; flex-direction: column; cursor: pointer; box-shadow: var(--card-shadow);
-        }
+        .game-card { background: var(--bg-panel); border: 1px solid var(--border); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%); transition: var(--transition); display: flex; flex-direction: column; cursor: pointer; box-shadow: var(--card-shadow); }
         .game-card:hover { transform: translateY(-5px); border-color: var(--primary); }
-        .card-img-wrap { height: 180px; overflow: hidden; position: relative; } 
+        .card-img-wrap { height: 180px; overflow: hidden; position: relative; }
         .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
         .game-card:hover .card-img-wrap img { transform: scale(1.1); }
-        
-        .tag { position: absolute; top: 15px; left: 15px; padding: 4px 10px; font-size: 0.7rem; font-weight: 800; color: #fff; border-radius: 4px; display: flex; align-items: center; gap: 5px;}
+        .tag { position: absolute; top: 15px; left: 15px; padding: 4px 10px; font-size: 0.7rem; font-weight: 800; color: #fff; border-radius: 4px; display: flex; align-items: center; gap: 5px; }
         .tag-bili { background: #fb7299; } .tag-yt { background: #ff0000; } .tag-x { background: #000; border: 1px solid #333; } .tag-douyin { background: #000; border: 1px solid #333; }
-        
         .card-info { padding: 15px; flex: 1; display: flex; flex-direction: column; }
-        .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
-        
-        /* 视频卡片底部元数据（播放量/日期） */
+        .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .video-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted); margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border); }
         .video-views { display: flex; align-items: center; gap: 5px; color: var(--text-main); font-weight: 600; }
         .video-views i { color: var(--accent); }
-
-        /* 查看更多按钮 */
-        .btn-view-more {
-            display: block; margin: 15px auto 0; padding: 10px 30px; background: transparent;
-            border: 2px solid var(--primary); color: var(--primary); font-weight: 800; font-style: italic;
-            border-radius: 30px; cursor: pointer; transition: var(--transition); text-transform: uppercase;
-            flex-shrink: 0; font-size: 0.85rem;
-        }
-        .btn-view-more:hover { background: var(--primary); color: #000; box-shadow: 0 0 20px rgba(255,215,0,0.4); }
-
-        /* 百科 / 关于 */
         .tabs { display: flex; gap: 15px; margin-bottom: 20px; flex-shrink: 0; flex-wrap: wrap; }
         .tab-btn { background: none; border: 1px solid var(--border); padding: 8px 20px; border-radius: 30px; color: var(--text-muted); cursor: pointer; font-weight: 600; transition: var(--transition); }
         .tab-btn.active { background: var(--primary); color: #000; border-color: var(--primary); box-shadow: 0 0 15px rgba(255,215,0,0.3); }
         .wiki-search { width: 100%; max-width: 600px; padding: 14px 25px; background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-main); border-radius: 30px; margin-bottom: 20px; outline: none; flex-shrink: 0; }
         .wiki-search:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(0,229,255,0.2); }
-
-        .about-block { background: var(--bg-panel); padding: 25px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; flex-shrink: 0;}
+        .about-block { background: var(--bg-panel); padding: 25px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; flex-shrink: 0; }
         .about-block h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: 15px; }
         .about-block p { color: var(--text-muted); margin-bottom: 10px; line-height: 1.6; font-size: 0.95rem; }
-
-        /* 社交平台 & 歌单 */
         .social-card { display: flex; align-items: center; padding: 20px; gap: 15px; }
         .social-card svg, .social-card i { font-size: 2rem; width: 40px; text-align: center; }
         .friend-section-title { font-size: 1.2rem; color: var(--accent); margin-top: 40px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); display: flex; align-items: center; gap: 10px; }
-        .friend-box { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; background: var(--bg-panel); padding: 20px; border: 1px solid var(--border); border-radius: 12px; margin-top: 10px; flex-shrink: 0;}
-
-        /* 歌单卡片 */
-        .music-card { padding: 0; overflow: hidden; display: flex; flex-direction: column;}
+        .friend-box { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; background: var(--bg-panel); padding: 20px; border: 1px solid var(--border); border-radius: 12px; margin-top: 10px; flex-shrink: 0; }
+        .music-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
         .music-cover { width: 100%; height: 180px; object-fit: cover; }
-        .music-info { padding: 20px; text-align: center; flex: 1; display: flex; flex-direction: column;}
-
-        /* 周年庆特殊网格 */
+        .music-info { padding: 20px; text-align: center; flex: 1; display: flex; flex-direction: column; }
         .grid-anniversary { grid-template-columns: 1fr !important; }
-        .anniversary-card-inner { padding: 10px; background: transparent; border: none; box-shadow: none;}
-        .anniversary-img { width: 100%; border-radius: 12px; border: 2px solid var(--primary); box-shadow: var(--card-shadow); object-fit: cover; max-height: 65vh;}
-
-        /* 弹窗 */
+        .anniversary-card-inner { padding: 10px; background: transparent; border: none; box-shadow: none; }
+        .anniversary-img { width: 100%; border-radius: 12px; border: 2px solid var(--primary); box-shadow: var(--card-shadow); object-fit: cover; max-height: 65vh; }
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 2000; display: none; opacity: 0; transition: 0.3s; }
         .modal-overlay.active { display: block; opacity: 1; }
-        .modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 800px; max-height: 85vh; background: var(--bg-panel); border: 1px solid var(--border); z-index: 2001; display: none; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-radius: 12px; overflow: hidden; backdrop-filter: blur(20px);}
+        .modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 800px; max-height: 85vh; background: var(--bg-panel); border: 1px solid var(--border); z-index: 2001; display: none; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-radius: 12px; overflow: hidden; backdrop-filter: blur(20px); }
         .modal-header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
         .modal-title { font-size: 1.5rem; color: var(--primary); font-style: italic; }
         .modal-close { background: none; border: none; font-size: 1.5rem; color: var(--text-main); cursor: pointer; }
         .modal-body { padding: 20px; overflow-y: auto; color: var(--text-main); line-height: 1.8; }
-
-        /* 流浪地球彩蛋 */
         #wanderingEarthEgg { text-align: center; margin-top: 20px; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: center; gap: 15px; }
-        #wanderingEarthEgg img { width: 180px; border-radius: 12px; box-shadow: none; border: none; transition: var(--transition); mix-blend-mode: multiply;}
+        #wanderingEarthEgg img { width: 180px; border-radius: 12px; box-shadow: none; border: none; transition: var(--transition); mix-blend-mode: multiply; }
         body.dark #wanderingEarthEgg img { mix-blend-mode: screen; }
         #wanderingEarthEgg:hover img { transform: translateY(-5px) scale(1.05); filter: drop-shadow(0 10px 20px rgba(0, 229, 255, 0.4)); }
         #wanderingEarthEgg p { font-size: 0.75rem; letter-spacing: 3px; color: var(--text-muted); font-family: monospace; }
-
-        /* 更多百科提示 */
         .more-tip { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: 30px; margin-bottom: 20px; font-style: italic; display: none; }
-
-        /* ================= 全端响应式适配 ================= */
+        .back-home-btn { position: fixed; right: 20px; bottom: 20px; z-index: 1600; display: none; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 50px; background: var(--primary); color: #000; font-weight: 800; border: none; cursor: pointer; box-shadow: var(--card-shadow); }
+        .back-home-btn:hover { transform: translateY(-3px); }
         .grid-desktop { grid-template-columns: repeat(4, 1fr); }
         .grid-tablet { grid-template-columns: repeat(3, 1fr); }
         .grid-mobile { grid-template-columns: 1fr; }
-
         @media (max-width: 1200px) {
             .section-block { padding: 110px 4% 40px; }
-            
             .navbar { padding: 15px 20px; }
             .nav-brand span { font-size: 1.1rem; }
             .nav-brand img { width: 32px; height: 32px; }
-            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: var(--bg-nav); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); backdrop-filter: blur(20px);}
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: var(--bg-nav); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); backdrop-filter: blur(20px); }
             .nav-links.open { display: flex; }
             .mobile-menu-btn { display: block; }
-            
-            .hero { padding: 140px 5% 40px; } 
+            .hero { padding: 140px 5% 40px; }
             .hero-title { font-size: 3.5rem; }
         }
-
         @media (max-width: 768px) {
             .hero { padding-top: 130px; }
             .section-block { padding-top: 120px; padding-bottom: 30px; }
             .hero-title { font-size: 2.8rem; }
-            
-            .hero-search { flex-direction: column; padding: 10px; gap: 10px; border-radius: 12px;}
+            .hero-search { flex-direction: column; padding: 10px; gap: 10px; border-radius: 12px; }
             .hero-search input { padding: 10px; text-align: center; }
             .hero-search button { width: 100%; padding: 12px; border-radius: 8px; }
-            
             .btn-group { flex-direction: column; gap: 10px; width: 100%; }
             .btn-primary, .btn-secondary { width: 100%; max-width: 100%; }
-
             .section-title { font-size: 2rem; }
-            .tabs { flex-wrap: wrap; } 
+            .tabs { flex-wrap: wrap; }
             .tab-btn { flex: 1; text-align: center; }
-            .lang-btn span { display: none; } 
+            .lang-btn span { display: none; }
             .lang-btn { padding: 6px; }
-            
             .friend-box { flex-direction: column; text-align: center; }
             .friend-box a { width: 100%; text-align: center; justify-content: center; }
+            .back-home-btn { right: 16px; bottom: 16px; padding: 10px 14px; font-size: 0.85rem; }
         }
     </style>
 </head>
 <body class="light">
 
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="nav-brand" onclick="goToPage(0)">
-            <img src="assets/tx.jpg" alt="Logo" onerror="this.src='https://placehold.co/100x100/333/FFD700?text=Z'">
-            <span>dzxzy.github.io</span>
+<nav class="navbar">
+    <div class="nav-brand" onclick="goToPage(0)">
+        <img src="assets/tx.jpg" alt="Logo" onerror="this.src='https://placehold.co/100x100/333/FFD700?text=Z'">
+        <span>dzxzy.github.io</span>
+    </div>
+    <ul class="nav-links" id="navMenu">
+        <li><a class="active" data-index="0" data-i18n="navHome">首页</a></li>
+        <li><a data-index="1" data-i18n="navCreation">近期动态</a></li>
+        <li><a data-index="2" data-i18n="navEncyclopedia">蛋仔百科</a></li>
+        <li><a data-index="3" data-i18n="navSeason">赛季PV</a></li>
+        <li><a data-index="4" data-i18n="navAnniversary">周年庆</a></li>
+        <li><a data-index="5" data-i18n="navMusic">推荐歌单</a></li>
+        <li><a data-index="6" data-i18n="navSocial">社交平台</a></li>
+        <li><a data-index="7" data-i18n="navAbout">关于网站</a></li>
+    </ul>
+    <div class="nav-tools">
+        <button class="icon-btn" id="themeToggle" title="切换模式"><i class="fas fa-moon"></i></button>
+        <div class="lang-dropdown">
+            <button class="lang-btn"><i class="fas fa-globe"></i> <span id="currentLangText">简</span></button>
+            <div class="lang-menu">
+                <button onclick="switchLanguage('zh-CN')">简体中文</button>
+                <button onclick="switchLanguage('zh-TW')">繁體中文</button>
+                <button onclick="switchLanguage('en')">English</button>
+                <button onclick="switchLanguage('ja')">日本語</button>
+                <button onclick="switchLanguage('ko')">한국어</button>
+            </div>
         </div>
-        
-        <ul class="nav-links" id="navMenu">
-            <li><a class="active" data-index="0" data-i18n="navHome">首页</a></li>
-            <li><a data-index="1" data-i18n="navCreation">创作矩阵</a></li>
-            <li><a data-index="2" data-i18n="navEncyclopedia">蛋仔百科</a></li>
-            <li><a data-index="3" data-i18n="navSeason">赛季PV</a></li>
-            <li><a data-index="4" data-i18n="navAnniversary">周年庆</a></li>
-            <li><a data-index="5" data-i18n="navMusic">推荐歌单</a></li>
-            <li><a data-index="6" data-i18n="navSocial">社交平台</a></li>
-            <li><a data-index="7" data-i18n="navAbout">关于网站</a></li>
-        </ul>
+        <button class="icon-btn mobile-menu-btn" id="mobileBtn"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
 
-        <div class="nav-tools">
-            <button class="icon-btn" id="themeToggle" title="切换模式"><i class="fas fa-moon"></i></button>
-            <div class="lang-dropdown">
-                <button class="lang-btn"><i class="fas fa-globe"></i> <span id="currentLangText">简</span></button>
-                <div class="lang-menu">
-                    <button onclick="switchLanguage('zh-CN')">简体中文</button>
-                    <button onclick="switchLanguage('zh-TW')">繁體中文</button>
-                    <button onclick="switchLanguage('en')">English</button>
-                    <button onclick="switchLanguage('ja')">日本語</button>
-                    <button onclick="switchLanguage('ko')">한국어</button>
-                </div>
+<div id="appWrapper">
+    <section class="hero page-section" id="section0">
+        <div class="hero-bg"></div>
+        <div class="hero-content reveal active">
+            <div class="hero-subtitle" data-i18n="heroSub">Official Creator Hub</div>
+            <h1 class="hero-title" data-i18n="heroTitle">蛋仔小鄒呀<span>个人官方网站</span></h1>
+            <p class="hero-desc" data-i18n="heroDesc">探索最全面的蛋仔派对资料库，观看最新赛季解析，查阅最全的皮肤与艾比图鉴，以及分享我的全平台视频创作。</p>
+            <div class="hero-search">
+                <input type="text" id="homeSearchInput" data-i18n="searchPlaceholder" placeholder="搜索赛季、角色或百科...">
+                <button onclick="doSearch()" data-i18n="btnSearch">搜索</button>
             </div>
-            <button class="icon-btn mobile-menu-btn" id="mobileBtn"><i class="fas fa-bars"></i></button>
+            <div class="btn-group">
+                <a onclick="goToPage(1)" class="btn-primary" data-i18n="btnExplore">探索内容 <i class="fas fa-arrow-right"></i></a>
+                <a onclick="goToPage(2)" class="btn-secondary" data-i18n="btnWiki">进入百科</a>
+            </div>
         </div>
-    </nav>
+    </section>
 
-    <!-- 核心应用容器 -->
-    <div id="appWrapper">
-        
-        <!-- 0. 首页 -->
-        <section class="hero page-section" id="section0">
-            <div class="hero-bg"></div>
-            <div class="hero-content reveal active">
-                <div class="hero-subtitle" data-i18n="heroSub">Official Creator Hub</div>
-                <h1 class="hero-title" data-i18n="heroTitle">蛋仔小鄒呀<span>个人官方网站</span></h1>
-                <p class="hero-desc" data-i18n="heroDesc">探索最全面的蛋仔派对资料库，观看最新赛季解析，查阅最全的皮肤与艾比图鉴，以及分享我的全平台视频创作。</p>
-                <div class="hero-search">
-                    <input type="text" id="homeSearchInput" data-i18n="searchPlaceholder" placeholder="搜索赛季、角色或百科...">
-                    <button onclick="doSearch()" data-i18n="btnSearch">搜索</button>
-                </div>
-                <div class="btn-group">
-                    <a onclick="goToPage(1)" class="btn-primary" data-i18n="btnExplore">探索内容 <i class="fas fa-arrow-right"></i></a>
-                    <a onclick="goToPage(2)" class="btn-secondary" data-i18n="btnWiki">进入百科</a>
-                </div>
+    <section class="section-block page-section" id="section1">
+        <div class="section-header reveal">
+            <div class="section-header-top">
+                <h2 class="section-title" data-i18n="titleCreation">近期 <span>动态</span></h2>
             </div>
-        </section>
+            <div class="section-line"></div>
+        </div>
+        <div class="inner-scroll-area">
+            <div class="content-grid grid-desktop reveal delay-1" id="globalContentGrid"></div>
+        </div>
+    </section>
 
-        <!-- 1. 创作矩阵 -->
-        <section class="section-block page-section" id="section1">
-            <div class="section-header reveal">
-                <h2 class="section-title" data-i18n="titleCreation">创作 <span>矩阵</span></h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="inner-scroll-area">
-                <div class="content-grid grid-desktop reveal delay-1" id="globalContentGrid"></div>
-            </div>
-        </section>
-
-        <!-- 2. 蛋仔百科 -->
-        <section class="section-block page-section" id="section2">
-            <div class="section-header reveal">
+    <section class="section-block page-section" id="section2">
+        <div class="section-header reveal">
+            <div class="section-header-top">
                 <h2 class="section-title" data-i18n="titleWiki">蛋仔 <span>百科</span></h2>
-                <div class="section-line"></div>
+                <button id="btnWikiMore" class="section-toggle" onclick="toggleWikiExpand()" data-i18n="btnViewMore">查看更多</button>
             </div>
-            <div class="tabs reveal delay-1">
-                <button class="tab-btn active" id="tabSkin" onclick="switchTab('skin')" data-i18n="tabSkin">派对季皮肤</button>
-                <button class="tab-btn" id="tabAbby" onclick="switchTab('abby')" data-i18n="tabAbby">艾比图鉴</button>
-            </div>
-            <input type="text" class="wiki-search reveal delay-1" id="wikiSearchInput" placeholder="搜索名称..." data-i18n="searchPlaceholder">
-            
-            <div class="inner-scroll-area">
-                <div class="content-grid grid-desktop" id="wikiGrid"></div>
-                <div class="more-tip" id="abbyMoreTip">更多百科接入中，敬请期待~</div>
-            </div>
-            <button class="btn-view-more" id="btnWikiMore" onclick="toggleWikiExpand()" data-i18n="btnViewMore">查看更多</button>
-        </section>
+            <div class="section-line"></div>
+        </div>
+        <div class="tabs reveal delay-1">
+            <button class="tab-btn active" id="tabSkin" onclick="switchTab('skin')" data-i18n="tabSkin">派对季皮肤</button>
+            <button class="tab-btn" id="tabAbby" onclick="switchTab('abby')" data-i18n="tabAbby">艾比图鉴</button>
+        </div>
+        <input type="text" class="wiki-search reveal delay-1" id="wikiSearchInput" placeholder="搜索名称..." data-i18n="searchPlaceholder">
+        <div class="inner-scroll-area">
+            <div class="content-grid grid-desktop" id="wikiGrid"></div>
+            <div class="more-tip" id="abbyMoreTip">更多百科接入中，敬请期待~</div>
+        </div>
+    </section>
 
-        <!-- 3. 赛季PV -->
-        <section class="section-block page-section" id="section3">
-            <div class="section-header reveal">
+    <section class="section-block page-section" id="section3">
+        <div class="section-header reveal">
+            <div class="section-header-top">
                 <h2 class="section-title" data-i18n="titleSeason">赛季 <span>动画PV</span></h2>
-                <div class="section-line"></div>
+                <div class="section-actions">
+                    <button id="btnClearSeasonFilter" class="section-toggle" style="display:none" onclick="clearSeasonFilter()">清除搜索</button>
+                    <button id="btnSeasonMore" class="section-toggle" onclick="toggleSeasonExpand()" data-i18n="btnViewMore">查看更多</button>
+                </div>
             </div>
-            <div class="inner-scroll-area">
-                <div class="content-grid grid-desktop" id="seasonGrid"></div>
-            </div>
-            <button class="btn-view-more" id="btnSeasonMore" onclick="toggleSeasonExpand()" data-i18n="btnViewMore">查看更多</button>
-        </section>
+            <div class="section-line"></div>
+        </div>
+        <div class="inner-scroll-area">
+            <div class="content-grid grid-desktop" id="seasonGrid"></div>
+        </div>
+    </section>
 
-        <!-- 4. 周年庆大合照 -->
-        <section class="section-block page-section" id="section4">
-            <div class="section-header reveal">
+    <section class="section-block page-section" id="section4">
+        <div class="section-header reveal">
+            <div class="section-header-top">
                 <h2 class="section-title" data-i18n="titleAnniversary">周年 <span>大合照</span></h2>
-                <div class="section-line"></div>
+                <button id="btnAnniversaryMore" class="section-toggle" onclick="toggleAnniversaryExpand()" data-i18n="btnViewMore">查看更多</button>
             </div>
-            <div class="inner-scroll-area">
-                <div class="content-grid grid-anniversary" id="anniversaryGrid"></div>
-            </div>
-            <button class="btn-view-more" id="btnAnniversaryMore" onclick="toggleAnniversaryExpand()" data-i18n="btnViewMore">查看更多</button>
-        </section>
+            <div class="section-line"></div>
+        </div>
+        <div class="inner-scroll-area">
+            <div class="content-grid grid-anniversary" id="anniversaryGrid"></div>
+        </div>
+    </section>
 
-        <!-- 5. 推荐歌单 -->
-        <section class="section-block page-section" id="section5">
-            <div class="section-header reveal">
+    <section class="section-block page-section" id="section5">
+        <div class="section-header reveal">
+            <div class="section-header-top">
                 <h2 class="section-title" data-i18n="titleMusic">推荐 <span>歌单</span></h2>
-                <div class="section-line"></div>
+                <button id="btnMusicMore" class="section-toggle" onclick="toggleMusicExpand()" data-i18n="btnViewMore">查看更多</button>
             </div>
-            <div class="inner-scroll-area">
-                <div class="content-grid grid-desktop" id="musicGrid"></div>
-            </div>
-            <button class="btn-view-more" id="btnMusicMore" onclick="toggleMusicExpand()" data-i18n="btnViewMore">查看更多</button>
-        </section>
+            <div class="section-line"></div>
+        </div>
+        <div class="inner-scroll-area">
+            <div class="content-grid grid-desktop" id="musicGrid"></div>
+        </div>
+    </section>
 
-        <!-- 6. 社交平台 -->
-        <section class="section-block page-section" id="section6">
-            <div class="section-header reveal">
+    <section class="section-block page-section" id="section6">
+        <div class="section-header reveal">
+            <div class="section-header-top">
                 <h2 class="section-title" data-i18n="titleSocial">社交 <span>平台</span></h2>
-                <div class="section-line"></div>
             </div>
-            <div class="inner-scroll-area">
-                <div class="content-grid grid-desktop reveal delay-1" id="socialGrid" style="margin-bottom: 20px;"></div>
-                
-                <h3 class="friend-section-title"><i class="fas fa-link"></i> 友情链接</h3>
-                <div class="friend-box reveal delay-2">
-                    <img src="assets/friend.jpg" style="width:60px; height:60px; border-radius:50%; border:2px solid var(--primary); object-fit:cover;" onerror="this.src='https://placehold.co/100x100/333/fff?text=F'">
-                    <div style="flex:1;">
-                        <h4 style="font-size:1.1rem; margin-bottom:5px;">搞电脑的查拉</h4>
-                        <p style="font-size:0.85rem; color:var(--text-muted);" data-i18n="friendDesc">电脑技术爱好者 · 蛋仔派对玩家</p>
-                    </div>
-                    <a href="https://biyonfu.github.io" target="_blank" class="btn-secondary" style="padding:10px 20px; font-size:0.85rem;" data-i18n="btnVisit">前往网站</a>
+            <div class="section-line"></div>
+        </div>
+        <div class="inner-scroll-area">
+            <div class="content-grid grid-desktop reveal delay-1" id="socialGrid" style="margin-bottom: 20px;"></div>
+            <h3 class="friend-section-title"><i class="fas fa-link"></i> 友情链接</h3>
+            <div class="friend-box reveal delay-2">
+                <img src="assets/friend.jpg" style="width:60px; height:60px; border-radius:50%; border:2px solid var(--primary); object-fit:cover;" onerror="this.src='https://placehold.co/100x100/333/fff?text=F'">
+                <div style="flex:1;">
+                    <h4 style="font-size:1.1rem; margin-bottom:5px;">搞电脑的查拉</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted);" data-i18n="friendDesc">电脑技术爱好者 · 蛋仔派对玩家</p>
                 </div>
+                <a href="https://biyonfu.github.io" target="_blank" class="btn-secondary" style="padding:10px 20px; font-size:0.85rem;" data-i18n="btnVisit">前往网站</a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 7. 关于网站 -->
-        <section class="section-block page-section" id="section7">
-            <div class="section-header reveal">
+    <section class="section-block page-section" id="section7">
+        <div class="section-header reveal">
+            <div class="section-header-top">
                 <h2 class="section-title" data-i18n="titleAbout">关于 <span>网站</span></h2>
-                <div class="section-line"></div>
             </div>
-            <div class="inner-scroll-area" style="padding-right: 15px;">
-                <div class="about-block reveal delay-1">
-                    <h3 data-i18n="aboutInfoTitle">网站信息</h3>
-                    <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
-                    <!-- 版本号已修正为 v2.0.3 -->
-                    <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutVersion">版本号：</strong>v2.0.3 (Official Release)</p>
-                    <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）</span></p>
-                </div>
-                <div class="about-block reveal delay-2">
-                    <h3 data-i18n="aboutNewsTitle">历史更新公告</h3>
-                    <div class="news-list" id="aboutNewsList"></div>
-                </div>
-                
-                <div id="wanderingEarthEgg" class="reveal delay-3" onclick="mossAlert()">
-                    <img src="assets/550w.png" alt="550W" onerror="this.src='https://placehold.co/200x200/fff/c00?text=550W'">
-                    <p>UEG SYSTEM MONITORING</p>
-                </div>
-            </div>
-        </section>
-
-    </div>
-
-    <!-- 弹窗 (百科详情 & 视频播放) -->
-    <div class="modal-overlay" id="modalOverlay"></div>
-    <div class="modal-box" id="modalBox">
-        <div class="modal-header">
-            <h3 class="modal-title" id="modalTitle">TITLE</h3>
-            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="section-line"></div>
         </div>
-        <div class="modal-body" id="modalBody"></div>
-    </div>
-
-    <!-- 流浪地球专属彩蛋弹窗 -->
-    <div class="modal-overlay" id="mossOverlay"></div>
-    <div class="modal-box" id="mossModal" style="max-width: 600px; background: #050505; border: 2px solid #d00; box-shadow: 0 0 40px rgba(255,0,0,0.4); font-family: monospace;">
-        <div class="modal-header" style="border-bottom: 1px solid #d00;">
-            <h3 class="modal-title" style="color: #d00; text-shadow: 0 0 10px #d00;"><i class="fas fa-exclamation-triangle"></i> UNKNOWN SOURCE WARNING</h3>
-            <button class="modal-close" onclick="closeMoss()" style="color: #d00;"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="modal-body" style="text-align: center; color: #fff; padding: 30px;">
-            <img src="assets/ueg.png" alt="UEG" style="width: 250px; max-width: 100%; margin-bottom: 25px; display: inline-block;" onerror="this.style.display='none'">
-            
-            <div style="text-align: left; font-size: 0.8rem; color: #0f0; margin-bottom: 20px; opacity: 0.8;">
-                > [System.Engine]: MOSS 550W initialized.<br>
-                > [Auth]: Access Granted. Security Level: MAX.<br>
-                > [Task]: Monitoring Earth Engine network.
+        <div class="inner-scroll-area" style="padding-right: 15px;">
+            <div class="about-block reveal delay-1">
+                <h3 data-i18n="aboutInfoTitle">网站信息</h3>
+                <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
+                <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutVersion">版本号：</strong>v2.0.3 (Official Release)</p>
+                <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）</span></p>
             </div>
-
-            <p style="color: #0f0; font-size: 1.2rem; margin-bottom: 15px;">> 访问权限：最高级</p>
-            <p style="margin-bottom: 15px;">“让人类保持理智，确实是一种奢求。”</p>
-            <p style="color: #d00; font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; margin: 20px 0;">距离《流浪地球3》上映</p>
-            <div id="countdown" style="font-size: 2rem; color: #fff; text-shadow: 0 0 10px #d00;">加载中...</div>
-            
-            <div style="text-align: left; font-size: 0.8rem; color: #0f0; margin-top: 20px; opacity: 0.8;">
-                > [Warning]: Approaching Destination.<br>
-                > [Warning]: Jupiter Gravitational Slingshot In Progress...
+            <div class="about-block reveal delay-2">
+                <h3 data-i18n="aboutNewsTitle">历史更新公告</h3>
+                <div class="news-list" id="aboutNewsList"></div>
+            </div>
+            <div id="wanderingEarthEgg" class="reveal delay-3" onclick="mossAlert()">
+                <img src="assets/550w.png" alt="550W" onerror="this.src='https://placehold.co/200x200/fff/c00?text=550W'">
+                <p>UEG SYSTEM MONITORING</p>
             </div>
         </div>
+    </section>
+</div>
+
+<button id="backHomeBtn" class="back-home-btn" onclick="goToPage(0)"><i class="fas fa-home"></i> 返回首页</button>
+
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="modal-box" id="modalBox">
+    <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">TITLE</h3>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
     </div>
+    <div class="modal-body" id="modalBody"></div>
+</div>
 
-    <script>
-        /* ================= 多语言字典 ================= */
-        const i18n = {
-            'zh-CN': { 
-                navHome: "首页", navCreation: "创作矩阵", navSeason: "赛季PV", navEncyclopedia: "蛋仔百科", navAnniversary: "周年庆", navMusic: "推荐歌单", navSocial: "社交平台", navAbout: "关于网站", 
-                heroSub: "官方创作者枢纽", heroTitle: "蛋仔小鄒呀<span>个人官方网站</span>", 
-                heroDesc: "探索最全面的蛋仔派对资料库，观看最新赛季解析，查阅最全的皮肤与艾比图鉴，以及分享我的全平台视频创作。", 
-                btnExplore: "探索内容", btnWiki: "进入百科", btnSearch: "搜索", btnVisit: "前往网站",
-                titleCreation: "创作 <span>矩阵</span>", 
-                titleWiki: "蛋仔 <span>百科</span>", 
-                titleSeason: "赛季 <span>动画PV</span>", 
-                titleAnniversary: "周年 <span>大合照</span>", 
-                titleMusic: "推荐 <span>歌单</span>", 
-                titleSocial: "社交 <span>平台</span>", 
-                titleAbout: "关于 <span>网站</span>",
-                tabSkin: "派对季皮肤", tabAbby: "艾比图鉴", searchPlaceholder: "搜索名称...", 
-                btnViewMore: "查看更多", 
-                friendDesc: "电脑技术爱好者 · 蛋仔派对玩家",
-                aboutInfoTitle: "网站信息", aboutName: "名称：", aboutVersion: "版本号：", aboutDesc: "描述：", 
-                aboutDescText: "本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）",
-                aboutNewsTitle: "历史更新公告"
-            },
-            'zh-TW': { 
-                navHome: "首頁", navCreation: "創作矩陣", navSeason: "賽季PV", navEncyclopedia: "蛋仔百科", navAnniversary: "週年慶", navMusic: "推薦歌單", navSocial: "社交平台", navAbout: "關於網站", 
-                heroSub: "官方創作者樞紐", heroTitle: "蛋仔小鄒呀<span>個人官方網站</span>", 
-                heroDesc: "探索最全面的蛋仔派對資料庫，觀看最新賽季解析，查閱最全的皮膚與艾比圖鑑，以及分享我的全平台視頻創作。", 
-                btnExplore: "探索內容", btnWiki: "進入百科", btnSearch: "搜索", btnVisit: "前往網站",
-                titleCreation: "創作 <span>矩陣</span>", 
-                titleWiki: "蛋仔 <span>百科</span>", 
-                titleSeason: "賽季 <span>動畫PV</span>", 
-                titleAnniversary: "週年 <span>大合照</span>", 
-                titleMusic: "推薦 <span>歌單</span>", 
-                titleSocial: "社交 <span>平台</span>", 
-                titleAbout: "關於 <span>網站</span>",
-                tabSkin: "派對季皮膚", tabAbby: "艾比圖鑑", searchPlaceholder: "搜索名稱...", 
-                btnViewMore: "查看更多", 
-                friendDesc: "電腦技術愛好者 · 蛋仔派對玩家",
-                aboutInfoTitle: "網站信息", aboutName: "名稱：", aboutVersion: "版本號：", aboutDesc: "描述：", 
-                aboutDescText: "本網站是面向各位開放的一個自創網站，網站的所有構建均由DeepSeek完成，如果有任何問題，請發送郵件至：1127205258@qq.com（能處理郵件的時間：每週五晚20：00分-週日下午14：00，以北京時間計）",
-                aboutNewsTitle: "歷史更新公告"
-            },
-            'en': { 
-                navHome: "HOME", navCreation: "CREATOR", navSeason: "SEASON PV", navEncyclopedia: "WIKI", navAnniversary: "EVENTS", navMusic: "MUSIC", navSocial: "SOCIALS", navAbout: "ABOUT", 
-                heroSub: "OFFICIAL CREATOR HUB", heroTitle: "EGGY PARTY <span>OFFICIAL SITE</span>", 
-                heroDesc: "Explore the most comprehensive Eggy Party database. Watch season PVs, check skins & Abby encyclopedia, and see my latest video creations.", 
-                btnExplore: "EXPLORE", btnWiki: "ENTER WIKI", btnSearch: "SEARCH", btnVisit: "VISIT",
-                titleCreation: "CREATOR <span>MATRIX</span>", 
-                titleWiki: "ENCYCLOPEDIA <span>DATA</span>", 
-                titleSeason: "SEASON <span>PV</span>", 
-                titleAnniversary: "ANNIVERSARY <span>PHOTOS</span>", 
-                titleMusic: "MUSIC <span>PLAYLIST</span>", 
-                titleSocial: "SOCIAL <span>PLATFORMS</span>", 
-                titleAbout: "ABOUT <span>WEBSITE</span>",
-                tabSkin: "SEASON SKINS", tabAbby: "ABBY", searchPlaceholder: "Search...", 
-                btnViewMore: "VIEW MORE", 
-                friendDesc: "Tech Enthusiast · Eggy Party Player",
-                aboutInfoTitle: "Website Info", aboutName: "Name: ", aboutVersion: "Version: ", aboutDesc: "Description: ", 
-                aboutDescText: "This website is open to everyone, built entirely by DeepSeek. For any issues, email: 1127205258@qq.com (Handling time: Fri 20:00 - Sun 14:00, UTC+8).",
-                aboutNewsTitle: "Update History"
-            },
-            'ja': { 
-                navHome: "ホーム", navCreation: "クリエイター", navSeason: "シーズンPV", navEncyclopedia: "図鑑", navAnniversary: "記念日", navMusic: "音楽", navSocial: "SNS", navAbout: "サイト情報", 
-                heroSub: "公式クリエイターハブ", heroTitle: "エッグパーティー <span>公式サイト</span>", 
-                heroDesc: "エッグパーティーの最も包括的なデータベース。シーズンPV、スキン、アビー図鑑、最新の動画をチェック。", 
-                btnExplore: "探索する", btnWiki: "図鑑", btnSearch: "検索", btnVisit: "サイトへ",
-                titleCreation: "CREATOR <span>MATRIX</span>", 
-                titleWiki: "ENCYCLOPEDIA <span>DATA</span>", 
-                titleSeason: "SEASON <span>PV</span>", 
-                titleAnniversary: "ANNIVERSARY <span>PHOTOS</span>", 
-                titleMusic: "MUSIC <span>PLAYLIST</span>", 
-                titleSocial: "SOCIAL <span>PLATFORMS</span>", 
-                titleAbout: "ABOUT <span>WEBSITE</span>",
-                tabSkin: "シーズンスキン", tabAbby: "アビー", searchPlaceholder: "検索...", 
-                btnViewMore: "もっと見る", 
-                friendDesc: "テクノロジー愛好家・エッグパーティープレイヤー",
-                aboutInfoTitle: "サイト情報", aboutName: "名前：", aboutVersion: "バージョン：", aboutDesc: "説明：", 
-                aboutDescText: "このウェブサイトは誰でも利用でき、DeepSeekによって構築されています。問題がある場合は、メールでご連絡ください：1127205258@qq.com（対応時間：金曜20:00〜日曜14:00、UTC+8）。",
-                aboutNewsTitle: "更新履歴"
-            },
-            'ko': { 
-                navHome: "홈", navCreation: "크리에이터", navSeason: "시즌 PV", navEncyclopedia: "도감", navAnniversary: "기념일", navMusic: "음악", navSocial: "SNS", navAbout: "사이트 정보", 
-                heroSub: "공식 크리에이터 허브", heroTitle: "에그 파티 <span>공식 사이트</span>", 
-                heroDesc: "에그 파티의 가장 포괄적인 데이터베이스를 탐험하세요. 시즌 PV 시청, 스킨 및 아비 도감 확인, 최신 비디오 제작.", 
-                btnExplore: "탐험하기", btnWiki: "도감 입장", btnSearch: "검색", btnVisit: "사이트 방문",
-                titleCreation: "CREATOR <span>MATRIX</span>", 
-                titleWiki: "ENCYCLOPEDIA <span>DATA</span>", 
-                titleSeason: "SEASON <span>PV</span>", 
-                titleAnniversary: "ANNIVERSARY <span>PHOTOS</span>", 
-                titleMusic: "MUSIC <span>PLAYLIST</span>", 
-                titleSocial: "SOCIAL <span>PLATFORMS</span>", 
-                titleAbout: "ABOUT <span>WEBSITE</span>",
-                tabSkin: "시즌 스킨", tabAbby: "아비 도감", searchPlaceholder: "검색...", 
-                btnViewMore: "더 보기", 
-                friendDesc: "컴퓨터 기술 애호가 · 에그 파티 플레이어",
-                aboutInfoTitle: "사이트 정보", aboutName: "이름: ", aboutVersion: "버전: ", aboutDesc: "설명: ", 
-                aboutDescText: "이 웹사이트는 누구에게나 열려 있으며 DeepSeek에 의해 구축되었습니다. 문제가 있으면 이메일로 문의하십시오: 1127205258@qq.com (처리 시간: 금요일 20:00 - 일요일 14:00, UTC+8).",
-                aboutNewsTitle: "업데이트 내역"
-            }
-        };
+<div class="modal-overlay" id="mossOverlay"></div>
+<div class="modal-box" id="mossModal" style="max-width: 600px; background: #050505; border: 2px solid #d00; box-shadow: 0 0 40px rgba(255,0,0,0.4); font-family: monospace;">
+    <div class="modal-header" style="border-bottom: 1px solid #d00;">
+        <h3 class="modal-title" style="color: #d00; text-shadow: 0 0 10px #d00;"><i class="fas fa-exclamation-triangle"></i> UNKNOWN SOURCE WARNING</h3>
+        <button class="modal-close" onclick="closeMoss()" style="color: #d00;"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" style="text-align: center; color: #fff; padding: 30px;">
+        <img src="assets/ueg.png" alt="UEG" style="width: 250px; max-width: 100%; margin-bottom: 25px; display: inline-block;" onerror="this.style.display='none'">
+        <div style="text-align: left; font-size: 0.8rem; color: #0f0; margin-bottom: 20px; opacity: 0.8;">
+            > [System.Engine]: MOSS 550W initialized.<br>
+            > [Auth]: Access Granted. Security Level: MAX.<br>
+            > [Task]: Monitoring Earth Engine network.
+        </div>
+        <p style="color: #0f0; font-size: 1.2rem; margin-bottom: 15px;">> 访问权限：最高级</p>
+        <p style="margin-bottom: 15px;">“让人类保持理智，确实是一种奢求。”</p>
+        <p style="color: #d00; font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; margin: 20px 0;">距离《流浪地球3》上映</p>
+        <div id="countdown" style="font-size: 2rem; color: #fff; text-shadow: 0 0 10px #d00;">加载中...</div>
+        <div style="text-align: left; font-size: 0.8rem; color: #0f0; margin-top: 20px; opacity: 0.8;">
+            > [Warning]: Approaching Destination.<br>
+            > [Warning]: Jupiter Gravitational Slingshot In Progress...
+        </div>
+    </div>
+</div>
 
-        // 多语言更新公告
-        const newsData = {
-            'zh-CN': [
-                { date: '2026-12-21', content: '🚀 网站 v2.0.3 更新：重构导航栏断点，彻底修复平板端排版溢出，规范封面文件命名，并将创作矩阵代码独立分离。' },
-                { date: '2026-12-13', content: '🎬 修复了赛季PV无法播放的问题，并补全了百科角色的百度百科外链。' },
-                { date: '2026-12-13', content: '🎂 周年庆大合照板块回归，修正了多语言标题错乱的 Bug。' },
-                { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 号艾比资料。' }
-            ],
-            'zh-TW': [
-                { date: '2026-12-21', content: '🚀 網站 v2.0.3 更新：重構導航欄斷點，徹底修復平板端排版溢出，規範封面文件命名，並將創作矩陣代碼獨立分離。' },
-                { date: '2026-12-13', content: '🎬 修復了賽季PV無法播放的問題，並補全了百科角色的百度百科外鏈。' },
-                { date: '2026-12-13', content: '🎂 週年慶大合照板塊回歸，修正了多語言標題錯亂的 Bug。' },
-                { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 號艾比資料。' }
-            ],
-            'en': [
-                { date: '2026-12-21', content: '🚀 v2.0.3 Update: Refactored navbar breakpoints, completely fixed tablet overflow, standardized cover naming, and separated Creator Matrix code.' },
-                { date: '2026-12-13', content: '🎬 Fixed Season PV playback issue and added Baidu Baike links for characters.' },
-                { date: '2026-12-13', content: '🎂 Anniversary photo section is back, fixed multilingual title bug.' },
-                { date: '2026-11-20', content: '📖 Added Abby encyclopedia entries 0005-0010.' }
-            ],
-            'ja': [
-                { date: '2026-12-21', content: '🚀 v2.0.3 アップデート：ナビゲーションバーのブレークポイントを再構築し、タブレットのはみ出しを完全に修正、カバー命名を標準化し、コードを分離しました。' },
-                { date: '2026-12-13', content: '🎬 シーズンPVの再生問題を修正し、キャラクターの百度百科リンクを追加しました。' },
-                { date: '2026-12-13', content: '🎂 記念写真セクションが復活し、多言語タイトルのバグを修正しました。' },
-                { date: '2026-11-20', content: '📖 アビー図鑑に0005-0010番のエントリーを追加しました。' }
-            ],
-            'ko': [
-                { date: '2026-12-21', content: '🚀 v2.0.3 업데이트: 탐색 모음 중단점 리팩토링, 태블릿 넘침 완전 수정, 커버 명명 표준화 및 크리에이터 매트릭스 코드 분리.' },
-                { date: '2026-12-13', content: '🎬 시즌 PV 재생 문제를 수정하고 캐릭터의 바이두 백과 링크를 추가했습니다.' },
-                { date: '2026-12-13', content: '🎂 기념 사진 섹션이 돌아왔고 다국어 제목 버그를 수정했습니다.' },
-                { date: '2026-11-20', content: '📖 아비 도감에 0005-0010번 항목을 추가했습니다.' }
-            ]
-        };
-
-        const anniversaryData = [
-            { title: "四周年大合照", img: "assets/sizn.jpg" },
-            { title: "三周年大合照", img: "assets/szn.jpg" },
-            { title: "二周年大合照", img: "assets/ezn.jpg" },
-            { title: "一周年大合照", img: "assets/yzn.jpg" }
-        ];
-
-        const socialLinks = {
-            "zh-CN": [
-                { name: "BiliBili", icon: "fa-brands fa-bilibili", url: "https://b23.tv/Y9D2tR9", color: "#fb7299" },
-                { name: "抖音", icon: "fa-brands fa-tiktok", url: "https://v.douyin.com/YuEr0aR3RSM/", color: "#000" },
-                { name: "小红书", icon: "fa-solid fa-book", url: "https://xhslink.com/m/2PO9N97jXhn", color: "#ff2442" },
-                { name: "快手", icon: "fa-solid fa-video", url: "https://v.kuaishou.com/KG1pc49y", color: "#ff6600" },
-                { name: "X (Twitter)", icon: "svg", url: "https://x.com/dzpddzxzy", color: "#000" }
-            ],
-            "zh-TW": [
-                { name: "BiliBili", icon: "fa-brands fa-bilibili", url: "https://b23.tv/Y9D2tR9", color: "#fb7299" },
-                { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com/@蛋仔小鄒呀", color: "#ff0000" },
-                { name: "X (Twitter)", icon: "svg", url: "https://x.com", color: "#000" }
-            ],
-            "en": [
-                { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com/@蛋仔小鄒呀", color: "#ff0000" },
-                { name: "X (Twitter)", icon: "svg", url: "https://x.com", color: "#000" }
-            ],
-            "ja": [
-                { name: "X (Twitter)", icon: "svg", url: "https://x.com", color: "#000" },
-                { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com/@蛋仔小鄒呀", color: "#ff0000" }
-            ],
-            "ko": [
-                { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com/@蛋仔小鄒呀", color: "#ff0000" }
-            ]
-        };
-
-        const musicData = [
-            { title: "蛋仔派对部分赛季大厅音乐", desc: "包含了从S1至今的部分赛季蛋仔岛音乐。", url: "https://music.163.com/playlist?id=10006957310", cover: "assets/gdtx.jpg" },
-            { title: "蛋仔派对艾比大陆背景音乐", desc: "追光而遇，沐光而行——艾比们祝你前行路上事事顺！", url: "https://music.163.com/playlist?id=12465167263", cover: "assets/abyy.jpg" }
-        ];
-
-        const allSeasons = [
-            { title: "S34-异界大冒险", desc: "异界共赴，相伴如故", fileName: "S34-异界大冒险.mp4", img: "assets/banner1.jpg" },
-            { title: "S33-森林童话", desc: "童话故事，在此上演", fileName: "S33-森林童话.mp4", img: "assets/banner2.jpg" },
-            { title: "S32-惊魂盛典", desc: "欢迎参加惊魂明星云集的晚宴", fileName: "S32-惊魂盛典.mp4", img: "assets/banner3.jpg" },
-            { title: "S31-西湖寻缘", desc: "寻缘断桥上，相逢烟雨中", fileName: "S31-西湖寻缘.mp4", img: "assets/banner4.jpg" },
-            { title: "S30-元气零食", desc: "一口零食，元气满满", fileName: "S30-元气零食.mp4", img: "assets/banner1.jpg" },
-            { title: "S29-心动魔法", desc: "泪与魔法，华丽变身", fileName: "S29-心动魔法.mp4", img: "assets/banner2.jpg" },
-            { title: "S28-奇迹大马戏", desc: "爱是最伟大的奇迹", fileName: "S28-奇迹大马戏.mp4", img: "assets/banner3.jpg" },
-            { title: "S27-织梦寻星", desc: "点亮通往幸福的星图", fileName: "S27-织梦寻星.mp4", img: "assets/banner4.jpg" },
-            { title: "S26-国宝归乡", desc: "带国宝回家", fileName: "S26-国宝归乡.mp4", img: "assets/banner1.jpg" }
-        ];
-
-        const xSvg = `<svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: currentColor;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
-
-        let currentLang = 'zh-CN';
-        window.currentLang = currentLang; 
-        let encyclopediaData = [];
-        let currentTab = 'skin';
-        let isWikiExpanded = false;
-        let isSeasonExpanded = false;
-        let isAnniversaryExpanded = false;
-        let isMusicExpanded = false;
-
-        /* ================= 动态计算显示数量 ================= */
-        function updateGridClasses() {
-            const isDesktop = window.innerWidth >= 1200;
-            const isTablet = window.innerWidth >= 768 && window.innerWidth < 1200;
-            
-            document.querySelectorAll('.content-grid').forEach(grid => {
-                grid.classList.remove('grid-desktop', 'grid-tablet', 'grid-mobile');
-                if (isDesktop) grid.classList.add('grid-desktop');
-                else if (isTablet) grid.classList.add('grid-tablet');
-                else grid.classList.add('grid-mobile');
-            });
-            document.getElementById('anniversaryGrid').className = 'content-grid grid-anniversary';
+<script>
+    const i18n = {
+        'zh-CN': {
+            navHome: "首页", navCreation: "近期动态", navSeason: "赛季PV", navEncyclopedia: "蛋仔百科", navAnniversary: "周年庆", navMusic: "推荐歌单", navSocial: "社交平台", navAbout: "关于网站",
+            heroSub: "官方创作者枢纽", heroTitle: "蛋仔小鄒呀<span>个人官方网站</span>",
+            heroDesc: "探索最全面的蛋仔派对资料库，观看最新赛季解析，查阅最全的皮肤与艾比图鉴，以及分享我的全平台视频创作。",
+            btnExplore: "探索内容", btnWiki: "进入百科", btnSearch: "搜索", btnVisit: "前往网站",
+            titleCreation: "近期 <span>动态</span>", titleWiki: "蛋仔 <span>百科</span>", titleSeason: "赛季 <span>动画PV</span>", titleAnniversary: "周年 <span>大合照</span>", titleMusic: "推荐 <span>歌单</span>", titleSocial: "社交 <span>平台</span>", titleAbout: "关于 <span>网站</span>",
+            tabSkin: "派对季皮肤", tabAbby: "艾比图鉴", searchPlaceholder: "搜索名称...",
+            btnViewMore: "查看更多", friendDesc: "电脑技术爱好者 · 蛋仔派对玩家",
+            aboutInfoTitle: "网站信息", aboutName: "名称：", aboutVersion: "版本号：", aboutDesc: "描述：",
+            aboutDescText: "本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）",
+            aboutNewsTitle: "历史更新公告"
+        },
+        'zh-TW': {
+            navHome: "首頁", navCreation: "近期動態", navSeason: "賽季PV", navEncyclopedia: "蛋仔百科", navAnniversary: "週年慶", navMusic: "推薦歌單", navSocial: "社交平台", navAbout: "關於網站",
+            heroSub: "官方創作者樞紐", heroTitle: "蛋仔小鄒呀<span>個人官方網站</span>",
+            heroDesc: "探索最全面的蛋仔派對資料庫，觀看最新賽季解析，查閱最全的皮膚與艾比圖鑑，以及分享我的全平台視頻創作。",
+            btnExplore: "探索內容", btnWiki: "進入百科", btnSearch: "搜索", btnVisit: "前往網站",
+            titleCreation: "近期 <span>動態</span>", titleWiki: "蛋仔 <span>百科</span>", titleSeason: "賽季 <span>動畫PV</span>", titleAnniversary: "週年 <span>大合照</span>", titleMusic: "推薦 <span>歌單</span>", titleSocial: "社交 <span>平台</span>", titleAbout: "關於 <span>網站</span>",
+            tabSkin: "派對季皮膚", tabAbby: "艾比圖鑑", searchPlaceholder: "搜索名稱...",
+            btnViewMore: "查看更多", friendDesc: "電腦技術愛好者 · 蛋仔派對玩家",
+            aboutInfoTitle: "網站信息", aboutName: "名稱：", aboutVersion: "版本號：", aboutDesc: "描述：",
+            aboutDescText: "本網站是面向各位開放的一個自創網站，網站的所有構建均由DeepSeek完成，如果有任何問題，請發送郵件至：1127205258@qq.com（能處理郵件的時間：每週五晚20：00分-週日下午14：00，以北京時間計）",
+            aboutNewsTitle: "歷史更新公告"
+        },
+        'en': {
+            navHome: "HOME", navCreation: "RECENT", navSeason: "SEASON PV", navEncyclopedia: "WIKI", navAnniversary: "EVENTS", navMusic: "MUSIC", navSocial: "SOCIALS", navAbout: "ABOUT",
+            heroSub: "OFFICIAL CREATOR HUB", heroTitle: "EGGY PARTY <span>OFFICIAL SITE</span>",
+            heroDesc: "Explore the most comprehensive Eggy Party database. Watch season PVs, check skins & Abby encyclopedia, and see my latest video creations.",
+            btnExplore: "EXPLORE", btnWiki: "ENTER WIKI", btnSearch: "SEARCH", btnVisit: "VISIT",
+            titleCreation: "RECENT <span>UPDATES</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", titleSeason: "SEASON <span>PV</span>", titleAnniversary: "ANNIVERSARY <span>PHOTOS</span>", titleMusic: "MUSIC <span>PLAYLIST</span>", titleSocial: "SOCIAL <span>PLATFORMS</span>", titleAbout: "ABOUT <span>WEBSITE</span>",
+            tabSkin: "SEASON SKINS", tabAbby: "ABBY", searchPlaceholder: "Search...",
+            btnViewMore: "VIEW MORE", friendDesc: "Tech Enthusiast · Eggy Party Player",
+            aboutInfoTitle: "Website Info", aboutName: "Name: ", aboutVersion: "Version: ", aboutDesc: "Description: ",
+            aboutDescText: "This website is open to everyone, built entirely by DeepSeek. For any issues, email: 1127205258@qq.com (Handling time: Fri 20:00 - Sun 14:00, UTC+8).",
+            aboutNewsTitle: "Update History"
+        },
+        'ja': {
+            navHome: "ホーム", navCreation: "最近の動き", navSeason: "シーズンPV", navEncyclopedia: "図鑑", navAnniversary: "記念日", navMusic: "音楽", navSocial: "SNS", navAbout: "サイト情報",
+            heroSub: "公式クリエイターハブ", heroTitle: "エッグパーティー <span>公式サイト</span>",
+            heroDesc: "エッグパーティーの最も包括的なデータベース。シーズンPV、スキン、アビー図鑑、最新の動画をチェック。",
+            btnExplore: "探索する", btnWiki: "図鑑", btnSearch: "検索", btnVisit: "サイトへ",
+            titleCreation: "最近の<span>動き</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", titleSeason: "SEASON <span>PV</span>", titleAnniversary: "ANNIVERSARY <span>PHOTOS</span>", titleMusic: "MUSIC <span>PLAYLIST</span>", titleSocial: "SOCIAL <span>PLATFORMS</span>", titleAbout: "ABOUT <span>WEBSITE</span>",
+            tabSkin: "シーズンスキン", tabAbby: "アビー", searchPlaceholder: "検索...",
+            btnViewMore: "もっと見る", friendDesc: "テクノロジー愛好家・エッグパーティープレイヤー",
+            aboutInfoTitle: "サイト情報", aboutName: "名前：", aboutVersion: "バージョン：", aboutDesc: "説明：",
+            aboutDescText: "このウェブサイトは誰でも利用でき、DeepSeekによって構築されています。問題がある場合は、メールでご連絡ください：1127205258@qq.com（対応時間：金曜20:00〜日曜14:00、UTC+8）。",
+            aboutNewsTitle: "更新履歴"
+        },
+        'ko': {
+            navHome: "홈", navCreation: "최근 소식", navSeason: "시즌 PV", navEncyclopedia: "도감", navAnniversary: "기념일", navMusic: "음악", navSocial: "SNS", navAbout: "사이트 정보",
+            heroSub: "공식 크리에이터 허브", heroTitle: "에그 파티 <span>공식 사이트</span>",
+            heroDesc: "에그 파티의 가장 포괄적인 데이터베이스를 탐험하세요. 시즌 PV 시청, 스킨 및 아비 도감 확인, 최신 비디오 제작.",
+            btnExplore: "탐험하기", btnWiki: "도감 입장", btnSearch: "검색", btnVisit: "사이트 방문",
+            titleCreation: "최근 <span>소식</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", titleSeason: "SEASON <span>PV</span>", titleAnniversary: "ANNIVERSARY <span>PHOTOS</span>", titleMusic: "MUSIC <span>PLAYLIST</span>", titleSocial: "SOCIAL <span>PLATFORMS</span>", titleAbout: "ABOUT <span>WEBSITE</span>",
+            tabSkin: "시즌 스킨", tabAbby: "아비 도감", searchPlaceholder: "검색...",
+            btnViewMore: "더 보기", friendDesc: "컴퓨터 기술 애호가 · 에그 파티 플레이어",
+            aboutInfoTitle: "사이트 정보", aboutName: "이름: ", aboutVersion: "버전: ", aboutDesc: "설명: ",
+            aboutDescText: "이 웹사이트는 누구에게나 열려 있으며 DeepSeek에 의해 구축되었습니다. 문제가 있으면 이메일로 문의하십시오: 1127205258@qq.com (처리 시간: 금요일 20:00 - 일요일 14:00, UTC+8).",
+            aboutNewsTitle: "업데이트 내역"
         }
+    };
 
-        window.addEventListener('resize', () => {
-            updateGridClasses();
-            if(encyclopediaData.length > 0) renderWiki(currentTab);
-            renderSeasons();
-            renderMusic();
-            renderAnniversary();
+    const newsData = {
+        'zh-CN': [
+            { date: '2026-12-14', content: '🚀 网站 v2.0.3 更新：恢复 S1-S25 赛季视频并修复播放；首页搜索支持视频；各板块“查看更多”支持收起；新增返回首页按钮；【创作矩阵】更名为【近期动态】；赛季PV代码独立分离。' },
+            { date: '2026-12-13', content: '🎬 修复了赛季PV无法播放的问题，并补全了百科角色的百度百科外链。' },
+            { date: '2026-12-13', content: '🎂 周年庆大合照板块回归，修正了多语言标题错乱的 Bug。' },
+            { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 号艾比资料。' }
+        ],
+        'zh-TW': [
+            { date: '2026-12-14', content: '🚀 網站 v2.0.3 更新：恢復 S1-S25 賽季視頻並修復播放；首頁搜索支持視頻；各板塊“查看更多”支持收起；新增返回首頁按鈕；【創作矩陣】更名為【近期動態】；賽季PV代碼獨立分離。' },
+            { date: '2026-12-13', content: '🎬 修復了賽季PV無法播放的問題，並補全了百科角色的百度百科外鏈。' },
+            { date: '2026-12-13', content: '🎂 週年慶大合照板塊回歸，修正了多語言標題錯亂的 Bug。' },
+            { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 號艾比資料。' }
+        ],
+        'en': [
+            { date: '2026-12-14', content: '🚀 v2.0.3 Update: Restored S1-S25 season videos and playback; homepage search supports videos; “View More” can collapse; added Back to Home button; renamed Creator Matrix to Recent Updates; separated Season PV code.' },
+            { date: '2026-12-13', content: '🎬 Fixed Season PV playback issue and added Baidu Baike links for characters.' },
+            { date: '2026-12-13', content: '🎂 Anniversary photo section is back, fixed multilingual title bug.' },
+            { date: '2026-11-20', content: '📖 Added Abby encyclopedia entries 0005-0010.' }
+        ],
+        'ja': [
+            { date: '2026-12-14', content: '🚀 v2.0.3 アップデート：S1-S25シーズンPVを復元し再生を修正。ホーム検索が動画対応。「もっと見る」が折りたたみ可能。ホームに戻るボタン追加。クリエイターマトリックスを最近の動きに改名。シーズンPVコードを分離。' },
+            { date: '2026-12-13', content: '🎬 シーズンPVの再生問題を修正し、キャラクターの百度百科リンクを追加しました。' },
+            { date: '2026-12-13', content: '🎂 記念写真セクションが復活し、多言語タイトルのバグを修正しました。' },
+            { date: '2026-11-20', content: '📖 アビー図鑑に0005-0010番のエントリーを追加しました。' }
+        ],
+        'ko': [
+            { date: '2026-12-14', content: '🚀 v2.0.3 업데이트: S1-S25 시즌 PV 복원 및 재생 수정; 홈 검색 동영상 지원; “더 보기” 접기 가능; 홈으로 돌아가기 버튼 추가; 크리에이터 매트릭스를 최근 소식으로 변경; 시즌 PV 코드 분리.' },
+            { date: '2026-12-13', content: '🎬 시즌 PV 재생 문제를 수정하고 캐릭터의 바이두 백과 링크를 추가했습니다.' },
+            { date: '2026-12-13', content: '🎂 기념 사진 섹션이 돌아왔고 다국어 제목 버그를 수정했습니다.' },
+            { date: '2026-11-20', content: '📖 아비 도감에 0005-0010번 항목을 추가했습니다.' }
+        ]
+    };
+
+    const anniversaryData = [
+        { title: "四周年大合照", img: "assets/sizn.jpg" },
+        { title: "三周年大合照", img: "assets/szn.jpg" },
+        { title: "二周年大合照", img: "assets/ezn.jpg" },
+        { title: "一周年大合照", img: "assets/yzn.jpg" }
+    ];
+
+    const socialLinks = {
+        "zh-CN": [
+            { name: "BiliBili", icon: "fa-brands fa-bilibili", url: "https://b23.tv/Y9D2tR9", color: "#fb7299" },
+            { name: "抖音", icon: "fa-brands fa-tiktok", url: "https://v.douyin.com/YuEr0aR3RSM/", color: "#000" },
+            { name: "小红书", icon: "fa-solid fa-book", url: "https://xhslink.com/m/2PO9N97jXhn", color: "#ff2442" },
+            { name: "快手", icon: "fa-solid fa-video", url: "https://v.kuaishou.com/KG1pc49y", color: "#ff6600" },
+            { name: "X (Twitter)", icon: "svg", url: "https://x.com/dzpddzxzy", color: "#000" }
+        ],
+        "zh-TW": [
+            { name: "BiliBili", icon: "fa-brands fa-bilibili", url: "https://b23.tv/Y9D2tR9", color: "#fb7299" },
+            { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com/@蛋仔小鄒呀", color: "#ff0000" },
+            { name: "X (Twitter)", icon: "svg", url: "https://x.com", color: "#000" }
+        ],
+        "en": [
+            { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com/@蛋仔小鄒呀", color: "#ff0000" },
+            { name: "X (Twitter)", icon: "svg", url: "https://x.com", color: "#000" }
+        ],
+        "ja": [
+            { name: "X (Twitter)", icon: "svg", url: "https://x.com", color: "#000" },
+            { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com/@蛋仔小鄒呀", color: "#ff0000" }
+        ],
+        "ko": [
+            { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com/@蛋仔小鄒呀", color: "#ff0000" }
+        ]
+    };
+
+    const musicData = [
+        { title: "蛋仔派对部分赛季大厅音乐", desc: "包含了从S1至今的部分赛季蛋仔岛音乐。", url: "https://music.163.com/playlist?id=10006957310", cover: "assets/gdtx.jpg" },
+        { title: "蛋仔派对艾比大陆背景音乐", desc: "追光而遇，沐光而行——艾比们祝你前行路上事事顺！", url: "https://music.163.com/playlist?id=12465167263", cover: "assets/abyy.jpg" }
+    ];
+
+    const xSvg = `<svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: currentColor;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
+
+    let currentLang = 'zh-CN';
+    window.currentLang = currentLang;
+    let encyclopediaData = [];
+    let currentTab = 'skin';
+    let isWikiExpanded = false;
+    let isAnniversaryExpanded = false;
+    let isMusicExpanded = false;
+
+    function getMoreLabel(expanded) {
+        const more = (i18n[currentLang] && i18n[currentLang].btnViewMore) || '查看更多';
+        let less = '收起';
+        if (currentLang === 'zh-TW') less = '收起';
+        if (currentLang === 'en') less = 'COLLAPSE';
+        if (currentLang === 'ja') less = '閉じる';
+        if (currentLang === 'ko') less = '접기';
+        return expanded ? less : more;
+    }
+
+    function updateGridClasses() {
+        const isDesktop = window.innerWidth >= 1200;
+        const isTablet = window.innerWidth >= 768 && window.innerWidth < 1200;
+        document.querySelectorAll('.content-grid').forEach(grid => {
+            grid.classList.remove('grid-desktop', 'grid-tablet', 'grid-mobile');
+            if (isDesktop) grid.classList.add('grid-desktop');
+            else if (isTablet) grid.classList.add('grid-tablet');
+            else grid.classList.add('grid-mobile');
         });
+        const ann = document.getElementById('anniversaryGrid');
+        if (ann) ann.className = 'content-grid grid-anniversary';
+    }
 
-        /* ================= JS 控制整屏翻页核心逻辑 ================= */
-        const appWrapper = document.getElementById('appWrapper');
-        const sections = document.querySelectorAll('.page-section');
-        const navLinks = document.querySelectorAll('.nav-links a');
-        
-        let currentPageIndex = 0;
-        const totalPages = sections.length;
-        let isAnimating = false;
+    window.addEventListener('resize', () => {
+        updateGridClasses();
+        if (encyclopediaData.length > 0) renderWiki(currentTab);
+        if (window.renderSeasons) window.renderSeasons();
+        renderMusic();
+        renderAnniversary();
+    });
 
-        function goToPage(index) {
-            if (index < 0 || index >= totalPages || isAnimating) return;
-            isAnimating = true;
-            currentPageIndex = index;
+    const appWrapper = document.getElementById('appWrapper');
+    const sections = document.querySelectorAll('.page-section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    let currentPageIndex = 0;
+    const totalPages = sections.length;
+    let isAnimating = false;
 
-            appWrapper.style.transform = `translateY(-${currentPageIndex * 100}vh)`;
+    function goToPage(index) {
+        if (index < 0 || index >= totalPages || isAnimating) return;
+        isAnimating = true;
+        currentPageIndex = index;
+        appWrapper.style.transform = `translateY(-${currentPageIndex * 100}vh)`;
+        navLinks.forEach((link, i) => link.classList.toggle('active', i === currentPageIndex));
+        sections[currentPageIndex].querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+        const backBtn = document.getElementById('backHomeBtn');
+        if (backBtn) backBtn.style.display = index === 0 ? 'none' : 'inline-flex';
+        setTimeout(() => { isAnimating = false; }, 700);
+    }
 
-            navLinks.forEach((link, i) => {
-                link.classList.toggle('active', i === currentPageIndex);
-            });
-
-            sections[currentPageIndex].querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
-
-            setTimeout(() => { isAnimating = false; }, 700);
-        }
-
-        navLinks.forEach((link, index) => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                goToPage(index);
-                document.getElementById('navMenu').classList.remove('open');
-            });
+    navLinks.forEach((link, index) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            goToPage(index);
+            document.getElementById('navMenu').classList.remove('open');
         });
+    });
 
-        /* ================= 修复滑动冲突 ================= */
-        function canPropagateScroll(scrollable, deltaY) {
-            if (!scrollable) return true;
-            if (scrollable.scrollHeight <= scrollable.clientHeight) return true;
-            const isAtTop = scrollable.scrollTop <= 0;
-            const isAtBottom = Math.ceil(scrollable.scrollTop + scrollable.clientHeight) >= scrollable.scrollHeight;
-            if (deltaY > 0 && !isAtBottom) return false; 
-            if (deltaY < 0 && !isAtTop) return false;    
-            return true; 
-        }
+    function canPropagateScroll(scrollable, deltaY) {
+        if (!scrollable) return true;
+        if (scrollable.scrollHeight <= scrollable.clientHeight) return true;
+        const isAtTop = scrollable.scrollTop <= 0;
+        const isAtBottom = Math.ceil(scrollable.scrollTop + scrollable.clientHeight) >= scrollable.scrollHeight;
+        if (deltaY > 0 && !isAtBottom) return false;
+        if (deltaY < 0 && !isAtTop) return false;
+        return true;
+    }
 
-        let wheelTimeout;
-        window.addEventListener('wheel', (e) => {
-            const scrollable = e.target.closest('.inner-scroll-area');
-            if (!canPropagateScroll(scrollable, e.deltaY)) return;
-            clearTimeout(wheelTimeout);
-            wheelTimeout = setTimeout(() => {
-                if (e.deltaY > 50) goToPage(currentPageIndex + 1);
-                else if (e.deltaY < -50) goToPage(currentPageIndex - 1);
-            }, 50);
-        }, { passive: true });
+    let wheelTimeout;
+    window.addEventListener('wheel', (e) => {
+        const scrollable = e.target.closest('.inner-scroll-area');
+        if (!canPropagateScroll(scrollable, e.deltaY)) return;
+        clearTimeout(wheelTimeout);
+        wheelTimeout = setTimeout(() => {
+            if (e.deltaY > 50) goToPage(currentPageIndex + 1);
+            else if (e.deltaY < -50) goToPage(currentPageIndex - 1);
+        }, 50);
+    }, { passive: true });
 
-        let touchStartY = 0;
-        let touchEndY = 0;
-        window.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
-        window.addEventListener('touchend', (e) => {
-            touchEndY = e.changedTouches[0].clientY;
-            const deltaY = touchStartY - touchEndY; 
-            if (Math.abs(deltaY) < 50) return; 
-            const scrollable = e.target.closest('.inner-scroll-area');
-            if (!canPropagateScroll(scrollable, deltaY)) return;
-            if (deltaY > 0) goToPage(currentPageIndex + 1);
-            else goToPage(currentPageIndex - 1);
-        }, { passive: true });
+    let touchStartY = 0;
+    let touchEndY = 0;
+    window.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchend', (e) => {
+        touchEndY = e.changedTouches[0].clientY;
+        const deltaY = touchStartY - touchEndY;
+        if (Math.abs(deltaY) < 50) return;
+        const scrollable = e.target.closest('.inner-scroll-area');
+        if (!canPropagateScroll(scrollable, deltaY)) return;
+        if (deltaY > 0) goToPage(currentPageIndex + 1);
+        else goToPage(currentPageIndex - 1);
+    }, { passive: true });
 
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    if (savedTheme === 'dark') { body.classList.replace('light', 'dark'); themeToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
 
-        /* ================= 页面逻辑 ================= */
-        const themeToggle = document.getElementById('themeToggle');
-        const body = document.body;
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        if(savedTheme === 'dark') { body.classList.replace('light', 'dark'); themeToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+    themeToggle.addEventListener('click', () => {
+        const isDark = body.classList.contains('dark');
+        body.className = isDark ? 'light' : 'dark';
+        themeToggle.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        localStorage.setItem('theme', body.className);
+    });
 
-        themeToggle.addEventListener('click', () => {
-            const isDark = body.classList.contains('dark');
-            body.className = isDark ? 'light' : 'dark';
-            themeToggle.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-            localStorage.setItem('theme', body.className);
+    function switchLanguage(lang) {
+        currentLang = lang;
+        window.currentLang = lang;
+        const langMap = { 'zh-CN': '简', 'zh-TW': '繁', 'en': 'EN', 'ja': '日', 'ko': '한' };
+        document.getElementById('currentLangText').innerText = langMap[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (i18n[lang] && i18n[lang][key]) el.innerHTML = i18n[lang][key];
         });
+        renderNews();
+        if (typeof renderCreationGrid === 'function') renderCreationGrid();
+        renderSocialGrid();
+        renderMusic();
+        renderAnniversary();
+        if (encyclopediaData.length > 0) renderWiki(currentTab);
+        if (window.renderSeasons) window.renderSeasons();
+    }
 
-        function switchLanguage(lang) {
-            currentLang = lang;
-            window.currentLang = lang; 
-            const langMap = {'zh-CN':'简', 'zh-TW':'繁', 'en':'EN', 'ja':'日', 'ko':'한'};
-            document.getElementById('currentLangText').innerText = langMap[lang];
-            
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (i18n[lang] && i18n[lang][key]) {
-                    el.innerHTML = i18n[lang][key];
-                }
-            });
+    function renderNews() {
+        const data = newsData[currentLang] || newsData['en'];
+        const html = data.map(n => `<div style="display:flex; gap:15px; padding:10px 0; border-bottom:1px dashed var(--border);"><span style="color:var(--accent); font-weight:bold; font-size:0.85rem; white-space:nowrap;">${n.date}</span><span style="color:var(--text-muted); font-size:0.9rem;">${n.content}</span></div>`).join('');
+        document.getElementById('aboutNewsList').innerHTML = html;
+    }
 
-            renderNews();
-            if (typeof renderCreationGrid === 'function') renderCreationGrid(); 
-            renderSocialGrid();
-            renderMusic();
-            renderAnniversary();
-            if(encyclopediaData.length > 0) renderWiki(currentTab);
-            renderSeasons();
-        }
+    function renderSocialGrid() {
+        const grid = document.getElementById('socialGrid');
+        const links = socialLinks[currentLang] || socialLinks['en'];
+        grid.innerHTML = links.map(link => {
+            const iconHtml = link.icon === 'svg' ? xSvg : `<i class="${link.icon}"></i>`;
+            return `<a href="${link.url}" target="_blank" class="game-card social-card" style="text-decoration: none; padding: 15px;"><div style="color: ${link.color};">${iconHtml}</div><h3 style="font-size: 1rem; color: var(--text-main); font-style: italic;">${link.name}</h3></a>`;
+        }).join('');
+    }
 
-        function renderNews() {
-            const data = newsData[currentLang] || newsData['en'];
-            const html = data.map(n => `<div style="display:flex; gap:15px; padding:10px 0; border-bottom:1px dashed var(--border);"><span style="color:var(--accent); font-weight:bold; font-size:0.85rem; white-space:nowrap;">${n.date}</span><span style="color:var(--text-muted); font-size:0.9rem;">${n.content}</span></div>`).join('');
-            document.getElementById('aboutNewsList').innerHTML = html;
-        }
+    function toggleMusicExpand() {
+        isMusicExpanded = !isMusicExpanded;
+        renderMusic();
+    }
 
-        function renderSocialGrid() {
-            const grid = document.getElementById('socialGrid');
-            const links = socialLinks[currentLang] || socialLinks['en'];
-            grid.innerHTML = links.map(link => {
-                const iconHtml = link.icon === 'svg' ? xSvg : `<i class="${link.icon}"></i>`;
-                return `
-                <a href="${link.url}" target="_blank" class="game-card social-card" style="text-decoration: none; padding: 15px;">
-                    <div style="color: ${link.color};">${iconHtml}</div>
-                    <h3 style="font-size: 1rem; color: var(--text-main); font-style: italic;">${link.name}</h3>
-                </a>
-            `}).join('');
-        }
-
-        function toggleMusicExpand() {
-            isMusicExpanded = !isMusicExpanded;
-            renderMusic();
-        }
-
-        function renderMusic() {
-            const grid = document.getElementById('musicGrid');
-            const btn = document.getElementById('btnMusicMore');
-            
-            let limit = 8; 
-            if (window.innerWidth < 768) limit = 1; 
-            else if (window.innerWidth < 1200) limit = 3; 
-
-            let displayData = musicData;
-            if (!isMusicExpanded) {
-                displayData = musicData.slice(0, limit);
-                btn.style.display = 'block'; 
-                btn.innerHTML = i18n[currentLang].btnViewMore || '查看更多';
+    function renderMusic() {
+        const grid = document.getElementById('musicGrid');
+        const btn = document.getElementById('btnMusicMore');
+        let limit = 8;
+        if (window.innerWidth < 768) limit = 1;
+        else if (window.innerWidth < 1200) limit = 3;
+        const total = musicData.length;
+        let displayData = musicData;
+        if (!isMusicExpanded && total > limit) displayData = musicData.slice(0, limit);
+        if (btn) {
+            if (total > limit || isMusicExpanded) {
+                btn.style.display = 'inline-flex';
+                btn.innerText = getMoreLabel(isMusicExpanded);
             } else {
                 btn.style.display = 'none';
             }
-
-            grid.innerHTML = displayData.map(item => `
-                <div class="game-card music-card">
-                    <img src="${item.cover}" class="music-cover" onerror="this.src='https://placehold.co/400x200/333/fff?text=Cover'">
-                    <div class="music-info">
-                        <h3 style="font-size:1.1rem; margin-bottom:8px;">${item.title}</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px; flex:1;">${item.desc}</p>
-                        <a href="${item.url}" target="_blank" class="btn-secondary" style="justify-content:center; padding:8px; font-size:0.8rem;">去网易云听歌</a>
-                    </div>
+        }
+        grid.innerHTML = displayData.map(item => `
+            <div class="game-card music-card">
+                <img src="${item.cover}" class="music-cover" onerror="this.src='https://placehold.co/400x200/333/fff?text=Cover'">
+                <div class="music-info">
+                    <h3 style="font-size:1.1rem; margin-bottom:8px;">${item.title}</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px; flex:1;">${item.desc}</p>
+                    <a href="${item.url}" target="_blank" class="btn-secondary" style="justify-content:center; padding:8px; font-size:0.8rem;">去网易云听歌</a>
                 </div>
-            `).join('');
-        }
+            </div>
+        `).join('');
+    }
 
-        function toggleAnniversaryExpand() {
-            isAnniversaryExpanded = !isAnniversaryExpanded;
-            renderAnniversary();
-        }
+    function toggleAnniversaryExpand() {
+        isAnniversaryExpanded = !isAnniversaryExpanded;
+        renderAnniversary();
+    }
 
-        function renderAnniversary() {
-            const grid = document.getElementById('anniversaryGrid');
-            const btn = document.getElementById('btnAnniversaryMore');
-            
-            let limit = 4;
-            if (window.innerWidth < 768) limit = 1;
-            else if (window.innerWidth < 1200) limit = 2;
-
-            let displayData = anniversaryData;
-            if (!isAnniversaryExpanded) {
-                displayData = anniversaryData.slice(0, limit);
-                btn.style.display = anniversaryData.length > limit ? 'block' : 'none';
-                btn.innerHTML = i18n[currentLang].btnViewMore || '查看更多';
+    function renderAnniversary() {
+        const grid = document.getElementById('anniversaryGrid');
+        const btn = document.getElementById('btnAnniversaryMore');
+        let limit = 4;
+        if (window.innerWidth < 768) limit = 1;
+        else if (window.innerWidth < 1200) limit = 2;
+        const total = anniversaryData.length;
+        let displayData = anniversaryData;
+        if (!isAnniversaryExpanded && total > limit) displayData = anniversaryData.slice(0, limit);
+        if (btn) {
+            if (total > limit || isAnniversaryExpanded) {
+                btn.style.display = 'inline-flex';
+                btn.innerText = getMoreLabel(isAnniversaryExpanded);
             } else {
                 btn.style.display = 'none';
             }
-
-            grid.innerHTML = displayData.map(item => `
-                <div class="game-card anniversary-card-inner">
-                    <img src="${item.img}" class="anniversary-img" onerror="this.src='https://placehold.co/800x400/ffd93d/ff6b6b?text=Photo'">
-                    <h4 style="text-align:center; margin-top:15px; color:var(--primary); font-size:1.2rem;">${item.title}</h4>
-                </div>
-            `).join('');
         }
+        grid.innerHTML = displayData.map(item => `
+            <div class="game-card anniversary-card-inner">
+                <img src="${item.img}" class="anniversary-img" onerror="this.src='https://placehold.co/800x400/ffd93d/ff6b6b?text=Photo'">
+                <h4 style="text-align:center; margin-top:15px; color:var(--primary); font-size:1.2rem;">${item.title}</h4>
+            </div>
+        `).join('');
+    }
 
-        async function fetchWikiData() {
-            try {
-                const res = await fetch('encyclopedia-data.json');
-                encyclopediaData = await res.json();
-                renderWiki('skin');
-            } catch(e) { 
-                document.getElementById('wikiGrid').innerHTML = '<p>百科数据加载失败，请检查 JSON 文件是否存在。</p>';
-            }
+    async function fetchWikiData() {
+        try {
+            const res = await fetch('encyclopedia-data.json');
+            encyclopediaData = await res.json();
+            renderWiki('skin');
+        } catch (e) {
+            document.getElementById('wikiGrid').innerHTML = '<p>百科数据加载失败，请检查 JSON 文件是否存在。</p>';
         }
+    }
 
-        function switchTab(type) {
-            currentTab = type;
-            isWikiExpanded = false;
-            document.getElementById('tabSkin').classList.toggle('active', type === 'skin');
-            document.getElementById('tabAbby').classList.toggle('active', type === 'abby');
-            renderWiki(type);
+    function switchTab(type) {
+        currentTab = type;
+        isWikiExpanded = false;
+        document.getElementById('tabSkin').classList.toggle('active', type === 'skin');
+        document.getElementById('tabAbby').classList.toggle('active', type === 'abby');
+        renderWiki(type);
+    }
+
+    function toggleWikiExpand() {
+        isWikiExpanded = !isWikiExpanded;
+        renderWiki(currentTab);
+    }
+
+    function renderWiki(type) {
+        let filtered = encyclopediaData.filter(item => item.type === type);
+        const keyword = document.getElementById('wikiSearchInput').value.toLowerCase().trim();
+        if (keyword) {
+            filtered = filtered.filter(item =>
+                item.name.toLowerCase().includes(keyword) ||
+                (item.nameEn && item.nameEn.toLowerCase().includes(keyword)) ||
+                (item.idNum && item.idNum.includes(keyword))
+            );
         }
-
-        function toggleWikiExpand() {
-            isWikiExpanded = !isWikiExpanded;
-            renderWiki(currentTab);
-        }
-
-        function renderWiki(type) {
-            let filtered = encyclopediaData.filter(item => item.type === type);
-            const keyword = document.getElementById('wikiSearchInput').value.toLowerCase().trim();
-            if(keyword) {
-                filtered = filtered.filter(item => 
-                    item.name.toLowerCase().includes(keyword) || 
-                    (item.nameEn && item.nameEn.toLowerCase().includes(keyword)) ||
-                    (item.idNum && item.idNum.includes(keyword))
-                );
-            }
-            
-            const btnMore = document.getElementById('btnWikiMore');
-            const moreTip = document.getElementById('abbyMoreTip');
-            
-            let limit = 12; 
-            if (window.innerWidth < 768) limit = 2; 
-            else if (window.innerWidth < 1200) limit = 3; 
-
-            if (!isWikiExpanded && !keyword && filtered.length > limit) { 
-                filtered = filtered.slice(0, limit);
-                btnMore.style.display = 'block';
-                moreTip.style.display = 'none';
+        const btnMore = document.getElementById('btnWikiMore');
+        const moreTip = document.getElementById('abbyMoreTip');
+        let limit = 12;
+        if (window.innerWidth < 768) limit = 2;
+        else if (window.innerWidth < 1200) limit = 3;
+        const totalCount = filtered.length;
+        if (!isWikiExpanded && !keyword && totalCount > limit) filtered = filtered.slice(0, limit);
+        if (btnMore) {
+            if (keyword) {
+                btnMore.style.display = 'none';
+            } else if (totalCount > limit || isWikiExpanded) {
+                btnMore.style.display = 'inline-flex';
+                btnMore.innerText = getMoreLabel(isWikiExpanded);
             } else {
                 btnMore.style.display = 'none';
-                if (type === 'abby' && !keyword) {
-                    moreTip.style.display = 'block';
-                } else {
-                    moreTip.style.display = 'none';
-                }
             }
-            if(keyword) {
-                btnMore.style.display = 'none';
-                moreTip.style.display = 'none';
-            }
-
-            const grid = document.getElementById('wikiGrid');
-            grid.innerHTML = filtered.map((item, index) => `
-                <div class="game-card" onclick="openWikiModal('${item.id}')">
-                    <div class="card-info" style="padding: 20px;">
-                        <h3 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 5px;">${item.name}</h3>
-                        <p style="color: var(--accent); font-size: 0.8rem; margin-bottom: 10px;">${item.nameEn || 'ID: ' + item.idNum}</p>
-                        <p style="color: var(--text-muted); font-size: 0.85rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${item.summary || item.details}</p>
-                    </div>
+        }
+        if (moreTip) {
+            moreTip.style.display = (type === 'abby' && isWikiExpanded && !keyword) ? 'block' : 'none';
+        }
+        const grid = document.getElementById('wikiGrid');
+        grid.innerHTML = filtered.map((item, index) => `
+            <div class="game-card" onclick="openWikiModal('${item.id}')">
+                <div class="card-info" style="padding: 20px;">
+                    <h3 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 5px;">${item.name}</h3>
+                    <p style="color: var(--accent); font-size: 0.8rem; margin-bottom: 10px;">${item.nameEn || 'ID: ' + item.idNum}</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${item.summary || item.details}</p>
                 </div>
-            `).join('');
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('wikiSearchInput').addEventListener('input', () => renderWiki(currentTab));
+
+    function doSearch() {
+        const val = document.getElementById('homeSearchInput').value.trim();
+        if (!val) return;
+        if (window.hasSeasonMatch && window.hasSeasonMatch(val)) {
+            if (window.applySeasonFilter) window.applySeasonFilter(val);
+            goToPage(3);
+            return;
         }
+        document.getElementById('wikiSearchInput').value = val;
+        isWikiExpanded = false;
+        renderWiki(currentTab);
+        goToPage(2);
+    }
 
-        document.getElementById('wikiSearchInput').addEventListener('input', () => renderWiki(currentTab));
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalBox = document.getElementById('modalBox');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
 
-        function toggleSeasonExpand() {
-            isSeasonExpanded = !isSeasonExpanded;
-            renderSeasons();
+    function openWikiModal(id) {
+        const item = encyclopediaData.find(d => d.id === id);
+        if (!item) return;
+        modalTitle.innerText = item.name;
+        let content = '';
+        if (item.type === 'skin') {
+            const charListHtml = item.characters.map(c => {
+                let linkHtml = '';
+                if (c.link) linkHtml = ` <a href="${c.link}" target="_blank" style="color:var(--accent); font-size:0.8rem; text-decoration:none; margin-left:10px; border-bottom:1px dashed var(--accent);"><i class="fas fa-external-link-alt"></i> 查看百科</a>`;
+                return `<li style="margin-bottom:8px;">${c.cn} (${c.en}) ${linkHtml}</li>`;
+            }).join('');
+            content = `<p style="color:var(--accent);margin-bottom:15px;">Season: ${item.nameEn}</p><p>${item.summary}</p><hr style="border-color:var(--border);margin:20px 0;"><h4 style="margin-bottom:10px; color:var(--primary);">包含角色：</h4><ul style="padding-left:20px; line-height:1.8;">${charListHtml}</ul>`;
+        } else {
+            content = `<p style="color:var(--accent);margin-bottom:15px;">ID: ${item.idNum} | Size: ${item.size}</p><p>${item.details || item.summary}</p>`;
         }
+        modalBody.innerHTML = content;
+        modalOverlay.classList.add('active');
+        modalBox.style.display = 'flex';
+    }
 
-        function renderSeasons() {
-            let displaySeasons = allSeasons;
-            const btn = document.getElementById('btnSeasonMore');
-            
-            let limit = 8; 
-            if (window.innerWidth < 768) limit = 1; 
-            else if (window.innerWidth < 1200) limit = 6; 
+    function playVideo(fileName, title, desc) {
+        if (!fileName) return;
+        modalTitle.innerText = title;
+        const videoUrl = `videos/${fileName}`;
+        modalBody.innerHTML = `<video src="${videoUrl}" controls autoplay style="width: 100%; border-radius: 8px; background: #000; outline: none;"></video><p style="margin-top: 15px; color: var(--text-muted);">${desc}</p>`;
+        modalOverlay.classList.add('active');
+        modalBox.style.display = 'flex';
+    }
 
-            if (!isSeasonExpanded) {
-                displaySeasons = allSeasons.slice(0, limit); 
-                btn.style.display = allSeasons.length > limit ? 'block' : 'none';
-                btn.innerHTML = i18n[currentLang].btnViewMore || '查看更多';
-            } else {
-                btn.style.display = 'none';
+    document.getElementById('modalClose').onclick = () => {
+        modalOverlay.classList.remove('active');
+        modalBox.style.display = 'none';
+        modalBody.innerHTML = '';
+    };
+    modalOverlay.onclick = () => {
+        modalOverlay.classList.remove('active');
+        modalBox.style.display = 'none';
+        modalBody.innerHTML = '';
+    };
+
+    function mossAlert() {
+        document.getElementById('mossOverlay').classList.add('active');
+        document.getElementById('mossModal').style.display = 'flex';
+        startCountdown();
+    }
+    function closeMoss() {
+        document.getElementById('mossOverlay').classList.remove('active');
+        document.getElementById('mossModal').style.display = 'none';
+    }
+    document.getElementById('mossOverlay').onclick = closeMoss;
+
+    function startCountdown() {
+        const targetDate = new Date('2027-02-06T00:00:00').getTime();
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "已上映！开启新征程！";
+                return;
             }
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("countdown").innerHTML = `${days}天 ${hours}时 ${minutes}分 ${seconds}秒`;
+        }, 1000);
+    }
 
-            const grid = document.getElementById('seasonGrid');
-            grid.innerHTML = displaySeasons.map((item, index) => `
-                <div class="game-card" onclick="playVideo('${item.fileName}', '${item.title}', '${item.desc}')">
-                    <div class="card-img-wrap">
-                        <img src="${item.img}" onerror="this.src='https://placehold.co/600x400/111/333?text=PV'">
-                        <i class="fas fa-play" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size:3rem; color:rgba(255,255,255,0.8); text-shadow:0 0 20px rgba(0,0,0,0.5); pointer-events:none;"></i>
-                    </div>
-                    <div class="card-info">
-                        <h4 class="card-title" style="color:var(--primary);">${item.title}</h4>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">${item.desc}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function doSearch() {
-            const val = document.getElementById('homeSearchInput').value.trim();
-            if(!val) return;
-            document.getElementById('wikiSearchInput').value = val;
-            isWikiExpanded = false;
-            renderWiki(currentTab);
-            goToPage(2);
-        }
-
-        /* ================= 弹窗控制 ================= */
-        const modalOverlay = document.getElementById('modalOverlay');
-        const modalBox = document.getElementById('modalBox');
-        const modalBody = document.getElementById('modalBody');
-        const modalTitle = document.getElementById('modalTitle');
-
-        function openWikiModal(id) {
-            const item = encyclopediaData.find(d => d.id === id);
-            if(!item) return;
-            modalTitle.innerText = item.name;
-            let content = '';
-            
-            if (item.type === 'skin') {
-                const charListHtml = item.characters.map(c => {
-                    let linkHtml = '';
-                    if (c.link) {
-                        linkHtml = ` <a href="${c.link}" target="_blank" style="color:var(--accent); font-size:0.8rem; text-decoration:none; margin-left:10px; border-bottom:1px dashed var(--accent);"><i class="fas fa-external-link-alt"></i> 查看百科</a>`;
-                    }
-                    return `<li style="margin-bottom:8px;">${c.cn} (${c.en}) ${linkHtml}</li>`;
-                }).join('');
-                
-                content = `
-                    <p style="color:var(--accent);margin-bottom:15px;">Season: ${item.nameEn}</p>
-                    <p>${item.summary}</p>
-                    <hr style="border-color:var(--border);margin:20px 0;">
-                    <h4 style="margin-bottom:10px; color:var(--primary);">包含角色：</h4>
-                    <ul style="padding-left:20px; line-height:1.8;">${charListHtml}</ul>
-                `;
-            } else {
-                content = `<p style="color:var(--accent);margin-bottom:15px;">ID: ${item.idNum} | Size: ${item.size}</p><p>${item.details || item.summary}</p>`;
-            }
-            modalBody.innerHTML = content;
-            modalOverlay.classList.add('active');
-            modalBox.style.display = 'flex';
-        }
-
-        function playVideo(fileName, title, desc) {
-            if(!fileName) return;
-            modalTitle.innerText = title;
-            const videoUrl = `videos/${fileName}`;
-            
-            modalBody.innerHTML = `
-                <video src="${videoUrl}" controls autoplay style="width: 100%; border-radius: 8px; background: #000; outline: none;"></video>
-                <p style="margin-top: 15px; color: var(--text-muted);">${desc}</p>
-            `;
-            modalOverlay.classList.add('active');
-            modalBox.style.display = 'flex';
-        }
-
-        document.getElementById('modalClose').onclick = () => {
-            modalOverlay.classList.remove('active');
-            modalBox.style.display = 'none';
-            modalBody.innerHTML = ''; 
-        };
-        modalOverlay.onclick = () => {
-            modalOverlay.classList.remove('active');
-            modalBox.style.display = 'none';
-            modalBody.innerHTML = ''; 
-        };
-
-
-        /* ================= 流浪地球3 专属彩蛋 ================= */
-        function mossAlert() {
-            document.getElementById('mossOverlay').classList.add('active');
-            document.getElementById('mossModal').style.display = 'flex';
-            startCountdown();
-        }
-        
-        function closeMoss() {
-            document.getElementById('mossOverlay').classList.remove('active');
-            document.getElementById('mossModal').style.display = 'none';
-        }
-        document.getElementById('mossOverlay').onclick = closeMoss;
-
-        function startCountdown() {
-            const targetDate = new Date('2027-02-06T00:00:00').getTime();
-            
-            const timer = setInterval(() => {
-                const now = new Date().getTime();
-                const distance = targetDate - now;
-
-                if (distance < 0) {
-                    clearInterval(timer);
-                    document.getElementById("countdown").innerHTML = "已上映！开启新征程！";
-                    return;
-                }
-
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                document.getElementById("countdown").innerHTML = `${days}天 ${hours}时 ${minutes}分 ${seconds}秒`;
-            }, 1000);
-        }
-
-        // 初始化
-        window.onload = () => {
-            document.getElementById('mobileBtn').onclick = () => document.getElementById('navMenu').classList.toggle('open');
-            updateGridClasses();
-            switchLanguage('zh-CN');
-            fetchWikiData();
-            renderSeasons();
-            renderMusic();
-            renderAnniversary();
-            
-            // 首次加载激活首页动画
-            document.querySelector('#section0 .reveal').classList.add('active');
-        };
-    </script>
-    
-    <!-- 引入分离出来的创作矩阵代码 -->
-    <script src="creation-data.js"></script>
+    window.onload = () => {
+        document.getElementById('mobileBtn').onclick = () => document.getElementById('navMenu').classList.toggle('open');
+        updateGridClasses();
+        switchLanguage('zh-CN');
+        fetchWikiData();
+        renderMusic();
+        renderAnniversary();
+        if (window.renderSeasons) window.renderSeasons();
+        document.querySelector('#section0 .reveal').classList.add('active');
+    };
+</script>
+<script src="creation-data.js"></script>
+<script src="seasons-data.js"></script>
 </body>
-                </html>
+</html>
