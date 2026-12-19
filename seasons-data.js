@@ -50,13 +50,15 @@ function renderSeasons() {
     if (!grid) return;
     const btnMore = document.getElementById('btnSeasonMore');
     const btnClear = document.getElementById('btnClearSeasonFilter');
+    const searchEl = document.getElementById('seasonSearchInput');
 
     let filtered = allSeasons;
     if (seasonFilter) {
+        const kw = seasonFilter.toLowerCase();
         filtered = allSeasons.filter(v =>
-            v.title.includes(seasonFilter) ||
-            v.desc.includes(seasonFilter) ||
-            v.fileName.includes(seasonFilter)
+            v.title.toLowerCase().includes(kw) ||
+            v.desc.toLowerCase().includes(kw) ||
+            v.fileName.toLowerCase().includes(kw)
         );
     }
 
@@ -83,7 +85,7 @@ function renderSeasons() {
     }
 
     if (!total) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text-muted);">没有找到相关赛季视频</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text-muted);">没有找到与“${seasonFilter}”相关的赛季视频</div>`;
         return;
     }
 
@@ -111,22 +113,44 @@ function toggleSeasonExpand() {
 
 function clearSeasonFilter() {
     seasonFilter = '';
+    const searchEl = document.getElementById('seasonSearchInput');
+    if (searchEl) searchEl.value = '';
     renderSeasons();
 }
 
 function hasSeasonMatch(keyword) {
     if (!keyword) return false;
+    const kw = keyword.toLowerCase();
     return allSeasons.some(v =>
-        v.title.includes(keyword) ||
-        v.desc.includes(keyword) ||
-        v.fileName.includes(keyword)
+        v.title.toLowerCase().includes(kw) ||
+        v.desc.toLowerCase().includes(kw) ||
+        v.fileName.toLowerCase().includes(kw)
     );
 }
 
 function applySeasonFilter(keyword) {
     seasonFilter = keyword.trim();
+    const searchEl = document.getElementById('seasonSearchInput');
+    if (searchEl) searchEl.value = seasonFilter;
     isSeasonExpanded = true;
     renderSeasons();
+}
+
+const seasonSearchInputEl = document.getElementById('seasonSearchInput');
+if (seasonSearchInputEl) {
+    seasonSearchInputEl.addEventListener('input', (e) => {
+        seasonFilter = e.target.value.trim();
+        isSeasonExpanded = true;
+        renderSeasons();
+    });
+    seasonSearchInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            seasonFilter = e.target.value.trim();
+            isSeasonExpanded = true;
+            renderSeasons();
+        }
+    });
 }
 
 window.renderSeasons = renderSeasons;
