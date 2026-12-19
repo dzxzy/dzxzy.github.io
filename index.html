@@ -69,7 +69,6 @@
             opacity: 0.10;
         }
 
-        /* 导航栏 */
         .navbar {
             position: fixed;
             top: 0;
@@ -137,26 +136,9 @@
             z-index: 1001;
             overflow: visible;
         }
-        .lang-menu::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: -12px;
-            height: 12px;
-            background: transparent;
-        }
+        .lang-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; background: transparent; }
         .lang-dropdown:hover .lang-menu { display: flex; }
-        .lang-menu button {
-            background: none;
-            border: none;
-            padding: 10px 16px;
-            text-align: left;
-            color: var(--text-main);
-            cursor: pointer;
-            transition: var(--transition);
-            font-size: 0.88rem;
-        }
+        .lang-menu button { background: none; border: none; padding: 10px 16px; text-align: left; color: var(--text-main); cursor: pointer; transition: var(--transition); font-size: 0.88rem; }
         .lang-menu button:hover { background: rgba(255, 201, 60, 0.22); }
         .mobile-menu-btn { display: none; }
 
@@ -198,7 +180,7 @@
         }
         .section-toggle:hover { background: var(--primary); border-color: var(--primary); color: #111; }
 
-        /* 首页：创作者封面式重构 */
+        /* 首页 */
         #section0.home-cover {
             --paper: #F6F1E7;
             --ink: #1B1B1F;
@@ -226,39 +208,82 @@
             background: var(--paper);
             color: var(--ink);
         }
-        .home-masthead, .home-cover-grid, .home-index { width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; }
         .home-masthead {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
             padding-bottom: 14px;
             border-bottom: 1px solid var(--line);
-            margin-bottom: 22px;
         }
-        .home-masthead-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; }
-        .home-masthead-logo { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
-        .home-masthead-meta { display: flex; gap: 14px; align-items: baseline; color: var(--ink); opacity: .72; font-size: .82rem; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
-        .home-search-trigger {
-            border: 1px solid var(--line);
-            background: transparent;
+        .home-masthead-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-serif);
+            font-weight: 800;
+            font-size: 1.08rem;
+            letter-spacing: .02em;
+        }
+        .home-masthead-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+        .home-masthead-tagline {
+            flex: 1;
+            text-align: center;
+            font-size: .8rem;
             color: var(--ink);
+            opacity: .55;
+            letter-spacing: .04em;
+        }
+        .home-search-trigger {
+            border: 1px solid var(--egg);
+            background: var(--egg);
+            color: #111;
             border-radius: 999px;
-            padding: 7px 14px;
-            font-size: .82rem;
-            font-weight: 700;
+            padding: 12px 22px;
+            font-size: .95rem;
+            font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: background .2s, border-color .2s, color .2s;
+            gap: 8px;
+            transition: background .2s, border-color .2s, color .2s, transform .2s;
+            flex-shrink: 0;
         }
-        .home-search-trigger:hover { background: var(--egg); border-color: var(--egg); color: #111; }
-        .home-cover-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 30px; align-items: start; }
-        .home-feature figure { margin: 0 0 18px; aspect-ratio: 16 / 9; overflow: hidden; background: rgba(0,0,0,.08); border: 1px solid var(--line); }
+        .home-search-trigger i { font-size: 1rem; }
+        .home-search-trigger:hover { background: transparent; border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
+
+        .home-cover-grid {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            gap: 30px;
+            align-items: start;
+        }
+        .home-feature figure {
+            margin: 0 0 18px;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: rgba(0,0,0,.08);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
         .home-feature figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .home-feature-kicker { font-size: .72rem; letter-spacing: .14em; font-weight: 700; color: var(--sticker); margin-bottom: 8px; }
-        .home-feature-title { font-family: var(--font-serif); font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.12; font-weight: 800; letter-spacing: .01em; margin-bottom: 14px; color: var(--ink); word-break: break-word; }
+        .home-feature-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4.4vw, 3.4rem);
+            line-height: 1.12;
+            font-weight: 800;
+            letter-spacing: .01em;
+            margin-bottom: 14px;
+            color: var(--ink);
+            word-break: break-word;
+        }
         .home-feature-desc { font-size: .98rem; line-height: 1.75; color: var(--ink); opacity: .78; max-width: 640px; margin-bottom: 12px; }
         .home-feature-meta { font-size: .78rem; color: var(--ink); opacity: .58; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; margin-bottom: 18px; }
         .home-cover-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
@@ -276,24 +301,108 @@
         #section0 .btn-primary:hover { background: #fff; border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
         #section0 .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
         #section0 .btn-secondary:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-1px); }
-        .home-directory { border-left: 1px solid var(--line); padding-left: 26px; }
-        .home-directory h2 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 12px; color: var(--ink); }
-        .home-directory-list { list-style: none; margin: 0; padding: 0; }
-        .home-directory-list li { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .92rem; cursor: pointer; transition: color .2s, padding-left .2s; }
-        .home-directory-list li::before { content: attr(data-index); width: 2.2em; flex-shrink: 0; font-size: .72rem; color: var(--ink); opacity: .5; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
-        .home-directory-list li:hover { color: var(--sticker); padding-left: 4px; }
-        .home-latest { margin-top: 22px; }
-        .home-latest h3 { font-family: var(--font-serif); font-size: .95rem; margin-bottom: 10px; color: var(--ink); }
-        .home-latest-list { display: flex; flex-direction: column; gap: 8px; }
-        .home-latest-item { display: flex; gap: 10px; align-items: baseline; font-size: .78rem; line-height: 1.5; color: var(--ink); opacity: .78; }
-        .home-latest-date { flex-shrink: 0; opacity: .55; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
-        .home-latest-text { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-        .home-latest-empty { font-size: .8rem; opacity: .6; }
-        .home-index { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); }
-        .home-index button { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 16px; font-size: .8rem; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-        .home-index button:hover { background: var(--egg); border-color: var(--egg); color: #111; }
 
-        /* 搜索面板 */
+        .home-side {
+            border-left: 1px solid var(--line);
+            padding-left: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .home-side h2 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--ink);
+        }
+        .home-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .home-stat {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px 12px;
+            background: rgba(255,255,255,0.32);
+        }
+        body.dark .home-stat { background: rgba(255,255,255,0.04); }
+        .home-stat-value {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+        .home-stat-label {
+            font-size: .72rem;
+            opacity: .6;
+            margin-top: 4px;
+        }
+        .home-latest-pick { min-height: 72px; }
+        .home-latest-card {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.32);
+            cursor: pointer;
+            transition: var(--transition);
+            align-items: center;
+        }
+        body.dark .home-latest-card { background: rgba(255,255,255,0.04); }
+        .home-latest-card:hover { border-color: var(--egg); transform: translateY(-1px); }
+        .home-latest-thumb {
+            width: 96px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+            background: rgba(0,0,0,.08);
+        }
+        .home-latest-info { min-width: 0; flex: 1; }
+        .home-latest-title {
+            font-size: .9rem;
+            font-weight: 700;
+            color: var(--ink);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .home-latest-meta {
+            font-size: .72rem;
+            color: var(--ink);
+            opacity: .55;
+            margin-top: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .home-latest-empty {
+            font-size: .82rem;
+            color: var(--ink);
+            opacity: .6;
+            padding: 10px 0;
+        }
+        .home-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .home-keyword {
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: .78rem;
+            cursor: pointer;
+            transition: background .2s, border-color .2s, color .2s;
+        }
+        .home-keyword:hover { background: var(--egg); border-color: var(--egg); color: #111; }
+
         .search-panel {
             position: fixed;
             top: 72px;
@@ -339,7 +448,6 @@
         .home-search-item-sub { font-size: 0.78rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .home-search-empty { text-align: center; color: var(--text-muted); font-size: 0.88rem; padding: 16px 8px; }
 
-        /* 通用卡片与内容板块统一 */
         .content-grid { display: grid; gap: 20px; align-content: start; }
         .game-card {
             background: var(--bg-panel);
@@ -351,7 +459,6 @@
             flex-direction: column;
             cursor: pointer;
             box-shadow: var(--card-shadow);
-            clip-path: none;
         }
         .game-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
         .card-img-wrap { height: 170px; overflow: hidden; position: relative; }
@@ -403,7 +510,6 @@
         .toast-tip { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(20px); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: var(--transition); z-index: 3000; }
         .toast-tip.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        /* 全局按钮统一 */
         .btn-primary, .btn-secondary {
             padding: 12px 22px;
             font-size: 0.95rem;
@@ -430,7 +536,6 @@
         .btn-secondary { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
         .btn-secondary:hover { background: var(--text-main); color: var(--bg-body); border-color: var(--text-main); transform: translateY(-1px); }
 
-        /* 全局搜索联想样式 */
         .search-suggestions { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--card-shadow); backdrop-filter: blur(16px); max-height: 260px; overflow-y: auto; display: none; z-index: 1200; }
         .search-suggestions.active { display: block; }
         .suggestion-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; cursor: pointer; border-bottom: 1px solid var(--border); transition: var(--transition); font-size: 0.9rem; color: var(--text-main); }
@@ -449,17 +554,19 @@
             .mobile-menu-btn { display: block; }
             #section0.home-cover { padding: 86px 5% 28px; }
             .home-cover-grid { grid-template-columns: 1fr; gap: 24px; }
-            .home-directory { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
+            .home-side { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
         }
         @media (max-width: 768px) {
             #section0.home-cover { padding: 82px 18px 28px; }
             .home-masthead { flex-wrap: wrap; gap: 10px; }
-            .home-masthead-meta { order: 3; width: 100%; justify-content: space-between; }
+            .home-masthead-tagline { order: 3; width: 100%; text-align: left; }
+            .home-search-trigger { padding: 10px 16px; font-size: .88rem; }
             .home-feature-title { font-size: clamp(1.75rem, 9vw, 2.6rem); }
             .home-cover-actions { flex-direction: column; align-items: stretch; }
             #section0 .btn-primary, #section0 .btn-secondary { width: 100%; justify-content: center; }
-            .home-index { flex-direction: column; align-items: stretch; }
-            .home-index button { width: 100%; }
+            .home-stats { grid-template-columns: repeat(2, 1fr); }
+            .home-latest-card { align-items: flex-start; }
+            .home-latest-thumb { width: 82px; height: 50px; }
             .search-panel { top: 64px; width: 94vw; padding: 12px; }
             .search-panel-form { flex-direction: column; border-radius: 16px; align-items: stretch; }
             .search-panel-form input { text-align: center; }
@@ -532,12 +639,9 @@
                 <img src="assets/tx.jpg" alt="" class="home-masthead-logo" onerror="this.style.display='none'">
                 <span data-i18n="siteName">蛋仔小鄒呀</span>
             </div>
-            <div class="home-masthead-meta">
-                <span id="homeIssue" data-i18n="homeIssue">No.023</span>
-                <span id="homeDate" class="home-masthead-date"></span>
-            </div>
+            <div class="home-masthead-tagline">创作者个人站 · 赛季 / 百科 / 动态</div>
             <button id="openSearchBtn" class="home-search-trigger" type="button" aria-controls="searchPanel" aria-expanded="false">
-                检索 <i class="fas fa-search"></i>
+                站内检索 <i class="fas fa-search"></i>
             </button>
         </header>
 
@@ -554,35 +658,46 @@
                     <button class="btn-primary" type="button" onclick="goToPage(1)">
                         进入近期动态 <i class="fas fa-arrow-right"></i>
                     </button>
-                    <button class="btn-secondary" type="button" onclick="scrollHomeDirectory()">
-                        查看目录
+                    <button class="btn-secondary" type="button" onclick="openSearchPanel()">
+                        打开站内检索
                     </button>
                 </div>
             </article>
 
-            <aside class="home-directory" id="homeDirectory">
-                <h2>本期目录</h2>
-                <ol class="home-directory-list">
-                    <li data-index="01" onclick="goToPage(1)">近期动态</li>
-                    <li data-index="02" onclick="goToPage(2)">蛋仔百科</li>
-                    <li data-index="03" onclick="goToPage(3)">赛季PV</li>
-                    <li data-index="04" onclick="goToPage(4)">周年合照</li>
-                    <li data-index="05" onclick="goToPage(5)">推荐歌单</li>
-                    <li data-index="06" onclick="goToPage(6)">社交平台</li>
-                    <li data-index="07" onclick="goToPage(7)">关于网站</li>
-                </ol>
-                <div class="home-latest">
-                    <h3>最新更新</h3>
-                    <div id="homeLatestUpdates" class="home-latest-list"></div>
-                </div>
+            <aside class="home-side">
+                <section>
+                    <h2>站点速览</h2>
+                    <div class="home-stats">
+                        <div class="home-stat">
+                            <div class="home-stat-value" id="statSeasons">0</div>
+                            <div class="home-stat-label">赛季 PV</div>
+                        </div>
+                        <div class="home-stat">
+                            <div class="home-stat-value" id="statSkins">0</div>
+                            <div class="home-stat-label">皮肤赛季</div>
+                        </div>
+                        <div class="home-stat">
+                            <div class="home-stat-value" id="statAbby">0</div>
+                            <div class="home-stat-label">艾比图鉴</div>
+                        </div>
+                        <div class="home-stat">
+                            <div class="home-stat-value" id="statCreation">0</div>
+                            <div class="home-stat-label">近期动态</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>最新一期</h2>
+                    <div id="homeLatestPick" class="home-latest-pick"></div>
+                </section>
+
+                <section>
+                    <h2>检索热词</h2>
+                    <div class="home-keywords" id="homeKeywords"></div>
+                </section>
             </aside>
         </div>
-
-        <footer class="home-index">
-            <button type="button" onclick="goToPage(2); switchTab('skin')">皮肤</button>
-            <button type="button" onclick="goToPage(2); switchTab('abby')">艾比</button>
-            <button type="button" onclick="goToPage(5)">歌单</button>
-        </footer>
     </section>
 
     <section class="section-block page-section" id="section1">
@@ -750,7 +865,7 @@
         'zh-CN': {
             navHome: "首页", navCreation: "近期动态", navSeason: "赛季PV", navEncyclopedia: "蛋仔百科", navAnniversary: "周年庆", navMusic: "推荐歌单", navSocial: "社交平台", navAbout: "关于网站",
             siteName: "蛋仔小鄒呀",
-            heroSub: "官方创作者枢纽", heroTitle: "蛋仔小鄒呀<span>个人官方网站</span>",
+            heroTitle: "蛋仔小鄒呀<span>个人官方网站</span>",
             heroDesc: "探索最全面的蛋仔派对资料库，观看最新赛季解析，查阅最全的皮肤与艾比图鉴，以及分享我的全平台视频创作。",
             btnExplore: "探索内容", btnWiki: "进入百科", btnSearch: "搜索", btnVisit: "前往网站",
             titleCreation: "近期 <span>动态</span>", titleWiki: "蛋仔 <span>百科</span>", titleSeason: "赛季 <span>动画PV</span>", titleAnniversary: "周年 <span>大合照</span>", titleMusic: "推荐 <span>歌单</span>", titleSocial: "社交 <span>平台</span>", titleAbout: "关于 <span>网站</span>",
@@ -763,7 +878,7 @@
         'zh-TW': {
             navHome: "首頁", navCreation: "近期動態", navSeason: "賽季PV", navEncyclopedia: "蛋仔百科", navAnniversary: "週年慶", navMusic: "推薦歌單", navSocial: "社交平台", navAbout: "關於網站",
             siteName: "蛋仔小鄒呀",
-            heroSub: "官方創作者樞紐", heroTitle: "蛋仔小鄒呀<span>個人官方網站</span>",
+            heroTitle: "蛋仔小鄒呀<span>個人官方網站</span>",
             heroDesc: "探索最全面的蛋仔派對資料庫，觀看最新賽季解析，查閱最全的皮膚與艾比圖鑑，以及分享我的全平台視頻創作。",
             btnExplore: "探索內容", btnWiki: "進入百科", btnSearch: "搜索", btnVisit: "前往網站",
             titleCreation: "近期 <span>動態</span>", titleWiki: "蛋仔 <span>百科</span>", titleSeason: "賽季 <span>動畫PV</span>", titleAnniversary: "週年 <span>大合照</span>", titleMusic: "推薦 <span>歌單</span>", titleSocial: "社交 <span>平台</span>", titleAbout: "關於 <span>網站</span>",
@@ -776,7 +891,7 @@
         'en': {
             navHome: "HOME", navCreation: "RECENT", navSeason: "SEASON PV", navEncyclopedia: "WIKI", navAnniversary: "EVENTS", navMusic: "MUSIC", navSocial: "SOCIALS", navAbout: "ABOUT",
             siteName: "Eggy Xiao Zou",
-            heroSub: "OFFICIAL CREATOR HUB", heroTitle: "EGGY PARTY <span>OFFICIAL SITE</span>",
+            heroTitle: "EGGY PARTY <span>OFFICIAL SITE</span>",
             heroDesc: "Explore the most comprehensive Eggy Party database. Watch season PVs, check skins & Abby encyclopedia, and see my latest video creations.",
             btnExplore: "EXPLORE", btnWiki: "ENTER WIKI", btnSearch: "SEARCH", btnVisit: "VISIT",
             titleCreation: "RECENT <span>UPDATES</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", titleSeason: "SEASON <span>PV</span>", titleAnniversary: "ANNIVERSARY <span>PHOTOS</span>", titleMusic: "MUSIC <span>PLAYLIST</span>", titleSocial: "SOCIAL <span>PLATFORMS</span>", titleAbout: "ABOUT <span>WEBSITE</span>",
@@ -789,7 +904,7 @@
         'ja': {
             navHome: "ホーム", navCreation: "最近の動き", navSeason: "シーズンPV", navEncyclopedia: "図鑑", navAnniversary: "記念日", navMusic: "音楽", navSocial: "SNS", navAbout: "サイト情報",
             siteName: "蛋仔小鄒呀",
-            heroSub: "公式クリエイターハブ", heroTitle: "エッグパーティー <span>公式サイト</span>",
+            heroTitle: "エッグパーティー <span>公式サイト</span>",
             heroDesc: "エッグパーティーの最も包括的なデータベース。シーズンPV、スキン、アビー図鑑、最新の動画をチェック。",
             btnExplore: "探索する", btnWiki: "図鑑", btnSearch: "検索", btnVisit: "サイトへ",
             titleCreation: "最近の<span>動き</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", titleSeason: "SEASON <span>PV</span>", titleAnniversary: "ANNIVERSARY <span>PHOTOS</span>", titleMusic: "MUSIC <span>PLAYLIST</span>", titleSocial: "SOCIAL <span>PLATFORMS</span>", titleAbout: "ABOUT <span>WEBSITE</span>",
@@ -802,7 +917,7 @@
         'ko': {
             navHome: "홈", navCreation: "최근 소식", navSeason: "시즌 PV", navEncyclopedia: "도감", navAnniversary: "기념일", navMusic: "음악", navSocial: "SNS", navAbout: "사이트 정보",
             siteName: "에그 파티",
-            heroSub: "공식 크리에이터 허브", heroTitle: "에그 파티 <span>공식 사이트</span>",
+            heroTitle: "에그 파티 <span>공식 사이트</span>",
             heroDesc: "에그 파티의 가장 포괄적인 데이터베이스를 탐험하세요. 시즌 PV 시청, 스킨 및 아비 도감 확인, 최신 비디오 제작.",
             btnExplore: "탐험하기", btnWiki: "도감 입장", btnSearch: "검색", btnVisit: "사이트 방문",
             titleCreation: "최근 <span>소식</span>", titleWiki: "ENCYCLOPEDIA <span>DATA</span>", titleSeason: "SEASON <span>PV</span>", titleAnniversary: "ANNIVERSARY <span>PHOTOS</span>", titleMusic: "MUSIC <span>PLAYLIST</span>", titleSocial: "SOCIAL <span>PLATFORMS</span>", titleAbout: "ABOUT <span>WEBSITE</span>",
@@ -814,37 +929,33 @@
         }
     };
 
-    ['zh-CN', 'zh-TW', 'en', 'ja', 'ko'].forEach(lang => {
-        if (i18n[lang] && !i18n[lang].homeIssue) i18n[lang].homeIssue = 'No.023';
-    });
-
     const newsData = {
         'zh-CN': [
-            { date: '2026-12-18', content: '🚀 网站 v2.0.3 更新：首页封面式重构，其他板块统一纸感视觉；修复查看目录导致首页与分页串动；修复语言下拉空隙；首页主推作品按当前语言过滤；保留分类搜索与折叠功能。' },
+            { date: '2026-12-18', content: '🚀 网站 v2.0.3 更新：首页精简为封面主推 + 站点速览 + 最新一期 + 动态检索热词；移除底部索引、本期目录与首页最新更新；放大检索入口；修复首页滚动与语言下拉问题。' },
             { date: '2026-12-13', content: '🎬 恢复 S1-S25 赛季视频并修复播放，赛季PV代码独立分离。' },
             { date: '2026-12-13', content: '🎂 周年庆大合照板块回归，修正了多语言标题错乱的 Bug。' },
             { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 号艾比资料。' }
         ],
         'zh-TW': [
-            { date: '2026-12-18', content: '🚀 網站 v2.0.3 更新：首頁封面式重構，其他板塊統一紙感視覺；修復查看目錄導致首頁與分頁串動；修復語言下拉空隙；首頁主推作品按當前語言過濾；保留分類搜索與折疊功能。' },
+            { date: '2026-12-18', content: '🚀 網站 v2.0.3 更新：首頁精簡為封面主推 + 站點速覽 + 最新一期 + 動態檢索熱詞；移除底部索引、本期目錄與首頁最新更新；放大檢索入口；修復首頁滾動與語言下拉問題。' },
             { date: '2026-12-13', content: '🎬 恢復 S1-S25 賽季視頻並修復播放，賽季PV代碼獨立分離。' },
             { date: '2026-12-13', content: '🎂 週年慶大合照板塊回歸，修正了多語言標題錯亂的 Bug。' },
             { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 號艾比資料。' }
         ],
         'en': [
-            { date: '2026-12-18', content: '🚀 v2.0.3 Update: Editorial cover homepage, unified paper-style sections; fixed directory scroll bleed and language dropdown gap; homepage feature now filters by current language; retained categorized search and collapse.' },
+            { date: '2026-12-18', content: '🚀 v2.0.3 Update: Streamlined homepage to feature + site stats + latest item + dynamic search keywords; removed bottom index, directory, and homepage latest updates; enlarged search trigger; fixed homepage scrolling and language dropdown.' },
             { date: '2026-12-13', content: '🎬 Restored S1-S25 season videos and separated Season PV code.' },
             { date: '2026-12-13', content: '🎂 Anniversary photo section is back, fixed multilingual title bug.' },
             { date: '2026-11-20', content: '📖 Added Abby encyclopedia entries 0005-0010.' }
         ],
         'ja': [
-            { date: '2026-12-18', content: '🚀 v2.0.3 アップデート：表紙型ホーム、各セクションを紙感デザインに統一；目次スクロールの不具合と言語メニューの隙間を修正；ホーム主推を現在言語でフィルタリング；検索と折りたたみを維持。' },
+            { date: '2026-12-18', content: '🚀 v2.0.3 アップデート：ホームを主推 + サイト速覧 + 最新1件 + 動的検索キーワードに整理；下部索引・目次・最新更新を削除；検索入口を拡大；ホームスクロールと言語メニューを修正。' },
             { date: '2026-12-13', content: '🎬 S1-S25シーズンPVを復元し、シーズンPVコードを分離しました。' },
             { date: '2026-12-13', content: '🎂 記念写真セクションが復活し、多言語タイトルのバグを修正しました。' },
             { date: '2026-11-20', content: '📖 アビー図鑑に0005-0010番のエントリーを追加しました。' }
         ],
         'ko': [
-            { date: '2026-12-18', content: '🚀 v2.0.3 업데이트: 표지형 홈, 섹션별 종이 질감 디자인 통일; 목차 스크롤 번짐과 언어 메뉴 간격 수정; 홈 메인 추천을 현재 언어로 필터링; 검색 및 접기 유지.' },
+            { date: '2026-12-18', content: '🚀 v2.0.3 업데이트: 홈을 메인 추천 + 사이트 요약 + 최신 1건 + 동적 검색 키워드로 정리; 하단 색인·목차·최신 업데이트 제거; 검색 버튼 확대; 홈 스크롤 및 언어 메뉴 수정.' },
             { date: '2026-12-13', content: '🎬 S1-S25 시즌 PV 복원 및 시즌 PV 코드 분리.' },
             { date: '2026-12-13', content: '🎂 기념 사진 섹션이 돌아왔고 다국어 제목 버그를 수정했습니다.' },
             { date: '2026-11-20', content: '📖 아비 도감에 0005-0010번 항목을 추가했습니다.' }
@@ -940,6 +1051,7 @@
         if (window.renderSeasons) window.renderSeasons();
         renderMusic();
         renderAnniversary();
+        renderHomeSidebar();
     });
 
     const appWrapper = document.getElementById('appWrapper');
@@ -1037,6 +1149,7 @@
         if (encyclopediaData.length > 0) renderWiki(currentTab);
         if (window.renderSeasons) window.renderSeasons();
         renderHomeCover();
+        renderHomeSidebar();
     }
 
     function renderNews() {
@@ -1125,6 +1238,7 @@
             const res = await fetch('encyclopedia-data.json');
             encyclopediaData = await res.json();
             renderWiki('skin');
+            renderHomeSidebar();
         } catch (e) {
             const grid = document.getElementById('wikiGrid');
             if (grid) grid.innerHTML = '<p>百科数据加载失败，请检查 JSON 文件是否存在。</p>';
@@ -1231,7 +1345,6 @@
         });
     }
 
-    // 首页聚合搜索
     const homeSearchInput = document.getElementById('homeSearchInput');
     const homeSuggestions = document.getElementById('homeSearchSuggestions');
     const homeSearchResults = document.getElementById('homeSearchResults');
@@ -1456,6 +1569,14 @@
         showHomeSearchResults(value);
     }
 
+    function quickSearchKeyword(word) {
+        openSearchPanel();
+        if (!homeSearchInput) return;
+        homeSearchInput.value = word;
+        if (homeSuggestions) homeSuggestions.classList.remove('active');
+        showHomeSearchResults(word);
+    }
+
     function doSearch() {
         if (!homeSearchInput) return;
         const val = homeSearchInput.value.trim();
@@ -1475,13 +1596,12 @@
     }
 
     document.addEventListener('click', (e) => {
-        if (!e.target.closest('.search-panel') && !e.target.closest('#openSearchBtn')) {
+        if (!e.target.closest('.search-panel') && !e.target.closest('#openSearchBtn') && !e.target.closest('.home-keyword')) {
             if (homeSuggestions) homeSuggestions.classList.remove('active');
             closeSearchPanel();
         }
     });
 
-    // 首页封面渲染
     function renderHomeCover() {
         const lang = currentLang || 'zh-CN';
         let list = [];
@@ -1494,9 +1614,6 @@
         const title = document.getElementById('homeFeatureTitle');
         const desc = document.getElementById('homeFeatureDesc');
         const meta = document.getElementById('homeFeatureMeta');
-        const issue = document.getElementById('homeIssue');
-        const date = document.getElementById('homeDate');
-        const latest = document.getElementById('homeLatestUpdates');
 
         const fallbackTitleRaw = (i18n[lang] && i18n[lang].heroTitle) || '蛋仔小鄒呀 · 个人官方网站';
         const fallbackTitle = fallbackTitleRaw.replace(/<[^>]+>/g, '');
@@ -1512,19 +1629,98 @@
         if (meta) {
             meta.textContent = item
                 ? [item.platform, item.date, item.views].filter(Boolean).join(' · ')
-                : ((i18n[lang] && i18n[lang].homeIssue) || 'No.023') + ' · 本期主推';
+                : '本期主推';
         }
-        if (issue) issue.textContent = (i18n[lang] && i18n[lang].homeIssue) ? i18n[lang].homeIssue : 'No.023';
-        if (date) {
-            const d = new Date();
-            date.textContent = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function buildHomeKeywords() {
+        const words = [];
+        const seasons = window.getAllSeasons ? window.getAllSeasons() : [];
+
+        seasons.slice().reverse().slice(0, 3).forEach(s => {
+            const name = String(s.title || '').replace(/^S\d+-?/i, '').trim();
+            if (name) words.push(name);
+        });
+
+        encyclopediaData.filter(i => i.type === 'skin').slice(-3).forEach(i => {
+            if (i.name) words.push(i.name);
+        });
+
+        encyclopediaData.filter(i => i.type === 'abby').slice(0, 4).forEach(i => {
+            if (i.name) words.push(i.name);
+        });
+
+        if (!words.length) {
+            words.push('异界大冒险', '森林童话', '兔萝萝', '剧院首席露希', '惊魂盛典');
         }
-        if (latest) {
-            const news = (typeof newsData !== 'undefined' && newsData[lang]) ? newsData[lang].slice(0, 3) : [];
-            latest.innerHTML = news.length
-                ? news.map(n => `<div class="home-latest-item"><span class="home-latest-date">${n.date}</span><span class="home-latest-text">${n.content}</span></div>`).join('')
-                : '<div class="home-latest-empty">暂无更新</div>';
+
+        const unique = [];
+        words.forEach(w => {
+            const text = String(w).trim();
+            if (text && text.length <= 12 && !unique.includes(text)) unique.push(text);
+        });
+        return unique.slice(0, 5);
+    }
+
+    function renderHomeKeywords() {
+        const box = document.getElementById('homeKeywords');
+        if (!box) return;
+        const words = buildHomeKeywords();
+        box.innerHTML = words.map(w => `
+            <button class="home-keyword" type="button" data-word="${escapeSearchHtml(w)}">${escapeSearchHtml(w)}</button>
+        `).join('');
+        box.querySelectorAll('.home-keyword').forEach(btn => {
+            btn.addEventListener('click', () => {
+                quickSearchKeyword(btn.getAttribute('data-word'));
+            });
+        });
+    }
+
+    function renderHomeSidebar() {
+        const lang = currentLang || 'zh-CN';
+        const seasonsCount = window.getAllSeasons ? window.getAllSeasons().length : 0;
+        const skinsCount = encyclopediaData.filter(i => i.type === 'skin').length;
+        const abbyCount = encyclopediaData.filter(i => i.type === 'abby').length;
+        let creations = [];
+        if (typeof creationData !== 'undefined' && Array.isArray(creationData)) {
+            creations = creationData.filter(c => !Array.isArray(c.lang) || c.lang.includes(lang));
         }
+
+        const elSeasons = document.getElementById('statSeasons');
+        const elSkins = document.getElementById('statSkins');
+        const elAbby = document.getElementById('statAbby');
+        const elCreation = document.getElementById('statCreation');
+        if (elSeasons) elSeasons.textContent = seasonsCount;
+        if (elSkins) elSkins.textContent = skinsCount;
+        if (elAbby) elAbby.textContent = abbyCount;
+        if (elCreation) elCreation.textContent = creations.length;
+
+        const latestPick = document.getElementById('homeLatestPick');
+        if (latestPick) {
+            const latest = creations[0] || null;
+            if (!latest) {
+                latestPick.innerHTML = '<div class="home-latest-empty">当前语言暂无最新动态</div>';
+            } else {
+                latestPick.innerHTML = `
+                    <div class="home-latest-card" id="homeLatestPickCard">
+                        <img class="home-latest-thumb" src="${escapeSearchHtml(latest.cover || 'assets/bg.jpg')}" alt="" onerror="this.style.display='none'">
+                        <div class="home-latest-info">
+                            <div class="home-latest-title">${escapeSearchHtml(latest.title || '')}</div>
+                            <div class="home-latest-meta">${escapeSearchHtml([latest.platform, latest.date, latest.views].filter(Boolean).join(' · '))}</div>
+                        </div>
+                    </div>
+                `;
+                const card = document.getElementById('homeLatestPickCard');
+                if (card) card.addEventListener('click', () => openCreationPick(latest.url || ''));
+            }
+        }
+
+        renderHomeKeywords();
+    }
+
+    function openCreationPick(url) {
+        if (url) window.open(url, '_blank');
+        else goToPage(1);
     }
 
     function openSearchPanel() {
@@ -1548,17 +1744,6 @@
         if (typeof hideHomeSearchResults === 'function') hideHomeSearchResults();
     }
 
-    function scrollHomeDirectory() {
-        const section = document.getElementById('section0');
-        const target = document.getElementById('homeDirectory');
-        if (!section || !target) return;
-        const sRect = section.getBoundingClientRect();
-        const tRect = target.getBoundingClientRect();
-        const top = section.scrollTop + (tRect.top - sRect.top) - 12;
-        section.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    }
-
-    // 弹窗与彩蛋
     const modalOverlay = document.getElementById('modalOverlay');
     const modalBox = document.getElementById('modalBox');
     const modalBody = document.getElementById('modalBody');
@@ -1653,6 +1838,7 @@
         });
 
         renderHomeCover();
+        renderHomeSidebar();
     };
 </script>
 <script src="creation-data.js"></script>
