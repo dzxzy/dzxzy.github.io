@@ -231,7 +231,6 @@
         }
         .home-masthead-logo { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 
-        /* 首页长条搜索框 */
         .home-search-area {
             flex: 1;
             min-width: 0;
@@ -248,6 +247,11 @@
             padding: 4px 4px 4px 18px;
             box-shadow: var(--card-shadow);
             width: 100%;
+            transition: box-shadow .25s ease, border-color .25s ease;
+        }
+        .home-search-long.flash {
+            box-shadow: 0 0 0 4px rgba(255, 201, 60, 0.45);
+            border-color: var(--egg);
         }
         .home-search-long input {
             flex: 1;
@@ -280,10 +284,11 @@
             max-width: 1180px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 7fr 5fr;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
             gap: 30px;
             align-items: start;
         }
+        .home-feature, .home-side { min-width: 0; }
         .home-feature figure {
             margin: 0 0 18px;
             aspect-ratio: 16 / 9;
@@ -291,13 +296,14 @@
             background: rgba(0,0,0,.08);
             border: 1px solid var(--line);
             border-radius: 14px;
+            width: 100%;
         }
         .home-feature figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .home-feature-kicker { font-size: .72rem; letter-spacing: .14em; font-weight: 700; color: var(--sticker); margin-bottom: 8px; }
         .home-feature-title {
             font-family: var(--font-serif);
-            font-size: clamp(2rem, 4.4vw, 3.4rem);
-            line-height: 1.12;
+            font-size: clamp(2rem, 4.2vw, 3.2rem);
+            line-height: 1.15;
             font-weight: 800;
             letter-spacing: .01em;
             margin-bottom: 14px;
@@ -305,17 +311,18 @@
             word-break: break-word;
         }
         .home-feature-desc { font-size: .98rem; line-height: 1.75; color: var(--ink); opacity: .78; max-width: 640px; margin-bottom: 12px; }
-        .home-feature-meta { font-size: .78rem; color: var(--ink); opacity: .58; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; margin-bottom: 18px; }
-        .home-cover-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+        .home-feature-meta { font-size: .78rem; color: var(--ink); opacity: .58; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; margin-bottom: 16px; }
+        .home-cover-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
         #section0 .btn-primary, #section0 .btn-secondary {
             font-style: normal;
             text-transform: none;
             clip-path: none;
             border-radius: 999px;
             box-shadow: none;
-            padding: 12px 22px;
-            min-height: 44px;
+            padding: 11px 18px;
+            min-height: 42px;
             line-height: 1.2;
+            font-size: .9rem;
         }
         #section0 .btn-primary { background: var(--egg); color: #111; border: 1px solid var(--egg); }
         #section0 .btn-primary:hover { background: #fff; border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
@@ -327,7 +334,8 @@
             padding-left: 26px;
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 20px;
+            overflow: hidden;
         }
         .home-side h2 {
             font-family: var(--font-serif);
@@ -337,7 +345,7 @@
         }
         .home-stats {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
         }
         .home-stat {
@@ -345,6 +353,7 @@
             border-radius: 12px;
             padding: 10px 12px;
             background: rgba(255,255,255,0.32);
+            min-width: 0;
         }
         body.dark .home-stat { background: rgba(255,255,255,0.04); }
         .home-stat-value {
@@ -355,11 +364,8 @@
             color: var(--ink);
             font-variant-numeric: tabular-nums;
         }
-        .home-stat-label {
-            font-size: .72rem;
-            opacity: .6;
-            margin-top: 4px;
-        }
+        .home-stat-label { font-size: .72rem; opacity: .6; margin-top: 4px; }
+
         .home-latest-pick { min-height: 72px; }
         .home-latest-card {
             display: flex;
@@ -371,6 +377,7 @@
             cursor: pointer;
             transition: var(--transition);
             align-items: center;
+            min-width: 0;
         }
         body.dark .home-latest-card { background: rgba(255,255,255,0.04); }
         .home-latest-card:hover { border-color: var(--egg); transform: translateY(-1px); }
@@ -382,7 +389,7 @@
             flex-shrink: 0;
             background: rgba(0,0,0,.08);
         }
-        .home-latest-info { min-width: 0; flex: 1; }
+        .home-latest-info { min-width: 0; flex: 1; overflow: hidden; }
         .home-latest-title {
             font-size: .9rem;
             font-weight: 700;
@@ -396,22 +403,16 @@
             color: var(--ink);
             opacity: .55;
             margin-top: 4px;
-            white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            line-height: 1.45;
+            white-space: normal;
         }
-        .home-latest-empty {
-            font-size: .82rem;
-            color: var(--ink);
-            opacity: .6;
-            padding: 10px 0;
-        }
-        .home-keywords {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding-bottom: 8px;
-        }
+        .home-latest-empty { font-size: .82rem; color: var(--ink); opacity: .6; padding: 10px 0; }
+
+        .home-keywords { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
         .home-keyword {
             border: 1px solid var(--line);
             background: transparent;
@@ -425,7 +426,6 @@
         }
         .home-keyword:hover { background: var(--egg); border-color: var(--egg); color: #111; }
 
-        /* 首页常驻搜索结果面板 */
         #searchPanel.home-search-results-panel {
             position: static;
             transform: none;
@@ -500,36 +500,13 @@
         .wiki-search { width: 100%; max-width: 600px; padding: 13px 22px; background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-main); border-radius: 999px; margin-bottom: 18px; outline: none; flex-shrink: 0; font-size: .95rem; }
         .wiki-search:focus { border-color: var(--accent); }
 
-        /* 统一长条搜索框与一键清除 */
-        .search-input-wrap {
-            width: 100%;
-            max-width: 720px;
-            margin: 0 auto 18px;
-            position: relative;
-            flex-shrink: 0;
-        }
-        .search-input-wrap .wiki-search {
-            width: 100%;
-            max-width: none;
-            margin: 0;
-            padding-right: 48px;
-        }
+        .search-input-wrap { width: 100%; max-width: 720px; margin: 0 auto 18px; position: relative; flex-shrink: 0; }
+        .search-input-wrap .wiki-search { width: 100%; max-width: none; margin: 0; padding-right: 48px; }
         .search-clear-btn {
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 30px;
-            font-size: .95rem;
-            border-radius: 50%;
+            position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+            border: none; background: transparent; color: var(--text-muted); cursor: pointer;
+            display: none; align-items: center; justify-content: center;
+            width: 30px; height: 30px; font-size: .95rem; border-radius: 50%;
         }
         .search-clear-btn:hover { color: var(--text-main); background: rgba(128,128,128,0.12); }
         .search-clear-btn.visible { display: inline-flex; }
@@ -562,9 +539,9 @@
         .more-tip { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: 26px; margin-bottom: 16px; font-style: italic; display: none; }
         .back-home-btn { position: fixed; right: 20px; bottom: 20px; z-index: 1600; display: none; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 50px; background: var(--primary); color: #111; font-weight: 800; border: none; cursor: pointer; box-shadow: var(--card-shadow); }
         .back-home-btn:hover { transform: translateY(-2px); }
-        .grid-desktop { grid-template-columns: repeat(4, 1fr); }
-        .grid-tablet { grid-template-columns: repeat(3, 1fr); }
-        .grid-mobile { grid-template-columns: 1fr; }
+        .grid-desktop { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .grid-tablet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-mobile { grid-template-columns: minmax(0, 1fr); }
         .toast-tip { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(20px); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: var(--transition); z-index: 3000; }
         .toast-tip.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -611,30 +588,26 @@
             .nav-links.open { display: flex; }
             .mobile-menu-btn { display: block; }
             #section0.home-cover { padding: 86px 5% 28px; }
-            .home-cover-grid { grid-template-columns: 1fr; gap: 24px; }
+            .home-cover-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
             .home-side { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
         }
         @media (max-width: 768px) {
-            #section0.home-cover { padding: 82px 18px calc(120px + env(safe-area-inset-bottom)); }
+            #section0.home-cover { padding: 82px 18px calc(140px + env(safe-area-inset-bottom)); }
             .home-masthead { flex-wrap: wrap; gap: 10px; }
             .home-masthead-brand { order: 1; }
             .home-search-area { order: 2; flex: 1 1 100%; max-width: 100%; }
             .home-search-long { padding-left: 12px; }
             .home-search-long input { font-size: .88rem; }
             .home-search-long button { padding: 8px 14px; font-size: .8rem; }
-            .home-side { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+            .home-side { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
             .home-feature-title { font-size: clamp(1.75rem, 9vw, 2.6rem); }
             .home-cover-actions { flex-direction: column; align-items: stretch; }
             #section0 .btn-primary, #section0 .btn-secondary { width: 100%; justify-content: center; }
-            .home-stats { grid-template-columns: repeat(2, 1fr); }
+            .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .home-latest-card { align-items: flex-start; }
             .home-latest-thumb { width: 82px; height: 50px; }
             .home-keyword { min-height: 42px; }
             .search-input-wrap { max-width: 100%; }
-            .search-panel { top: 64px; width: 94vw; padding: 12px; }
-            .search-panel-form { flex-direction: column; border-radius: 16px; align-items: stretch; }
-            .search-panel-form input { text-align: center; }
-            .search-panel-form > button { width: 100%; padding: 11px; }
             .section-block { padding-top: 110px; padding-bottom: 30px; }
             .section-title { font-size: 1.8rem; }
             .tabs { flex-wrap: wrap; }
@@ -691,7 +664,7 @@
                 <span data-i18n="siteName">蛋仔小鄒呀</span>
             </div>
             <div class="home-search-area">
-                <div class="home-search-long">
+                <div class="home-search-long" id="homeSearchLong">
                     <input type="text" id="homeSearchInput" data-i18n="searchPlaceholder" placeholder="搜索赛季、角色、视频..." autocomplete="off">
                     <button type="button" onclick="doSearch()" data-i18n="btnSearch">搜索</button>
                 </div>
@@ -706,25 +679,28 @@
         <div class="home-cover-grid">
             <article class="home-feature">
                 <figure class="home-feature-figure">
-                    <img id="homeFeatureImage" src="assets/bg.jpg" alt="站点主推封面" loading="eager">
+                    <img id="homeFeatureImage" src="assets/bg.jpg" alt="站点导览封面" loading="eager">
                 </figure>
-                <div class="home-feature-kicker" data-i18n="homeKicker">本期主推</div>
-                <h1 id="homeFeatureTitle" class="home-feature-title">蛋仔小鄒呀 · 个人官方网站</h1>
-                <p id="homeFeatureDesc" class="home-feature-desc">探索最全面的蛋仔派对资料库，观看最新赛季解析，查阅最全的皮肤与艾比图鉴。</p>
-                <div id="homeFeatureMeta" class="home-feature-meta">站点主推 · 素材 / 资料 / 动态</div>
+                <div class="home-feature-kicker" data-i18n="homeKicker">站点导览</div>
+                <h1 id="homeFeatureTitle" class="home-feature-title" data-i18n="homeFeatureTitle">蛋仔小鄒呀 · 创作者资料站</h1>
+                <p id="homeFeatureDesc" class="home-feature-desc" data-i18n="homeFeatureDesc">本站面向《蛋仔派对》玩家与素材使用者，集中整理赛季 PV、皮肤与艾比百科、推荐歌单、创作动态与素材索引。这里不是单作品展示页，而是持续更新的个人资料库与导航入口。</p>
+                <div id="homeFeatureMeta" class="home-feature-meta" data-i18n="homeFeatureMeta">资料库 · 素材索引 · 持续更新</div>
                 <div class="home-cover-actions">
-                    <button class="btn-primary" type="button" onclick="goToPage(1)" data-i18n="btnEnterRecent">
-                        进入近期动态 <i class="fas fa-arrow-right"></i>
+                    <button class="btn-primary" type="button" onclick="goToPage(2)" data-i18n="btnHomeWiki">
+                        浏览蛋仔百科 <i class="fas fa-book"></i>
                     </button>
-                    <button class="btn-secondary" type="button" onclick="openSearchPanel()" data-i18n="btnLocateSearch">
-                        定位站内检索
+                    <button class="btn-secondary" type="button" onclick="goToPage(3)" data-i18n="btnHomeSeason">
+                        查看赛季 PV
+                    </button>
+                    <button class="btn-secondary" type="button" onclick="goToPage(1)" data-i18n="btnHomeRecent">
+                        近期动态
                     </button>
                 </div>
             </article>
 
             <aside class="home-side">
                 <section>
-                    <h2>站点速览</h2>
+                    <h2 data-i18n="homeStatsTitle">站点速览</h2>
                     <div class="home-stats">
                         <div class="home-stat">
                             <div class="home-stat-value" id="statSeasons">0</div>
@@ -877,7 +853,7 @@
             <div class="about-block reveal delay-1">
                 <h3 data-i18n="aboutInfoTitle">网站信息</h3>
                 <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
-                <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutVersion">版本号：</strong>v2.0.3 (Official Release)</p>
+                <p style="border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutVersion">版本号：</strong>v2.0.4 (Layout & History Restore)</p>
                 <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）</span></p>
             </div>
             <div class="about-block reveal delay-2">
@@ -943,10 +919,14 @@
             aboutDescText: "本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）",
             aboutNewsTitle: "历史更新公告",
             btnBackHome: "返回首页",
-            homeKicker: "本期主推",
-            homeFeatureMeta: "站点主推 · 素材 / 资料 / 动态",
-            btnEnterRecent: "进入近期动态",
-            btnLocateSearch: "定位站内检索",
+            homeKicker: "站点导览",
+            homeFeatureTitle: "蛋仔小鄒呀 · 创作者资料站",
+            homeFeatureDesc: "本站面向《蛋仔派对》玩家与素材使用者，集中整理赛季 PV、皮肤与艾比百科、推荐歌单、创作动态与素材索引。这里不是单作品展示页，而是持续更新的个人资料库与导航入口。",
+            homeFeatureMeta: "资料库 · 素材索引 · 持续更新",
+            btnHomeWiki: "浏览蛋仔百科",
+            btnHomeSeason: "查看赛季 PV",
+            btnHomeRecent: "近期动态",
+            homeStatsTitle: "站点速览",
             homeSiteUpdateTitle: "站点更新",
             homeHotKeywordsTitle: "检索热词",
             creationSearchPlaceholder: "搜索近期动态..."
@@ -964,10 +944,14 @@
             aboutDescText: "本網站是面向各位開放的一個自創網站，網站的所有構建均由DeepSeek完成，如果有任何問題，請發送郵件至：1127205258@qq.com（能處理郵件的時間：每週五晚20：00分-週日下午14：00，以北京時間計）",
             aboutNewsTitle: "歷史更新公告",
             btnBackHome: "返回首頁",
-            homeKicker: "本期主推",
-            homeFeatureMeta: "站點主推 · 素材 / 資料 / 動態",
-            btnEnterRecent: "進入近期動態",
-            btnLocateSearch: "定位站內檢索",
+            homeKicker: "站點導覽",
+            homeFeatureTitle: "蛋仔小鄒呀 · 創作者資料站",
+            homeFeatureDesc: "本站面向《蛋仔派對》玩家與素材使用者，集中整理賽季 PV、皮膚與艾比百科、推薦歌單、創作動態與素材索引。這裡不是單作品展示頁，而是持續更新的個人資料庫與導航入口。",
+            homeFeatureMeta: "資料庫 · 素材索引 · 持續更新",
+            btnHomeWiki: "瀏覽蛋仔百科",
+            btnHomeSeason: "查看賽季 PV",
+            btnHomeRecent: "近期動態",
+            homeStatsTitle: "站點速覽",
             homeSiteUpdateTitle: "站點更新",
             homeHotKeywordsTitle: "檢索熱詞",
             creationSearchPlaceholder: "搜索近期動態..."
@@ -985,10 +969,14 @@
             aboutDescText: "This website is open to everyone, built entirely by DeepSeek. For any issues, email: 1127205258@qq.com (Handling time: Fri 20:00 - Sun 14:00, UTC+8).",
             aboutNewsTitle: "Update History",
             btnBackHome: "Back Home",
-            homeKicker: "FEATURED",
-            homeFeatureMeta: "Site Feature · Assets / Wiki / Updates",
-            btnEnterRecent: "Enter Recent",
-            btnLocateSearch: "Focus Search",
+            homeKicker: "SITE GUIDE",
+            homeFeatureTitle: "Eggy Xiao Zou · Creator Resource Hub",
+            homeFeatureDesc: "A resource hub for Eggy Party players and asset users: season PVs, skin and Abby encyclopedia, playlists, creator updates and asset index. It is a continuously updated personal library and navigation entry, not a single-work showcase.",
+            homeFeatureMeta: "Library · Asset Index · Continuously Updated",
+            btnHomeWiki: "Browse Wiki",
+            btnHomeSeason: "View Season PV",
+            btnHomeRecent: "Recent Updates",
+            homeStatsTitle: "Site Overview",
             homeSiteUpdateTitle: "Site Updates",
             homeHotKeywordsTitle: "Search Keywords",
             creationSearchPlaceholder: "Search recent updates..."
@@ -1006,10 +994,14 @@
             aboutDescText: "このウェブサイトは誰でも利用でき、DeepSeekによって構築されています。問題がある場合は、メールでご連絡ください：1127205258@qq.com（対応時間：金曜20:00〜日曜14:00、UTC+8）。",
             aboutNewsTitle: "更新履歴",
             btnBackHome: "ホームへ",
-            homeKicker: "注目",
-            homeFeatureMeta: "サイト主推 · 素材 / 資料 / 更新",
-            btnEnterRecent: "最近の動きへ",
-            btnLocateSearch: "検索へ移動",
+            homeKicker: "サイトガイド",
+            homeFeatureTitle: "蛋仔小鄒呀 · クリエイター資料館",
+            homeFeatureDesc: "『エッグパーティー』のプレイヤーと素材利用者向けに、シーズンPV、スキン・アビー図鑑、プレイリスト、制作動態、素材索引を整理したサイトです。単一作品の展示ではなく、継続更新の資料庫とナビゲーション入口です。",
+            homeFeatureMeta: "資料庫 · 素材索引 · 継続更新",
+            btnHomeWiki: "図鑑を見る",
+            btnHomeSeason: "シーズンPVを見る",
+            btnHomeRecent: "最近の動き",
+            homeStatsTitle: "サイト速覧",
             homeSiteUpdateTitle: "サイト更新",
             homeHotKeywordsTitle: "検索キーワード",
             creationSearchPlaceholder: "最近の動きを検索..."
@@ -1027,10 +1019,14 @@
             aboutDescText: "이 웹사이트는 누구에게나 열려 있으며 DeepSeek에 의해 구축되었습니다. 문제가 있으면 이메일로 문의하십시오: 1127205258@qq.com (처리 시간: 금요일 20:00 - 일요일 14:00, UTC+8).",
             aboutNewsTitle: "업데이트 내역",
             btnBackHome: "홈으로",
-            homeKicker: "추천",
-            homeFeatureMeta: "사이트 추천 · 자료 / 도감 / 소식",
-            btnEnterRecent: "최근 소식 보기",
-            btnLocateSearch: "검색으로 이동",
+            homeKicker: "사이트 가이드",
+            homeFeatureTitle: "에그 파티 · 크리에이터 자료실",
+            homeFeatureDesc: "『에그 파티』 플레이어와 자료 이용자를 위한 사이트입니다. 시즌 PV, 스킨·아비 도감, 플레이리스트, 최근 소식, 자료 색인을 정리했습니다. 단일 작품 전시가 아닌 지속 업데이트되는 자료실과 안내 입구입니다.",
+            homeFeatureMeta: "자료실 · 자료 색인 · 지속 업데이트",
+            btnHomeWiki: "도감 보기",
+            btnHomeSeason: "시즌 PV 보기",
+            btnHomeRecent: "최근 소식",
+            homeStatsTitle: "사이트 요약",
             homeSiteUpdateTitle: "사이트 업데이트",
             homeHotKeywordsTitle: "검색 키워드",
             creationSearchPlaceholder: "최근 소식 검색..."
@@ -1039,34 +1035,69 @@
 
     const newsData = {
         'zh-CN': [
-            { date: '2026-12-18', content: '🚀 网站 v2.0.3 更新：首页改为站点宣传式主推与常驻长条搜索；搜索热词增加移动端安全区；百科/赛季/近期动态搜索框统一居中并支持一键清除；返回首页支持多语言。' },
+            { date: '2026-12-20', content: '🚀 v2.0.4 修改计划/更新：修复首页主推区被右侧长文本挤压变窄导致按钮不可见；首页改为站点宣传与资料库导览，不再默认展示个人最新作品；恢复完整历史更新公告；近期动态新增搜索框；百科/赛季/近期动态搜索框统一长条居中并支持一键清除；返回首页多语言；移动端热词安全区。' },
+            { date: '2026-12-18', content: '🚀 v2.0.3 更新：首页封面式重构，其他板块统一纸感视觉；修复查看目录滚动串动与语言下拉空隙；主推按语言过滤；保留分类搜索与折叠。' },
+            { date: '2026-12-13', content: '🚀 v2.0.2 更新：智能排版引擎上线，修复多语言文字溢出与 S33 播放；新增更多百科提示；恢复歌单封面；修复导航栏遮挡与彩蛋样式；恢复历史公告；限制各端卡片数量。' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 正式版：优化翻页手感，修复歌单封面；规范版本号；周年庆回归；修复赛季 PV 播放与百科外链；新增 UEG 彩蛋；整屏滑动切换。' },
+            { date: '2026-12-13', content: '🚀 v2.0.0 大版本：全新 UI、多语言、创作矩阵、平台链接、主题切换、代码分离。' },
             { date: '2026-12-13', content: '🎬 恢复 S1-S25 赛季视频并修复播放，赛季PV代码独立分离。' },
-            { date: '2026-12-13', content: '🎂 周年庆大合照板块回归，修正了多语言标题错乱的 Bug。' },
-            { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 号艾比资料。' }
+            { date: '2026-12-13', content: '🎂 周年庆大合照板块回归；补全百科角色百度百科外链；修正多语言标题错乱。' },
+            { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 号艾比资料。' },
+            { date: '2026-06-13', content: '📖 新增蛋仔百科一栏（部分功能仍在试运行中）。' },
+            { date: '2026-06-10', content: '🎵 歌单推荐新增「蛋仔派对艾比大陆背景音乐」歌单。' },
+            { date: '2026-06-01', content: '✨ 网站开启试运行，部分功能持续优化中，感谢支持。' }
         ],
         'zh-TW': [
-            { date: '2026-12-18', content: '🚀 網站 v2.0.3 更新：首頁改為站點宣傳式主推與常駐長條搜索；搜索熱詞增加移動端安全區；百科/賽季/近期動態搜索框統一居中並支持一鍵清除；返回首頁支持多語言。' },
+            { date: '2026-12-20', content: '🚀 v2.0.4 修改計劃/更新：修復首頁主推區被右側長文本擠壓變窄導致按鈕不可見；首頁改為站點宣傳與資料庫導覽，不再默認展示個人最新作品；恢復完整歷史更新公告；近期動態新增搜索框；百科/賽季/近期動態搜索框統一長條居中並支持一鍵清除；返回首頁多語言；移動端熱詞安全區。' },
+            { date: '2026-12-18', content: '🚀 v2.0.3 更新：首頁封面式重構，其他板塊統一紙感視覺；修復目錄滾動與語言下拉空隙；主推按語言過濾；保留分類搜索與折疊。' },
+            { date: '2026-12-13', content: '🚀 v2.0.2 更新：智能排版引擎上線，修復多語言溢出與 S33 播放；新增更多百科提示；恢復歌單封面；修復導航欄遮擋與彩蛋樣式；恢復歷史公告；限制卡片數量。' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 正式版：優化翻頁手感，修復歌單封面；規範版本號；週年慶回歸；修復賽季 PV 播放與百科外鏈；新增 UEG 彩蛋；整屏滑動切換。' },
+            { date: '2026-12-13', content: '🚀 v2.0.0 大版本：全新 UI、多語言、創作矩陣、平台鏈接、主題切換、代碼分離。' },
             { date: '2026-12-13', content: '🎬 恢復 S1-S25 賽季視頻並修復播放，賽季PV代碼獨立分離。' },
-            { date: '2026-12-13', content: '🎂 週年慶大合照板塊回歸，修正了多語言標題錯亂的 Bug。' },
-            { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 號艾比資料。' }
+            { date: '2026-12-13', content: '🎂 週年慶大合照板塊回歸；補全百科角色百度百科外鏈；修正多語言標題錯亂。' },
+            { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 號艾比資料。' },
+            { date: '2026-06-13', content: '📖 新增蛋仔百科一欄（部分功能仍在試運行中）。' },
+            { date: '2026-06-10', content: '🎵 歌單推薦新增「蛋仔派對艾比大陸背景音樂」歌單。' },
+            { date: '2026-06-01', content: '✨ 網站開啟試運行，部分功能持續優化中，感謝支持。' }
         ],
         'en': [
-            { date: '2026-12-18', content: '🚀 v2.0.3 Update: Homepage switched to site-promo feature and always-visible long search; mobile safe area for hot keywords; unified centered search boxes with clear button; Back Home now localized.' },
+            { date: '2026-12-20', content: '🚀 v2.0.4 Update: Fixed homepage feature being squeezed by long right-side text causing buttons to disappear; homepage now site-promo/library guide, not latest work showcase; restored full update history; added Recent Updates search; unified long centered search boxes with clear button; localized Back Home; mobile safe area for hot keywords.' },
+            { date: '2026-12-18', content: '🚀 v2.0.3 Update: Cover-style homepage, unified paper-style sections; fixed directory scroll bleed and language dropdown gap; feature filtered by language; retained categorized search and collapse.' },
+            { date: '2026-12-13', content: '🚀 v2.0.2 Update: Smart responsive engine, fixed text overflow and S33 playback; added Abby tip; restored playlist covers; fixed navbar overlap and easter egg style; restored history news; limited card counts.' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 Release: Smoother page transitions, fixed playlist covers; version policy; anniversary section back; fixed PV playback and wiki links; added UEG easter egg; full-screen paging.' },
+            { date: '2026-12-13', content: '🚀 v2.0.0 Major: New UI, multilingual, Creator Matrix, social links, theme toggle, code separation.' },
             { date: '2026-12-13', content: '🎬 Restored S1-S25 season videos and separated Season PV code.' },
-            { date: '2026-12-13', content: '🎂 Anniversary photo section is back, fixed multilingual title bug.' },
-            { date: '2026-11-20', content: '📖 Added Abby encyclopedia entries 0005-0010.' }
+            { date: '2026-12-13', content: '🎂 Anniversary photos back; added Baidu Baike links; fixed multilingual title bug.' },
+            { date: '2026-11-20', content: '📖 Added Abby encyclopedia entries 0005-0010.' },
+            { date: '2026-06-13', content: '📖 Added Eggy Encyclopedia section (trial).' },
+            { date: '2026-06-10', content: '🎵 Added playlist “Abby Continent BGM”.' },
+            { date: '2026-06-01', content: '✨ Website entered trial run.' }
         ],
         'ja': [
-            { date: '2026-12-18', content: '🚀 v2.0.3 アップデート：ホームをサイト宣伝型主推と常設ロング検索に変更；検索キーワードにモバイル安全領域を追加；図鑑/シーズン/最近の動きの検索框を中央揃え＋クリアボタンに統一；ホームへ戻るを多言語化。' },
-            { date: '2026-12-13', content: '🎬 S1-S25シーズンPVを復元し、シーズンPVコードを分離しました。' },
-            { date: '2026-12-13', content: '🎂 記念写真セクションが復活し、多言語タイトルのバグを修正しました。' },
-            { date: '2026-11-20', content: '📖 アビー図鑑に0005-0010番のエントリーを追加しました。' }
+            { date: '2026-12-20', content: '🚀 v2.0.4 更新：ホーム主推が右側の長文に押されボタンが見えなくなる問題を修正；ホームをサイト宣伝・資料庫ガイドに変更し最新作品を既定表示しない；更新履歴を復元；最近の動きに検索框追加；図鑑/シーズン/最近の動きの検索框を長条中央揃え＋クリアボタンに統一；ホームへ戻るを多言語化；モバイル熱語安全領域。' },
+            { date: '2026-12-18', content: '🚀 v2.0.3 更新：表紙型ホーム、各セクションを紙感デザインに統一；目次スクロールと言語メニュー隙間を修正；主推を言語別に；検索と折りたたみ維持。' },
+            { date: '2026-12-13', content: '🚀 v2.0.2 更新：スマートレスポンシブ、テキストはみ出しとS33再生修正；図鑑ヒント追加；プレイリストカバー復元；ナビ重なりと彩蛋スタイル修正；履歴復元；カード数制限。' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 正式版：ページ切替改善、プレイリストカバー修正；バージョン規範；周年回帰；PV再生と百科リンク修正；UEG彩蛋追加；全画面切替。' },
+            { date: '2026-12-13', content: '🚀 v2.0.0 大型更新：新UI、多言語、クリエイターマトリックス、SNSリンク、テーマ切替、コード分離。' },
+            { date: '2026-12-13', content: '🎬 S1-S25シーズンPV復元・再生修正、シーズンPVコード分離。' },
+            { date: '2026-12-13', content: '🎂 記念写真回帰；百度百科リンク追加；多言語タイトル修正。' },
+            { date: '2026-11-20', content: '📖 アビー図鑑 0005-0010 追加。' },
+            { date: '2026-06-13', content: '📖 蛋仔百科欄を追加（試験運用）。' },
+            { date: '2026-06-10', content: '🎵 プレイリスト「アビー大陸BGM」追加。' },
+            { date: '2026-06-01', content: '✨ サイト試験運用開始。' }
         ],
         'ko': [
-            { date: '2026-12-18', content: '🚀 v2.0.3 업데이트: 홈을 사이트 홍보형 메인 추천과 상시 롱 검색으로 변경; 검색 키워드 모바일 안전 영역 추가; 도감/시즌/최근 소식 검색창 중앙 정렬 및 지우기 버튼 통일; 홈으로 다국어 지원.' },
-            { date: '2026-12-13', content: '🎬 S1-S25 시즌 PV 복원 및 시즌 PV 코드 분리.' },
-            { date: '2026-12-13', content: '🎂 기념 사진 섹션이 돌아왔고 다국어 제목 버그를 수정했습니다.' },
-            { date: '2026-11-20', content: '📖 아비 도감에 0005-0010번 항목을 추가했습니다.' }
+            { date: '2026-12-20', content: '🚀 v2.0.4 업데이트: 홈 메인 추천이 우측 긴 텍스트에 눌려 버튼이 보이지 않는 문제 수정; 홈을 사이트 홍보·자료실 안내로 변경하고 최신 작품 기본 노출 제거; 전체 업데이트 이력 복원; 최근 소식 검색창 추가; 도감/시즌/최근 소식 검색창 긴 막대 중앙 정렬 및 지우기 버튼 통일; 홈으로 다국어; 모바일 키워드 안전 영역.' },
+            { date: '2026-12-18', content: '🚀 v2.0.3 업데이트: 표지형 홈, 섹션별 종이 질감 통일; 목차 스크롤과 언어 메뉴 간격 수정; 메인 추천 언어별 필터; 검색 및 접기 유지.' },
+            { date: '2026-12-13', content: '🚀 v2.0.2 업데이트: 스마트 반응형, 텍스트 넘침 및 S33 재생 수정; 도감 팁 추가; 재생목록 커버 복원; 내비 겹침 및 이스터에그 스타일 수정; 이력 복원; 카드 수 제한.' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 정식판: 페이지 전환 개선, 재생목록 커버 수정; 버전 규칙; 기념일 복귀; PV 재생 및 도감 링크 수정; UEG 이스터에그 추가; 전체 화면 전환.' },
+            { date: '2026-12-13', content: '🚀 v2.0.0 대형 업데이트: 새 UI, 다국어, 크리에이터 매트릭스, SNS 링크, 테마 전환, 코드 분리.' },
+            { date: '2026-12-13', content: '🎬 S1-S25 시즌 PV 복원 및 재생 수정, 시즌 PV 코드 분리.' },
+            { date: '2026-12-13', content: '🎂 기념 사진 복귀; 바이두 백과 링크 추가; 다국어 제목 수정.' },
+            { date: '2026-11-20', content: '📖 아비 도감 0005-0010 추가.' },
+            { date: '2026-06-13', content: '📖 에그 도감 섹션 추가(시험 운영).' },
+            { date: '2026-06-10', content: '🎵 “아비 대륙 BGM” 플레이리스트 추가.' },
+            { date: '2026-06-01', content: '✨ 사이트 시험 운영 시작.' }
         ]
     };
 
@@ -1706,13 +1737,6 @@
         }
     }
 
-    function quickTagSearch(kind, value) {
-        if (!homeSearchInput) return;
-        homeSearchInput.value = value;
-        if (homeSuggestions) homeSuggestions.classList.remove('active');
-        showHomeSearchResults(value);
-    }
-
     function quickSearchKeyword(word) {
         if (!homeSearchInput) return;
         homeSearchInput.value = word;
@@ -1757,18 +1781,18 @@
         const desc = document.getElementById('homeFeatureDesc');
         const meta = document.getElementById('homeFeatureMeta');
 
-        const fallbackTitleRaw = (i18n[lang] && i18n[lang].heroTitle) || '蛋仔小鄒呀<span>个人官方网站</span>';
-        const fallbackTitle = fallbackTitleRaw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        const fallbackDesc = (i18n[lang] && i18n[lang].heroDesc) || '';
-
         if (img) {
             img.src = 'assets/bg.jpg';
-            img.alt = '站点主推封面';
+            img.alt = '站点导览封面';
         }
-        if (title) title.textContent = fallbackTitle || '蛋仔小鄒呀 · 个人官方网站';
-        if (desc) desc.textContent = fallbackDesc;
-        if (meta) {
-            meta.textContent = (i18n[lang] && i18n[lang].homeFeatureMeta) || '站点主推 · 素材 / 资料 / 动态';
+        if (title && i18n[lang] && i18n[lang].homeFeatureTitle) {
+            title.textContent = i18n[lang].homeFeatureTitle.replace(/<[^>]+>/g, '');
+        }
+        if (desc && i18n[lang] && i18n[lang].homeFeatureDesc) {
+            desc.textContent = i18n[lang].homeFeatureDesc;
+        }
+        if (meta && i18n[lang] && i18n[lang].homeFeatureMeta) {
+            meta.textContent = i18n[lang].homeFeatureMeta;
         }
     }
 
@@ -1860,8 +1884,13 @@
 
     function openSearchPanel() {
         const input = document.getElementById('homeSearchInput');
+        const box = document.getElementById('homeSearchLong');
         const s0 = document.getElementById('section0');
         if (s0) s0.scrollTo({ top: 0, behavior: 'smooth' });
+        if (box) {
+            box.classList.add('flash');
+            setTimeout(() => box.classList.remove('flash'), 900);
+        }
         if (input) setTimeout(() => input.focus(), 200);
     }
 
