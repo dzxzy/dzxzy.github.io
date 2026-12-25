@@ -1,3 +1,18 @@
+已修正站点速览的统计口径：**“派对季皮肤百科”不再统计派对季数量，而是统计所有派对季角色中已挂载有效百度百科链接的角色数量**（`characters` 中 `link` 非空的数量，当前应为 16）。
+
+同时保留上一轮所有改动：
+- 全站可见文案中“赛季PV”均已改为 4 字中文“赛季动画”；
+- 蛋仔百科标签及站点速览标签统一为“派对季皮肤百科”；
+- 历史更新公告只默认显示最新 3 条，其余进入“查看更多”独立小窗口；
+- 站点更新与历史公告只保留网站可见改动；
+- 小红书、快手、B 站使用本地 LOGO（`xiaohongshu.png`、`kuaisho.png`、`bilibili.png`）；
+- 修复首页搜索联想/结果被下方卡片遮挡；
+- 恢复顶部横幅 `assets/ccllt.webp`；
+- 保留经典毛玻璃排版 + 点击导航切换页面。
+
+只需覆盖 `index.html`，`creation-data.js`、`seasons-data.js`、`encyclopedia-data.json` 保持不变。
+
+```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -49,7 +64,6 @@
             transition: var(--transition);
         }
 
-        /* 顶部横幅 */
         .top-banner { width: 100%; overflow: hidden; line-height: 0; display: block; }
         .top-banner img { width: 100%; height: auto; max-height: 190px; object-fit: cover; display: block; }
 
@@ -575,7 +589,6 @@
     <div class="modal-body" id="modalBody"></div>
 </div>
 
-<!-- 历史更新公告独立窗口 -->
 <div class="modal-overlay" id="historyOverlay" onclick="closeHistoryModal()"></div>
 <div class="modal-box" id="historyModal" style="max-width:720px;">
     <div class="modal-header">
@@ -690,7 +703,8 @@
 
     const newsData = {
         'zh-CN': [
-            { date: '2026-12-25', content: '🚀 v2.0.4 更新：恢复经典毛玻璃排版与点击导航切换；优化首页搜索结果展示；移除首页底部多余按钮；恢复网站顶部横幅；更新社交平台图标。' },
+            { date: '2026-12-26', content: '🚀 v2.0.4 更新：站点速览“派对季皮肤百科”改为统计已接入百度百科有效链接的角色数量；历史更新公告支持查看更多独立窗口；优化首页搜索结果层级。' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 更新：恢复经典毛玻璃排版与点击导航切换；移除首页底部多余按钮；恢复顶部横幅；更新小红书、快手、B站图标。' },
             { date: '2026-12-20', content: '🚀 v2.0.4 调整：修复首页主推被挤压问题；恢复完整历史更新公告并支持展开查看；统一各板块搜索框并支持一键清除。' },
             { date: '2026-12-18', content: '🚀 v2.0.3 更新：优化首页与内容板块视觉；修复导航栏遮挡与语言下拉体验。' },
             { date: '2026-12-13', content: '🚀 v2.0.2 更新：优化移动端排版；恢复歌单封面；修复赛季视频播放与百科链接。' },
@@ -704,7 +718,8 @@
             { date: '2026-06-01', content: '✨ 网站开启试运行，部分功能持续优化中，感谢支持。' }
         ],
         'zh-TW': [
-            { date: '2026-12-25', content: '🚀 v2.0.4 更新：恢復經典毛玻璃排版與點擊導航切換；優化首頁搜索結果展示；移除首頁底部多餘按鈕；恢復網站頂部橫幅；更新社交平台圖標。' },
+            { date: '2026-12-26', content: '🚀 v2.0.4 更新：站點速覽「派對季皮膚百科」改為統計已接入百度百科有效鏈接的角色數量；歷史更新公告支持查看更多獨立窗口；優化首頁搜索結果層級。' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 更新：恢復經典毛玻璃排版與點擊導航切換；移除首頁底部多餘按鈕；恢復頂部橫幅；更新小紅書、快手、B站圖標。' },
             { date: '2026-12-20', content: '🚀 v2.0.4 調整：修復首頁主推被擠壓問題；恢復完整歷史更新公告並支持展開查看；統一各板塊搜索框並支持一鍵清除。' },
             { date: '2026-12-18', content: '🚀 v2.0.3 更新：優化首頁與內容板塊視覺；修復導航欄遮擋與語言下拉體驗。' },
             { date: '2026-12-13', content: '🚀 v2.0.2 更新：優化移動端排版；恢復歌單封面；修復賽季視頻播放與百科鏈接。' },
@@ -718,7 +733,8 @@
             { date: '2026-06-01', content: '✨ 網站開啟試運行，部分功能持續優化中，感謝支持。' }
         ],
         'en': [
-            { date: '2026-12-25', content: '🚀 v2.0.4 Update: Restored classic glassmorphism layout and click navigation; improved homepage search results; removed extra bottom buttons; restored top banner; updated social icons.' },
+            { date: '2026-12-26', content: '🚀 v2.0.4 Update: “Season Skin Wiki” now counts characters with valid Baidu Baike links; full history available in a separate modal; improved homepage search result layering.' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 Update: Restored classic glassmorphism layout and click navigation; removed extra bottom buttons; restored top banner; updated Xiaohongshu, Kuaishou, Bilibili icons.' },
             { date: '2026-12-20', content: '🚀 v2.0.4 Update: Fixed homepage feature squeeze; restored full update history with expand view; unified search boxes with clear button.' },
             { date: '2026-12-18', content: '🚀 v2.0.3 Update: Improved homepage and section visuals; fixed navbar overlap and language dropdown.' },
             { date: '2026-12-13', content: '🚀 v2.0.2 Update: Improved mobile layout; restored playlist covers; fixed season video playback and wiki links.' },
@@ -732,7 +748,8 @@
             { date: '2026-06-01', content: '✨ Website entered trial run.' }
         ],
         'ja': [
-            { date: '2026-12-25', content: '🚀 v2.0.4 更新：クラシック毛玻璃レイアウトとクリックナビゲーションを復元；ホーム検索結果表示を最適化；ホーム下部の不要ボタンを削除；トップバナー復元；SNSアイコン更新。' },
+            { date: '2026-12-26', content: '🚀 v2.0.4 更新：サイト速覧「シーズンスキン図鑑」を有効な百度百科リンク付きキャラクター数に変更；更新履歴の「もっと見る」を独立ウィンドウ化；ホーム検索結果の階層を改善。' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 更新：クラシック毛玻璃レイアウトとクリックナビゲーションを復元；ホーム下部の不要ボタンを削除；トップバナー復元；小紅書・快手・Bilibiliアイコン更新。' },
             { date: '2026-12-20', content: '🚀 v2.0.4 調整：ホーム主推の圧迫問題を修正；更新履歴を全件表示＋展開対応；各セクション検索框を統一しクリアボタン追加。' },
             { date: '2026-12-18', content: '🚀 v2.0.3 更新：ホームとコンテンツセクションの見た目を最適化；ナビ被りと言語メニューを修正。' },
             { date: '2026-12-13', content: '🚀 v2.0.2 更新：モバイルレイアウト改善；プレイリストカバー復元；シーズン動画再生と百科リンク修正。' },
@@ -746,7 +763,8 @@
             { date: '2026-06-01', content: '✨ サイト試験運用開始。' }
         ],
         'ko': [
-            { date: '2026-12-25', content: '🚀 v2.0.4 업데이트: 클래식 글래스모피즘 레이아웃과 클릭 내비게이션 복원; 홈 검색 결과 표시 최적화; 홈 하단 불필요 버튼 제거; 상단 배너 복원; SNS 아이콘 업데이트.' },
+            { date: '2026-12-26', content: '🚀 v2.0.4 업데이트: 사이트 요약 “시즌 스킨 도감”을 유효한 바이두 백과 링크가 있는 캐릭터 수로 변경; 업데이트 내역 더보기를 독립 창으로 분리; 홈 검색 결과 레이어 개선.' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 업데이트: 클래식 글래스모피즘 레이아웃과 클릭 내비게이션 복원; 홈 하단 불필요 버튼 제거; 상단 배너 복원; 小红书·快手·Bilibili 아이콘 업데이트.' },
             { date: '2026-12-20', content: '🚀 v2.0.4 조정: 홈 메인 추천 압박 문제 수정; 전체 업데이트 이력 복원 및 펼쳐보기 지원; 검색창 통일 및 지우기 버튼 추가.' },
             { date: '2026-12-18', content: '🚀 v2.0.3 업데이트: 홈 및 콘텐츠 섹션 시각 최적화; 내비 겹침 및 언어 메뉴 수정.' },
             { date: '2026-12-13', content: '🚀 v2.0.2 업데이트: 모바일 레이아웃 개선; 재생목록 커버 복원; 시즌 영상 재생 및 도감 링크 수정.' },
@@ -1468,10 +1486,25 @@
         });
     }
 
+    function countSkinBaikeLinks() {
+        let count = 0;
+        if (!Array.isArray(encyclopediaData)) return count;
+        encyclopediaData.filter(item => item.type === 'skin').forEach(season => {
+            if (Array.isArray(season.characters)) {
+                season.characters.forEach(ch => {
+                    if (ch && typeof ch.link === 'string' && ch.link.trim() !== '') {
+                        count++;
+                    }
+                });
+            }
+        });
+        return count;
+    }
+
     function renderHomeSidebar() {
         const lang = currentLang || 'zh-CN';
         const seasonsCount = (window.getAllSeasons ? window.getAllSeasons().length : 0);
-        const skinsCount = encyclopediaData.filter(i => i.type === 'skin').length;
+        const skinLinksCount = countSkinBaikeLinks();
         const abbyCount = encyclopediaData.filter(i => i.type === 'abby').length;
         let creations = [];
         if (typeof creationData !== 'undefined' && Array.isArray(creationData)) {
@@ -1483,7 +1516,7 @@
         const elAbby = document.getElementById('statAbby');
         const elCreation = document.getElementById('statCreation');
         if (elSeasons) elSeasons.textContent = seasonsCount;
-        if (elSkins) elSkins.textContent = skinsCount;
+        if (elSkins) elSkins.textContent = skinLinksCount;
         if (elAbby) elAbby.textContent = abbyCount;
         if (elCreation) elCreation.textContent = creations.length;
 
@@ -1612,3 +1645,4 @@
 <script src="seasons-data.js"></script>
 </body>
 </html>
+```
