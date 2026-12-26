@@ -582,13 +582,13 @@
 </div>
 
 <div class="modal-overlay" id="mossOverlay"></div>
-<div class="modal-box" id="mossModal" style="max-width: 600px; background: #050505; border: 2px solid #d00; box-shadow: 0 0 40px rgba(255,0,0,0.4); font-family: monospace;">
+<div class="modal-box" id="mossModal" style="max-width: 760px; width: 94%; background: #050505; border: 2px solid #d00; box-shadow: 0 0 40px rgba(255,0,0,0.4); font-family: monospace;">
     <div class="modal-header" style="border-bottom: 1px solid #d00;">
         <h3 class="modal-title" style="color: #d00; text-shadow: 0 0 10px #d00;"><i class="fas fa-exclamation-triangle"></i> UNKNOWN SOURCE WARNING</h3>
         <button class="modal-close" onclick="closeMoss()" style="color: #d00;"><i class="fas fa-times"></i></button>
     </div>
-    <div class="modal-body" style="text-align: center; color: #fff; padding: 30px;">
-        <img src="assets/ueg.png" alt="UEG" style="width: 250px; max-width: 100%; margin-bottom: 25px; display: inline-block;" onerror="this.style.display='none'">
+    <div class="modal-body" style="text-align: center; color: #fff; padding: 24px 28px;">
+        <img src="assets/ueg.png" alt="UEG 联合政府" style="width: 100%; max-width: 640px; height: auto; margin: 0 auto 22px; display: block; background: #ffffff; padding: 12px 18px; border-radius: 10px; box-sizing: border-box;" onerror="this.style.display='none'">
         <div style="text-align: left; font-size: 0.8rem; color: #0f0; margin-bottom: 20px; opacity: 0.8;">
             > [System.Engine]: MOSS 550W initialized.<br>
             > [Auth]: Access Granted. Security Level: MAX.<br>
@@ -686,7 +686,7 @@
 
     const newsData = {
         'zh-CN': [
-            { date: '2026-12-26', content: '🚀 v2.0.5 更新：清理页首多余文本；移除站点更新卡片中的背景缩略图；扩充检索热词；按日期为历史更新公告分别标注不同版本号。' },
+            { date: '2026-12-26', content: '🚀 v2.0.5 更新：清理页首多余文本；移除站点更新卡片中的背景缩略图；扩充检索热词；按日期为历史更新公告分别标注不同版本号；放大 UEG 彩蛋图片显示。' },
             { date: '2026-12-25', content: '🚀 v2.0.4 更新：站点速览“派对季皮肤百科”改为统计已接入百度百科有效链接的角色数量；恢复经典毛玻璃排版与点击导航切换；移除首页底部多余按钮；恢复顶部横幅；更新小红书、快手、B站图标。' },
             { date: '2026-12-20', content: '🚀 v2.0.3 更新：修复首页主推被挤压问题；历史更新公告支持查看更多独立窗口；统一各板块搜索框并支持一键清除。' },
             { date: '2026-12-18', content: '🚀 v2.0.2 更新：优化首页与内容板块视觉；修复导航栏遮挡与语言下拉体验。' },
@@ -697,7 +697,7 @@
             { date: '2026-06-01', content: '✨ v1.0.0：网站开启试运行，部分功能持续优化中，感谢支持。' }
         ],
         'zh-TW': [
-            { date: '2026-12-26', content: '🚀 v2.0.5 更新：清理頁首多餘文本；移除站點更新卡片中的背景縮略圖；擴充檢索熱詞；按日期為歷史更新公告分別標註不同版本號。' },
+            { date: '2026-12-26', content: '🚀 v2.0.5 更新：清理頁首多餘文本；移除站點更新卡片中的背景縮略圖；擴充檢索熱詞；按日期為歷史更新公告分別標註不同版本號；放大 UEG 彩蛋圖片顯示。' },
             { date: '2026-12-25', content: '🚀 v2.0.4 更新：站點速覽「派對季皮膚百科」改為統計已接入百度百科有效鏈接的角色數量；恢復經典毛玻璃排版與點擊導航切換；移除首頁底部多餘按鈕；恢復頂部橫幅；更新小紅書、快手、B站圖標。' },
             { date: '2026-12-20', content: '🚀 v2.0.3 更新：修復首頁主推被擠壓問題；歷史更新公告支持查看更多獨立窗口；統一各板塊搜索框並支持一鍵清除。' },
             { date: '2026-12-18', content: '🚀 v2.0.2 更新：優化首頁與內容板塊視覺；修復導航欄遮擋與語言下拉體驗。' },
@@ -708,7 +708,7 @@
             { date: '2026-06-01', content: '✨ v1.0.0：網站開啟試運行，部分功能持續優化中，感謝支持。' }
         ],
         'en': [
-            { date: '2026-12-26', content: '🚀 v2.0.5 Update: Cleaned extra text at top; removed background thumbnail from Site Updates card; expanded search hot keywords; assigned distinct versions per date in history.' },
+            { date: '2026-12-26', content: '🚀 v2.0.5 Update: Cleaned extra text at top; removed background thumbnail from Site Updates card; expanded search hot keywords; assigned distinct versions per date in history; enlarged UEG easter egg image.' },
             { date: '2026-12-25', content: '🚀 v2.0.4 Update: “Season Skin Wiki” now counts characters with valid Baidu Baike links; restored classic glassmorphism layout and click navigation; removed extra bottom buttons; restored top banner; updated Xiaohongshu, Kuaishou, Bilibili icons.' },
             { date: '2026-12-20', content: '🚀 v2.0.3 Update: Fixed homepage feature squeeze; restored full update history with expand view; unified search boxes with clear button.' },
             { date: '2026-12-18', content: '🚀 v2.0.2 Update: Improved homepage and section visuals; fixed navbar overlap and language dropdown.' },
@@ -719,7 +719,7 @@
             { date: '2026-06-01', content: '✨ v1.0.0: Website entered trial run.' }
         ],
         'ja': [
-            { date: '2026-12-26', content: '🚀 v2.0.5 更新：ページ上部の余分なテキストを削除；サイト更新カードの背景サムネイルを削除；検索キーワードを拡充；履歴の日付ごとに異なるバージョン番号を付与。' },
+            { date: '2026-12-26', content: '🚀 v2.0.5 更新：ページ上部の余分なテキストを削除；サイト更新カードの背景サムネイルを削除；検索キーワードを拡充；履歴の日付ごとに異なるバージョン番号を付与；UEG彩蛋画像を拡大表示。' },
             { date: '2026-12-25', content: '🚀 v2.0.4 更新：サイト速覧「シーズンスキン図鑑」を有効な百度百科リンク付きキャラクター数に変更；クラシック毛玻璃レイアウトとクリックナビゲーションを復元；ホーム下部の不要ボタンを削除；トップバナー復元；小紅書・快手・Bilibiliアイコン更新。' },
             { date: '2026-12-20', content: '🚀 v2.0.3 更新：ホーム主推の圧迫問題を修正；更新履歴を全件表示＋展開対応；各セクション検索框を統一しクリアボタン追加。' },
             { date: '2026-12-18', content: '🚀 v2.0.2 更新：ホームとコンテンツセクションの見た目を最適化；ナビ被りと言語メニューを修正。' },
@@ -730,7 +730,7 @@
             { date: '2026-06-01', content: '✨ v1.0.0：サイト試験運用開始。' }
         ],
         'ko': [
-            { date: '2026-12-26', content: '🚀 v2.0.5 업데이트: 페이지 상단 불필요 텍스트 제거; 사이트 업데이트 카드의 배경 썸네일 제거; 검색 키워드 확장; 날짜별로 다른 버전 번호 지정.' },
+            { date: '2026-12-26', content: '🚀 v2.0.5 업데이트: 페이지 상단 불필요 텍스트 제거; 사이트 업데이트 카드의 배경 썸네일 제거; 검색 키워드 확장; 날짜별로 다른 버전 번호 지정; UEG 이스터에그 이미지 확대.' },
             { date: '2026-12-25', content: '🚀 v2.0.4 업데이트: 사이트 요약 “시즌 스킨 도감”을 유효한 바이두 백과 링크가 있는 캐릭터 수로 변경; 클래식 글래스모피즘 레이아웃과 클릭 내비게이션 복원; 홈 하단 불필요 버튼 제거; 상단 배너 복원; 小红书·快手·Bilibili 아이콘 업데이트.' },
             { date: '2026-12-20', content: '🚀 v2.0.3 업데이트: 홈 메인 추천 압박 문제 수정; 전체 업데이트 이력 복원 및 펼쳐보기 지원; 검색창 통일 및 지우기 버튼 추가.' },
             { date: '2026-12-18', content: '🚀 v2.0.2 업데이트: 홈 및 콘텐츠 섹션 시각 최적화; 내비 겹침 및 언어 메뉴 수정.' },
@@ -1601,6 +1601,7 @@
                 closeSearchPanel();
                 hideHomeSearchResults();
                 closeHistoryModal();
+                closeMoss();
             }
         });
     };
