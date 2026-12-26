@@ -1,18 +1,3 @@
-已修正站点速览的统计口径：**“派对季皮肤百科”不再统计派对季数量，而是统计所有派对季角色中已挂载有效百度百科链接的角色数量**（`characters` 中 `link` 非空的数量，当前应为 16）。
-
-同时保留上一轮所有改动：
-- 全站可见文案中“赛季PV”均已改为 4 字中文“赛季动画”；
-- 蛋仔百科标签及站点速览标签统一为“派对季皮肤百科”；
-- 历史更新公告只默认显示最新 3 条，其余进入“查看更多”独立小窗口；
-- 站点更新与历史公告只保留网站可见改动；
-- 小红书、快手、B 站使用本地 LOGO（`xiaohongshu.png`、`kuaisho.png`、`bilibili.png`）；
-- 修复首页搜索联想/结果被下方卡片遮挡；
-- 恢复顶部横幅 `assets/ccllt.webp`；
-- 保留经典毛玻璃排版 + 点击导航切换页面。
-
-只需覆盖 `index.html`，`creation-data.js`、`seasons-data.js`、`encyclopedia-data.json` 保持不变。
-
-```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -205,18 +190,17 @@
         .home-stat-value { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 800; line-height: 1.1; color: var(--title-color); font-variant-numeric: tabular-nums; }
         .home-stat-label { font-size: 0.72rem; color: var(--muted-color); margin-top: 4px; line-height: 1.3; }
         .home-keywords { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
-        .home-keyword { border: 1px solid rgba(128,128,128,0.25); background: transparent; color: var(--text-color); border-radius: 999px; padding: 8px 14px; min-height: 40px; font-size: 0.8rem; cursor: pointer; }
+        .home-keyword { border: 1px solid rgba(128,128,128,0.25); background: transparent; color: var(--text-color); border-radius: 999px; padding: 7px 13px; min-height: 38px; font-size: 0.8rem; cursor: pointer; }
         .home-keyword:hover { background: var(--primary); border-color: var(--primary); color: #1F2D3D; }
 
         .home-update-card { padding: 20px 22px; margin-bottom: 20px; position: relative; z-index: 10; }
         .home-update-card h4 { font-family: var(--font-serif); font-size: 1.05rem; margin-bottom: 12px; color: var(--title-color); }
         .home-latest-pick { min-height: 72px; }
-        .home-latest-card { display: flex; gap: 12px; padding: 12px; border: 1px solid rgba(128,128,128,0.2); border-radius: 14px; background: rgba(255,255,255,0.3); cursor: pointer; align-items: center; min-width: 0; }
+        .home-latest-card { display: flex; gap: 12px; padding: 14px 16px; border: 1px solid rgba(128,128,128,0.2); border-radius: 14px; background: rgba(255,255,255,0.3); cursor: pointer; align-items: center; min-width: 0; }
         body.dark .home-latest-card { background: rgba(255,255,255,0.05); }
-        .home-latest-thumb { width: 96px; height: 56px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: rgba(0,0,0,0.08); }
         .home-latest-info { min-width: 0; flex: 1; overflow: hidden; }
-        .home-latest-title { font-size: 0.9rem; font-weight: 700; color: var(--text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .home-latest-meta { font-size: 0.72rem; color: var(--muted-color); margin-top: 4px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.45; }
+        .home-latest-title { font-size: 0.92rem; font-weight: 700; color: var(--text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .home-latest-meta { font-size: 0.78rem; color: var(--muted-color); margin-top: 4px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.5; }
         .home-latest-empty { font-size: 0.82rem; color: var(--muted-color); padding: 10px 0; }
 
         .btn-primary, .btn-secondary {
@@ -331,7 +315,6 @@
             .side-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
             .content-grid.grid-desktop, .content-grid.grid-tablet { grid-template-columns: minmax(0, 1fr); }
             .home-latest-card { align-items: flex-start; }
-            .home-latest-thumb { width: 82px; height: 50px; }
             .home-keyword { min-height: 42px; }
             .section-header-top { justify-content: center; }
             .tabs { flex-wrap: wrap; }
@@ -560,7 +543,7 @@
         <div class="about-block glass-panel">
             <h3 data-i18n="aboutInfoTitle">网站信息</h3>
             <p style="border-bottom: 1px dashed rgba(128,128,128,0.25); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutName">名称：</strong>蛋仔小鄒呀 | 个人官方网站</p>
-            <p style="border-bottom: 1px dashed rgba(128,128,128,0.25); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutVersion">版本号：</strong>v2.0.4 (Glass Classic Navigation)</p>
+            <p style="border-bottom: 1px dashed rgba(128,128,128,0.25); padding-bottom: 10px; margin-bottom: 10px;"><strong data-i18n="aboutVersion">版本号：</strong>v2.0.5 (Clean Update)</p>
             <p><strong data-i18n="aboutDesc">描述：</strong><span data-i18n="aboutDescText">本网站是面向各位开放的一个自创网站，网站的所有构建均由DeepSeek完成，如果有任何问题，请发送邮件至：1127205258@qq.com（能处理邮件的时间：每周五晚20：00分-周日下午14：00，以北京时间计）</span></p>
         </div>
         <div class="about-block glass-panel">
@@ -703,79 +686,59 @@
 
     const newsData = {
         'zh-CN': [
-            { date: '2026-12-26', content: '🚀 v2.0.4 更新：站点速览“派对季皮肤百科”改为统计已接入百度百科有效链接的角色数量；历史更新公告支持查看更多独立窗口；优化首页搜索结果层级。' },
-            { date: '2026-12-25', content: '🚀 v2.0.4 更新：恢复经典毛玻璃排版与点击导航切换；移除首页底部多余按钮；恢复顶部横幅；更新小红书、快手、B站图标。' },
-            { date: '2026-12-20', content: '🚀 v2.0.4 调整：修复首页主推被挤压问题；恢复完整历史更新公告并支持展开查看；统一各板块搜索框并支持一键清除。' },
-            { date: '2026-12-18', content: '🚀 v2.0.3 更新：优化首页与内容板块视觉；修复导航栏遮挡与语言下拉体验。' },
-            { date: '2026-12-13', content: '🚀 v2.0.2 更新：优化移动端排版；恢复歌单封面；修复赛季视频播放与百科链接。' },
-            { date: '2026-12-13', content: '🚀 v2.0.1 正式版：优化页面切换；周年庆回归；新增 UEG 彩蛋。' },
-            { date: '2026-12-13', content: '🚀 v2.0.0 大版本：全新 UI、多语言、近期动态、平台链接、主题切换。' },
-            { date: '2026-12-13', content: '🎬 恢复 S1-S25 赛季动画并修复播放。' },
-            { date: '2026-12-13', content: '🎂 周年庆大合照板块回归；补全百科角色百度百科外链。' },
-            { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 号艾比资料。' },
-            { date: '2026-06-13', content: '📖 新增蛋仔百科一栏（部分功能仍在试运行中）。' },
-            { date: '2026-06-10', content: '🎵 歌单推荐新增「蛋仔派对艾比大陆背景音乐」歌单。' },
-            { date: '2026-06-01', content: '✨ 网站开启试运行，部分功能持续优化中，感谢支持。' }
+            { date: '2026-12-26', content: '🚀 v2.0.5 更新：清理页首多余文本；移除站点更新卡片中的背景缩略图；扩充检索热词；按日期为历史更新公告分别标注不同版本号。' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 更新：站点速览“派对季皮肤百科”改为统计已接入百度百科有效链接的角色数量；恢复经典毛玻璃排版与点击导航切换；移除首页底部多余按钮；恢复顶部横幅；更新小红书、快手、B站图标。' },
+            { date: '2026-12-20', content: '🚀 v2.0.3 更新：修复首页主推被挤压问题；历史更新公告支持查看更多独立窗口；统一各板块搜索框并支持一键清除。' },
+            { date: '2026-12-18', content: '🚀 v2.0.2 更新：优化首页与内容板块视觉；修复导航栏遮挡与语言下拉体验。' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 正式版：优化页面切换与移动端排版；恢复 S1-S25 赛季动画并修复播放；恢复歌单封面；周年庆回归；新增 UEG 彩蛋。' },
+            { date: '2026-11-20', content: '🚀 v2.0.0 大版本：全新 UI、多语言、近期动态、平台链接、主题切换；蛋仔百科新增 0005-0010 号艾比资料。' },
+            { date: '2026-06-13', content: '📖 v1.2.0：新增蛋仔百科一栏（部分功能仍在试运行中）。' },
+            { date: '2026-06-10', content: '🎵 v1.1.0：歌单推荐新增「蛋仔派对艾比大陆背景音乐」歌单。' },
+            { date: '2026-06-01', content: '✨ v1.0.0：网站开启试运行，部分功能持续优化中，感谢支持。' }
         ],
         'zh-TW': [
-            { date: '2026-12-26', content: '🚀 v2.0.4 更新：站點速覽「派對季皮膚百科」改為統計已接入百度百科有效鏈接的角色數量；歷史更新公告支持查看更多獨立窗口；優化首頁搜索結果層級。' },
-            { date: '2026-12-25', content: '🚀 v2.0.4 更新：恢復經典毛玻璃排版與點擊導航切換；移除首頁底部多餘按鈕；恢復頂部橫幅；更新小紅書、快手、B站圖標。' },
-            { date: '2026-12-20', content: '🚀 v2.0.4 調整：修復首頁主推被擠壓問題；恢復完整歷史更新公告並支持展開查看；統一各板塊搜索框並支持一鍵清除。' },
-            { date: '2026-12-18', content: '🚀 v2.0.3 更新：優化首頁與內容板塊視覺；修復導航欄遮擋與語言下拉體驗。' },
-            { date: '2026-12-13', content: '🚀 v2.0.2 更新：優化移動端排版；恢復歌單封面；修復賽季視頻播放與百科鏈接。' },
-            { date: '2026-12-13', content: '🚀 v2.0.1 正式版：優化頁面切換；週年慶回歸；新增 UEG 彩蛋。' },
-            { date: '2026-12-13', content: '🚀 v2.0.0 大版本：全新 UI、多語言、近期動態、平台鏈接、主題切換。' },
-            { date: '2026-12-13', content: '🎬 恢復 S1-S25 賽季動畫並修復播放。' },
-            { date: '2026-12-13', content: '🎂 週年慶大合照板塊回歸；補全百科角色百度百科外鏈。' },
-            { date: '2026-11-20', content: '📖 蛋仔百科新增 0005-0010 號艾比資料。' },
-            { date: '2026-06-13', content: '📖 新增蛋仔百科一欄（部分功能仍在試運行中）。' },
-            { date: '2026-06-10', content: '🎵 歌單推薦新增「蛋仔派對艾比大陸背景音樂」歌單。' },
-            { date: '2026-06-01', content: '✨ 網站開啟試運行，部分功能持續優化中，感謝支持。' }
+            { date: '2026-12-26', content: '🚀 v2.0.5 更新：清理頁首多餘文本；移除站點更新卡片中的背景縮略圖；擴充檢索熱詞；按日期為歷史更新公告分別標註不同版本號。' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 更新：站點速覽「派對季皮膚百科」改為統計已接入百度百科有效鏈接的角色數量；恢復經典毛玻璃排版與點擊導航切換；移除首頁底部多餘按鈕；恢復頂部橫幅；更新小紅書、快手、B站圖標。' },
+            { date: '2026-12-20', content: '🚀 v2.0.3 更新：修復首頁主推被擠壓問題；歷史更新公告支持查看更多獨立窗口；統一各板塊搜索框並支持一鍵清除。' },
+            { date: '2026-12-18', content: '🚀 v2.0.2 更新：優化首頁與內容板塊視覺；修復導航欄遮擋與語言下拉體驗。' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 正式版：優化頁面切換與移動端排版；恢復 S1-S25 賽季動畫並修復播放；恢復歌單封面；週年慶回歸；新增 UEG 彩蛋。' },
+            { date: '2026-11-20', content: '🚀 v2.0.0 大版本：全新 UI、多語言、近期動態、平台鏈接、主題切換；蛋仔百科新增 0005-0010 號艾比資料。' },
+            { date: '2026-06-13', content: '📖 v1.2.0：新增蛋仔百科一欄（部分功能仍在試運行中）。' },
+            { date: '2026-06-10', content: '🎵 v1.1.0：歌單推薦新增「蛋仔派對艾比大陸背景音樂」歌單。' },
+            { date: '2026-06-01', content: '✨ v1.0.0：網站開啟試運行，部分功能持續優化中，感謝支持。' }
         ],
         'en': [
-            { date: '2026-12-26', content: '🚀 v2.0.4 Update: “Season Skin Wiki” now counts characters with valid Baidu Baike links; full history available in a separate modal; improved homepage search result layering.' },
-            { date: '2026-12-25', content: '🚀 v2.0.4 Update: Restored classic glassmorphism layout and click navigation; removed extra bottom buttons; restored top banner; updated Xiaohongshu, Kuaishou, Bilibili icons.' },
-            { date: '2026-12-20', content: '🚀 v2.0.4 Update: Fixed homepage feature squeeze; restored full update history with expand view; unified search boxes with clear button.' },
-            { date: '2026-12-18', content: '🚀 v2.0.3 Update: Improved homepage and section visuals; fixed navbar overlap and language dropdown.' },
-            { date: '2026-12-13', content: '🚀 v2.0.2 Update: Improved mobile layout; restored playlist covers; fixed season video playback and wiki links.' },
-            { date: '2026-12-13', content: '🚀 v2.0.1 Release: Improved page switching; anniversary section back; added UEG easter egg.' },
-            { date: '2026-12-13', content: '🚀 v2.0.0 Major: New UI, multilingual, recent updates, social links, theme toggle.' },
-            { date: '2026-12-13', content: '🎬 Restored S1-S25 season animations and playback.' },
-            { date: '2026-12-13', content: '🎂 Anniversary photos back; added Baidu Baike links.' },
-            { date: '2026-11-20', content: '📖 Added Abby encyclopedia entries 0005-0010.' },
-            { date: '2026-06-13', content: '📖 Added Eggy Encyclopedia section (trial).' },
-            { date: '2026-06-10', content: '🎵 Added playlist “Abby Continent BGM”.' },
-            { date: '2026-06-01', content: '✨ Website entered trial run.' }
+            { date: '2026-12-26', content: '🚀 v2.0.5 Update: Cleaned extra text at top; removed background thumbnail from Site Updates card; expanded search hot keywords; assigned distinct versions per date in history.' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 Update: “Season Skin Wiki” now counts characters with valid Baidu Baike links; restored classic glassmorphism layout and click navigation; removed extra bottom buttons; restored top banner; updated Xiaohongshu, Kuaishou, Bilibili icons.' },
+            { date: '2026-12-20', content: '🚀 v2.0.3 Update: Fixed homepage feature squeeze; restored full update history with expand view; unified search boxes with clear button.' },
+            { date: '2026-12-18', content: '🚀 v2.0.2 Update: Improved homepage and section visuals; fixed navbar overlap and language dropdown.' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 Release: Improved page switching and mobile layout; restored S1-S25 season animations and playback; restored playlist covers; anniversary section back; added UEG easter egg.' },
+            { date: '2026-11-20', content: '🚀 v2.0.0 Major: New UI, multilingual, recent updates, social links, theme toggle; added Abby encyclopedia entries 0005-0010.' },
+            { date: '2026-06-13', content: '📖 v1.2.0: Added Eggy Encyclopedia section (trial).' },
+            { date: '2026-06-10', content: '🎵 v1.1.0: Added playlist “Abby Continent BGM”.' },
+            { date: '2026-06-01', content: '✨ v1.0.0: Website entered trial run.' }
         ],
         'ja': [
-            { date: '2026-12-26', content: '🚀 v2.0.4 更新：サイト速覧「シーズンスキン図鑑」を有効な百度百科リンク付きキャラクター数に変更；更新履歴の「もっと見る」を独立ウィンドウ化；ホーム検索結果の階層を改善。' },
-            { date: '2026-12-25', content: '🚀 v2.0.4 更新：クラシック毛玻璃レイアウトとクリックナビゲーションを復元；ホーム下部の不要ボタンを削除；トップバナー復元；小紅書・快手・Bilibiliアイコン更新。' },
-            { date: '2026-12-20', content: '🚀 v2.0.4 調整：ホーム主推の圧迫問題を修正；更新履歴を全件表示＋展開対応；各セクション検索框を統一しクリアボタン追加。' },
-            { date: '2026-12-18', content: '🚀 v2.0.3 更新：ホームとコンテンツセクションの見た目を最適化；ナビ被りと言語メニューを修正。' },
-            { date: '2026-12-13', content: '🚀 v2.0.2 更新：モバイルレイアウト改善；プレイリストカバー復元；シーズン動画再生と百科リンク修正。' },
-            { date: '2026-12-13', content: '🚀 v2.0.1 正式版：ページ切替改善；周年回帰；UEG彩蛋追加。' },
-            { date: '2026-12-13', content: '🚀 v2.0.0 大型更新：新UI、多言語、最近の動き、SNSリンク、テーマ切替。' },
-            { date: '2026-12-13', content: '🎬 S1-S25シーズンアニメ復元・再生修正。' },
-            { date: '2026-12-13', content: '🎂 記念写真回帰；百度百科リンク追加。' },
-            { date: '2026-11-20', content: '📖 アビー図鑑 0005-0010 追加。' },
-            { date: '2026-06-13', content: '📖 蛋仔百科欄を追加（試験運用）。' },
-            { date: '2026-06-10', content: '🎵 プレイリスト「アビー大陸BGM」追加。' },
-            { date: '2026-06-01', content: '✨ サイト試験運用開始。' }
+            { date: '2026-12-26', content: '🚀 v2.0.5 更新：ページ上部の余分なテキストを削除；サイト更新カードの背景サムネイルを削除；検索キーワードを拡充；履歴の日付ごとに異なるバージョン番号を付与。' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 更新：サイト速覧「シーズンスキン図鑑」を有効な百度百科リンク付きキャラクター数に変更；クラシック毛玻璃レイアウトとクリックナビゲーションを復元；ホーム下部の不要ボタンを削除；トップバナー復元；小紅書・快手・Bilibiliアイコン更新。' },
+            { date: '2026-12-20', content: '🚀 v2.0.3 更新：ホーム主推の圧迫問題を修正；更新履歴を全件表示＋展開対応；各セクション検索框を統一しクリアボタン追加。' },
+            { date: '2026-12-18', content: '🚀 v2.0.2 更新：ホームとコンテンツセクションの見た目を最適化；ナビ被りと言語メニューを修正。' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 正式版：ページ切替とモバイルレイアウト改善；S1-S25シーズンアニメ復元・再生修正；プレイリストカバー復元；周年回帰；UEG彩蛋追加。' },
+            { date: '2026-11-20', content: '🚀 v2.0.0 大型更新：新UI、多言語、最近の動き、SNSリンク、テーマ切替；アビー図鑑 0005-0010 追加。' },
+            { date: '2026-06-13', content: '📖 v1.2.0：蛋仔百科欄を追加（試験運用）。' },
+            { date: '2026-06-10', content: '🎵 v1.1.0：プレイリスト「アビー大陸BGM」追加。' },
+            { date: '2026-06-01', content: '✨ v1.0.0：サイト試験運用開始。' }
         ],
         'ko': [
-            { date: '2026-12-26', content: '🚀 v2.0.4 업데이트: 사이트 요약 “시즌 스킨 도감”을 유효한 바이두 백과 링크가 있는 캐릭터 수로 변경; 업데이트 내역 더보기를 독립 창으로 분리; 홈 검색 결과 레이어 개선.' },
-            { date: '2026-12-25', content: '🚀 v2.0.4 업데이트: 클래식 글래스모피즘 레이아웃과 클릭 내비게이션 복원; 홈 하단 불필요 버튼 제거; 상단 배너 복원; 小红书·快手·Bilibili 아이콘 업데이트.' },
-            { date: '2026-12-20', content: '🚀 v2.0.4 조정: 홈 메인 추천 압박 문제 수정; 전체 업데이트 이력 복원 및 펼쳐보기 지원; 검색창 통일 및 지우기 버튼 추가.' },
-            { date: '2026-12-18', content: '🚀 v2.0.3 업데이트: 홈 및 콘텐츠 섹션 시각 최적화; 내비 겹침 및 언어 메뉴 수정.' },
-            { date: '2026-12-13', content: '🚀 v2.0.2 업데이트: 모바일 레이아웃 개선; 재생목록 커버 복원; 시즌 영상 재생 및 도감 링크 수정.' },
-            { date: '2026-12-13', content: '🚀 v2.0.1 정식판: 페이지 전환 개선; 기념일 복귀; UEG 이스터에그 추가.' },
-            { date: '2026-12-13', content: '🚀 v2.0.0 대형 업데이트: 새 UI, 다국어, 최근 소식, SNS 링크, 테마 전환.' },
-            { date: '2026-12-13', content: '🎬 S1-S25 시즌 애니 복원 및 재생 수정.' },
-            { date: '2026-12-13', content: '🎂 기념 사진 복귀; 바이두 백과 링크 추가.' },
-            { date: '2026-11-20', content: '📖 아비 도감 0005-0010 추가.' },
-            { date: '2026-06-13', content: '📖 에그 도감 섹션 추가(시험 운영).' },
-            { date: '2026-06-10', content: '🎵 “아비 대륙 BGM” 플레이리스트 추가.' },
-            { date: '2026-06-01', content: '✨ 사이트 시험 운영 시작.' }
+            { date: '2026-12-26', content: '🚀 v2.0.5 업데이트: 페이지 상단 불필요 텍스트 제거; 사이트 업데이트 카드의 배경 썸네일 제거; 검색 키워드 확장; 날짜별로 다른 버전 번호 지정.' },
+            { date: '2026-12-25', content: '🚀 v2.0.4 업데이트: 사이트 요약 “시즌 스킨 도감”을 유효한 바이두 백과 링크가 있는 캐릭터 수로 변경; 클래식 글래스모피즘 레이아웃과 클릭 내비게이션 복원; 홈 하단 불필요 버튼 제거; 상단 배너 복원; 小红书·快手·Bilibili 아이콘 업데이트.' },
+            { date: '2026-12-20', content: '🚀 v2.0.3 업데이트: 홈 메인 추천 압박 문제 수정; 전체 업데이트 이력 복원 및 펼쳐보기 지원; 검색창 통일 및 지우기 버튼 추가.' },
+            { date: '2026-12-18', content: '🚀 v2.0.2 업데이트: 홈 및 콘텐츠 섹션 시각 최적화; 내비 겹침 및 언어 메뉴 수정.' },
+            { date: '2026-12-13', content: '🚀 v2.0.1 정식판: 페이지 전환 및 모바일 레이아웃 개선; S1-S25 시즌 애니 복원·재생 수정; 재생목록 커버 복원; 기념일 복귀; UEG 이스터에그 추가.' },
+            { date: '2026-11-20', content: '🚀 v2.0.0 대형 업데이트: 새 UI, 다국어, 최근 소식, SNS 링크, 테마 전환; 아비 도감 0005-0010 추가.' },
+            { date: '2026-06-13', content: '📖 v1.2.0: 에그 도감 섹션 추가(시험 운영).' },
+            { date: '2026-06-10', content: '🎵 v1.1.0: “아비 대륙 BGM” 플레이리스트 추가.' },
+            { date: '2026-06-01', content: '✨ v1.0.0: 사이트 시험 운영 시작.' }
         ]
     };
 
@@ -1446,22 +1409,24 @@
     function buildHomeKeywords() {
         const words = [];
         const seasons = window.getAllSeasons ? window.getAllSeasons() : [];
-
-        seasons.slice().reverse().slice(0, 3).forEach(s => {
+        seasons.slice().reverse().forEach(s => {
             const name = String(s.title || '').replace(/^S\d+-?/i, '').trim();
             if (name) words.push(name);
         });
 
-        encyclopediaData.filter(i => i.type === 'skin').slice(-3).forEach(i => {
+        encyclopediaData.filter(i => i.type === 'skin').slice().reverse().forEach(i => {
+            if (i.name) words.push(i.name);
+            if (Array.isArray(i.characters)) {
+                i.characters.slice(0, 2).forEach(c => { if (c.cn) words.push(c.cn); });
+            }
+        });
+
+        encyclopediaData.filter(i => i.type === 'abby').forEach(i => {
             if (i.name) words.push(i.name);
         });
 
-        encyclopediaData.filter(i => i.type === 'abby').slice(0, 4).forEach(i => {
-            if (i.name) words.push(i.name);
-        });
-
-        if (!words.length) {
-            words.push('异界大冒险', '森林童话', '兔萝萝', '剧院首席露希', '惊魂盛典');
+        if (words.length < 10) {
+            ['异界大冒险','森林童话','惊魂盛典','兔萝萝','爆爆狐','水捏捏','弹簧喵','蕉绿鸭','剧院首席露希','流火精灵舞舞','雪原之心伊芙'].forEach(w => words.push(w));
         }
 
         const unique = [];
@@ -1469,7 +1434,7 @@
             const text = String(w).trim();
             if (text && text.length <= 12 && !unique.includes(text)) unique.push(text);
         });
-        return unique.slice(0, 5);
+        return unique.slice(0, 14);
     }
 
     function renderHomeKeywords() {
@@ -1529,9 +1494,8 @@
             } else {
                 latestPick.innerHTML = `
                     <div class="home-latest-card" id="homeLatestPickCard">
-                        <img class="home-latest-thumb" src="assets/bg.jpg" alt="" onerror="this.style.display='none'">
                         <div class="home-latest-info">
-                            <div class="home-latest-title">${escapeSearchHtml(news.date)} · ${escapeSearchHtml((i18n[lang] && i18n[lang].homeSiteUpdateTitle) || '站点更新')}</div>
+                            <div class="home-latest-title">📢 ${escapeSearchHtml(news.date)} · ${escapeSearchHtml((i18n[lang] && i18n[lang].homeSiteUpdateTitle) || '站点更新')}</div>
                             <div class="home-latest-meta">${escapeSearchHtml(news.content)}</div>
                         </div>
                     </div>
@@ -1645,4 +1609,3 @@
 <script src="seasons-data.js"></script>
 </body>
 </html>
-```
