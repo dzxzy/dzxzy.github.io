@@ -150,7 +150,7 @@
     "summary": "探寻隐秘故事，徜徉童话世界",
     "characters": [
       { "cn": "流火精灵舞舞", "en": "Ignis the Flame Spirit", "link": "https://baike.baidu.com/item/%E6%B5%81%E7%81%AB%E7%B2%BE%E7%81%B5%E8%88%9E%E8%88%9E/67643865" },
-      { "cn": "魔灯闪闪", "en": "Shiny the Magic Lamp", "link": null },
+      { "cn": "魔灯闪闪", "en": "Shiny the Magic Lamp", "link": "https://baike.baidu.com/history/%E9%AD%94%E7%81%AF%E9%97%AA%E9%97%AA/68024442/774739903" },
       { "cn": "吟游诗人弥亚", "en": "Mia the Bard", "link": "https://baike.baidu.com/item/%E5%90%9F%E6%B8%B8%E8%AF%97%E4%BA%BA%E5%BC%A5%E4%BA%9A/67643868" },
       { "cn": "灵灯闪闪", "en": "Shiny the Spirit Lamp", "link": null }
     ]
@@ -174,11 +174,12 @@
     "name": "寻光冰雪",
     "nameEn": "Rime Light Season",
     "summary": "踏上未知的旅程，追寻自然的微光",
+    "link": "https://baike.baidu.com/item/%E5%AF%BB%E5%85%89%E5%86%B0%E9%9B%AA%E5%AD%A3/7027706",
     "characters": [
       { "cn": "雪原之心伊芙", "en": "Eve the Snowheart", "link": "https://baike.baidu.com/item/%E9%9B%AA%E5%8E%9F%E4%B9%8B%E5%BF%83%E4%BC%8A%E8%8A%99/67646010" },
       { "cn": "北极兔卢米", "en": "Lumi the Arctic Bunny", "link": "https://baike.baidu.com/item/%E5%8C%97%E6%9E%81%E5%85%94%E5%8D%A2%E7%B1%B3/67799835" },
       { "cn": "雪怪瓦图鲁", "en": "Watulu the Yeti", "link": "https://baike.baidu.com/item/%E9%9B%AA%E6%80%AA%E7%93%A6%E5%9B%BE%E9%B2%81/67800612" },
-      { "cn": "北极狐卢比", "en": "Lubi the Arctic Fox", "link": null }
+      { "cn": "北极狐卢比", "en": "Lubi the Arctic Fox", "link": "https://baike.baidu.com/item/%E5%8C%97%E6%9E%81%E7%8B%90%E5%8D%A2%E6%AF%94/69484283" }
     ]
   },
   {
@@ -201,8 +202,8 @@
     "nameEn": "Artsy Toy Tussle",
     "summary": "误入惊叫之旅，开启极限逃生",
     "characters": [
-      { "cn": "鲨莉娃", "en": "Sharkie", "link": null },
-      { "cn": "猴吼吼", "en": "Chim Pan-Z", "link": null },
+      { "cn": "鲨莉娃", "en": "Sharkie", "link": "https://baike.baidu.com/item/%E9%B2%A8%E8%8E%89%E5%A8%83/70187501" },
+      { "cn": "猴吼吼", "en": "Chim Pan-Z", "link": "https://baike.baidu.com/history/%E7%8C%B4%E5%90%BC%E5%90%BC/70275026/825776993" },
       { "cn": "发美美", "en": "Adrianna", "link": null },
       { "cn": "美奇娅", "en": "Angrianna", "link": null }
     ]
